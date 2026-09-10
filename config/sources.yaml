@@ -1,0 +1,357 @@
+# ============================================================
+#  수집 소스 — 거의 안 고치는 파일
+#
+#  아래 피드는 2026-09-10 에 실제로 요청해 응답을 확인한 것만 남겼다.
+#  각 항목의 verified 주석은 확인 시점의 HTTP 코드와 항목 수다.
+#  실패한 후보는 파일 맨 아래 "확인 결과 제외" 에 이유와 함께 기록했다.
+# ============================================================
+
+version: 1
+
+# tier 값의 의미는 config/scoring.yaml 의 variables.P.lookup 에 정의되어 있다.
+#   tier1_lab      1.0  주요 랩의 공식 발표 채널
+#   tier2_company  0.6  그 외 기업·기관의 공식 채널
+#   none           0.0  매체 보도, 블로그, 커뮤니티, 논문
+
+
+# ------------------------------------------------------------
+#  1. 공식 — 랩·기업의 1차 출처
+# ------------------------------------------------------------
+official:
+  enabled: true
+  method: rss
+  feeds:
+    - key: openai
+      tier: tier1_lab
+      url: "https://openai.com/news/rss.xml"
+      # verified 2026-09-10: 200, 1183 items, 최신 2026-09-09
+      # 주의: 전체 이력을 통째로 내려준다. 증분 수집 필수.
+
+    - key: google-deepmind
+      tier: tier1_lab
+      url: "https://deepmind.google/blog/rss.xml"
+      # verified 2026-09-10: 200, 100 items, 최신 2026-09-08
+
+    - key: mistral
+      tier: tier1_lab
+      url: "https://mistral.ai/news/rss"
+      # verified 2026-09-10: 200, 84 items, 최신 2026-09-09
+      # content-type 이 text/plain 으로 오지만 본문은 정상 RSS.
+      # 파서가 content-type 으로 거부하지 않도록 할 것.
+
+    - key: google-blog-ai
+      tier: tier2_company
+      url: "https://blog.google/technology/ai/rss/"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-09
+
+    - key: google-research
+      tier: tier2_company
+      url: "https://research.google/blog/rss/"
+      # verified 2026-09-10: 200, 100 items, 최신 2026-09-03
+
+    - key: huggingface
+      tier: tier2_company
+      url: "https://huggingface.co/blog/feed.xml"
+      # verified 2026-09-10: 200, 860 items, 최신 2026-09-09
+      # 커뮤니티 기고 글이 많아 잡음이 있다. 유입량 큼.
+
+    - key: nvidia
+      tier: tier2_company
+      url: "https://blogs.nvidia.com/feed/"
+      # verified 2026-09-10: 200, 18 items, 최신 2026-09-09
+
+    - key: stability
+      tier: tier2_company
+      url: "https://stability.ai/news-updates?format=rss"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-08-25
+
+    - key: meta-engineering
+      tier: tier2_company
+      url: "https://engineering.fb.com/feed/"
+      enabled: false
+      # verified 2026-09-10: 200, 9 items, 최신 2026-09-03
+      # AI 전용이 아닌 일반 엔지니어링 블로그다. 키워드 필터를 붙이기 전까지 비활성.
+
+    - key: meta-newsroom
+      tier: tier2_company
+      url: "https://about.fb.com/news/feed/"
+      enabled: false
+      # verified 2026-09-10: 200, 10 items, 최신 2026-09-08
+      # 위와 동일 — Meta 전사 뉴스라 AI 비중이 낮다.
+
+  # Anthropic 과 Meta AI 는 공식 RSS 가 없다 → 아래 index_pollers 로 처리한다.
+
+
+# ------------------------------------------------------------
+#  1-b. 인덱스 폴러 — RSS 가 없는 1차 출처
+#
+#  RSS 대신 기계가 읽을 수 있는 인덱스를 받아
+#  URL 집합의 차이로 신규 발표를 판정한다.
+#  DOM 구조가 아니라 URL 패턴에만 의존하므로 스크래핑보다 덜 깨진다.
+# ------------------------------------------------------------
+index_pollers:
+  enabled: true
+
+  targets:
+    - key: anthropic
+      tier: tier1_lab
+      index_url: "https://www.anthropic.com/sitemap.xml"
+      index_type: sitemap
+      # verified 2026-09-10: 200, 68KB, URL 526개
+      #   news 261 / research 157 / engineering 26
+      path_patterns:
+        - "/news/"
+        - "/research/"
+        - "/engineering/"
+      title_from: og:title        # 글 페이지에 og:title 존재 확인함
+
+      # !! lastmod 를 발행일로 쓰지 말 것.
+      #    news 261건 중 94건이 2026-09-09 한 날짜에 몰려 있다.
+      #    사이트 재빌드 시각이지 발행일이 아니다.
+      use_lastmod: false
+
+    - key: meta-ai
+      tier: tier1_lab
+      index_url: "https://ai.meta.com/blog/"
+      index_type: html_links
+      # verified 2026-09-10: 200, 글 링크 10개가 서버 렌더링으로 포함됨
+      # 단 글 페이지는 2MB 이고 og:title 이 없다 → 제목은 slug 에서 유도한다.
+      path_patterns:
+        - "/blog/"
+      title_from: slug
+      use_lastmod: false
+      # ai.meta.com/sitemap.xml 은 404,
+      # robots.txt 가 선언한 .xml.gz 는 403 이라 사이트맵 경로는 불가.
+
+  # 신규 판정은 URL 집합 디핑으로 한다.
+  # 발행 시각은 최초 발견 시각으로 근사한다 (폴링 간격만큼 오차).
+  method: url_set_diff
+  poll_hours: 4
+
+  # 조용한 실패 감시 — 이 폴러의 진짜 위험은 에러가 아니라 침묵이다.
+  # 패턴이 깨지면 예외가 아니라 "신규 0건"으로 나타나 몇 주간 발각되지 않는다.
+  staleness_alert_days: 14        # N일 연속 신규 0건이면 경고
+  index_shrink_alert_ratio: 0.5   # URL 총 개수가 직전 대비 이 비율 미만이면 경고
+
+
+# ------------------------------------------------------------
+#  P 승격 규칙 — 뉴스 아웃링크로 1차 출처를 역추론
+#
+#  기사 본문에 랩 공식 URL 이 링크돼 있으면 그 클러스터에 P 를 부여한다.
+#  폴러와 독립적으로 동작하는 공짜 보강책이다.
+#
+#  ※ 전문을 싣는 피드에서만 된다. 2026-09-10 확인 결과
+#     Ars Technica / The Verge 는 본문에 공식 URL 포함,
+#     TechCrunch / The Register 는 요약만 제공해 링크 없음.
+#     단독으로는 부족하므로 폴러의 보조로만 쓴다.
+# ------------------------------------------------------------
+primary_link_promotion:
+  enabled: true
+  domains:
+    tier1_lab:
+      - "anthropic.com"
+      - "openai.com"
+      - "ai.meta.com"
+      - "deepmind.google"
+      - "mistral.ai"
+
+
+# ------------------------------------------------------------
+#  2. 뉴스 — 기술 매체 RSS
+# ------------------------------------------------------------
+news:
+  enabled: true
+  method: rss
+  tier: none
+  feeds:
+    - key: techcrunch-ai
+      url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+      # verified 2026-09-10: 200, 19 items, 최신 2026-09-10
+
+    - key: verge-ai
+      url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+      # verified 2026-09-10: 200, 10 entries (Atom), 최신 2026-09-09
+
+    - key: arstechnica-ai
+      url: "https://arstechnica.com/ai/feed/"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-09
+
+    - key: mit-techreview-ai
+      url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      # verified 2026-09-10: 200, 10 items, 최신 2026-09-09
+
+    - key: wired-ai
+      url: "https://www.wired.com/feed/tag/ai/latest/rss"
+      # verified 2026-09-10: 200, 10 items, 최신 2026-09-09
+
+    - key: ieee-spectrum-ai
+      url: "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"
+      # verified 2026-09-10: 200, 30 items, 최신 2026-09-09
+
+    - key: theregister-ai
+      url: "https://www.theregister.com/software/ai_ml/headlines.atom"
+      # verified 2026-09-10: 200, 50 entries, 최신 2026-09-10
+
+
+# ------------------------------------------------------------
+#  3. 블로그 — 개인·뉴스레터 큐레이션
+#
+#  ※ 이들은 서로 독립이 아니다. 상당수가 같은 HN 글을 보고 쓴다.
+#    그대로 n_sources 에 넣으면 D 가 부풀려지므로,
+#    scoring.yaml 의 diffusion.class_caps 에서 기여도를 1로 묶어둔다.
+# ------------------------------------------------------------
+blogs:
+  enabled: true
+  method: rss
+  tier: none
+  feeds:
+    - key: simonwillison
+      url: "https://simonwillison.net/atom/everything/"
+      # verified 2026-09-10: 200, 30 entries, 최신 2026-09-10
+
+    - key: interconnects
+      url: "https://www.interconnects.ai/feed"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-09
+
+    - key: ahead-of-ai
+      url: "https://magazine.sebastianraschka.com/feed"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-09
+
+    - key: last-week-in-ai
+      url: "https://lastweekin.ai/feed"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-09
+
+    - key: import-ai
+      url: "https://importai.substack.com/feed"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-07
+
+    - key: one-useful-thing
+      url: "https://www.oneusefulthing.org/feed"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-08-31
+
+    - key: semianalysis
+      url: "https://newsletter.semianalysis.com/feed"
+      # verified 2026-09-10: 200, 20 items, 최신 2026-09-09
+      # semianalysis.com/feed/ 는 2025-09 에서 멈춰 있다. 이 주소를 쓸 것.
+
+    - key: karpathy
+      url: "https://karpathy.bearblog.dev/feed/"
+      # verified 2026-09-10: 200, 10 entries, 최신 2026-09-10
+
+    - key: lilian-weng
+      url: "https://lilianweng.github.io/index.xml"
+      # verified 2026-09-10: 200, 53 items, 최신 2026-07-04
+      # 발행이 드물다. 대신 올라오면 대개 중요하다.
+
+
+# ------------------------------------------------------------
+#  4. 커뮤니티
+#
+#  V(반응 속도)와 V_accel(가속도)의 근거 데이터를 여기서 얻는다.
+#  점수 시계열을 주는 소스가 아니면 이 변수를 계산할 수 없다.
+# ------------------------------------------------------------
+community:
+  enabled: true
+  sources:
+    - key: hackernews
+      tier: none
+      method: algolia_api
+      endpoint: "https://hn.algolia.com/api/v1/search"
+      # verified 2026-09-10: 200, 20 hits.
+      # points / num_comments / created_at_i 를 모두 준다 — V 계산에 그대로 쓸 수 있다.
+      # 인증 불필요.
+      min_points: 50
+      queries: ["AI", "LLM", "GPT", "model", "Anthropic", "OpenAI"]
+
+    - key: reddit
+      tier: none
+      method: reddit_oauth_api
+      # 인증: OAuth client_credentials (application-only).
+      #   POST https://www.reddit.com/api/v1/access_token
+      #   grant_type=client_credentials  →  access_token (약 1시간 유효)
+      # 브라우저 동의 화면이 뜨는 방식이 아니라 서버 간 교환이다.
+      # 토큰이 만료되므로 실행마다 새로 받는다 (4시간 간격이라 부담 없음).
+      # Notion 과 달리 정적 토큰이 없다.
+      #
+      # 상태 2026-09-10: 앱 등록을 시도했으나 생성되지 않았다.
+      #   prefs/apps 의 developed applications 목록이 비어 있음.
+      #   원인 추정 — 계정 이메일 미인증 또는 신규 계정 제약.
+      #   해결되면 아래 enabled 를 true 로 바꾸고 .env 에
+      #   REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET 을 채우면 된다.
+      #   그때까지 V 는 Hacker News 단독으로 계산된다.
+      enabled: false
+      subreddits: ["LocalLLaMA", "MachineLearning", "singularity"]
+      min_upvotes: 100
+      # 2026-09-10 확인 결과 무인증 접근 불가:
+      #   /new.json           → 403
+      #   /new/.rss           → 첫 요청 200, 곧바로 429 (수 회 만에 차단)
+      # 정기 수집에는 쓸 수 없다. OAuth 앱을 등록해 켜기로 확정했다.
+      # 그때까지 V 는 Hacker News 단독으로 계산된다.
+
+  # engagement 테이블에 시계열로 쌓는 주기.
+  # V_accel 은 두 시점의 차이가 필요하므로 현재값만 저장하면 계산 불가.
+  engagement_poll_hours: 4       # 수집 실행 간격과 일치시킨다
+
+
+# ------------------------------------------------------------
+#  5. 논문 — arXiv
+# ------------------------------------------------------------
+papers:
+  enabled: true
+  method: arxiv_api
+  endpoint: "http://export.arxiv.org/api/query"
+  # verified 2026-09-10: 200, Atom entries 정상 반환. 인증 불필요.
+  categories: ["cs.AI", "cs.CL", "cs.LG"]
+  tier: none
+  max_per_run: 500
+
+
+# ------------------------------------------------------------
+#  수집 공통
+# ------------------------------------------------------------
+fetch:
+  timeout_seconds: 25
+  retries: 2
+  user_agent: "ai-issue-tracker/0.1"
+  fail_open: true       # 소스 하나가 실패해도 나머지는 계속 진행
+
+  # 확인 과정에서 일부 사이트가 기본 UA 를 막았다.
+  # 브라우저 UA 로 요청해야 통과하는 피드가 있다.
+  browser_ua_fallback: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+
+scraping:
+  # 확정 — 발행이 확정된 사건에 한해서만 본문을 추출한다(주 2~4건).
+  # 채점에는 쓰지 않고 보고서 품질에만 쓴다.
+  # 긁는 대상이 극소수라 차단 위험과 파서 유지보수 부담이 모두 작다.
+  enabled: true
+  only_on_publish: true
+
+
+# ============================================================
+#  확인 결과 제외 (2026-09-10)
+#
+#  Anthropic RSS      news/rss.xml, rss.xml, feed.xml, atom.xml,
+#                     news/feed 모두 404. autodiscovery 링크도 없음.
+#                     → index_pollers 의 sitemap 방식으로 대체함.
+#  Meta AI RSS        ai.meta.com/blog 의 rss/, feed/, rss.xml 모두 404.
+#                     sitemap.xml 404, robots.txt 가 선언한 .xml.gz 는 403.
+#                     → index_pollers 의 html_links 방식으로 대체함.
+#                     (engineering.fb.com, about.fb.com 은 열리지만
+#                      AI 전용이 아니라 위에서 비활성 처리)
+#  Google News 프록시  news.google.com/rss/search?q=site:... 는 동작하고
+#                     when:1d / when:7d 연산자도 먹는다
+#                     (anthropic 6건 / ai.meta.com 7건, 제목·출처·날짜 정확).
+#                     그러나 링크가 Google 리다이렉트(CBMi...)이고
+#                     curl 로 원문 URL 복원 불가 — news.google.com/home 으로
+#                     튕긴다. 원문 URL 없이는 중복 제거·클러스터링이 깨지므로
+#                     채택하지 않음.
+#  VentureBeat AI     429 고정. UA·헤더를 바꿔 3회 재시도해도 동일.
+#                     데이터센터 IP 차단으로 보인다.
+#  The Information    403. 유료 구독 전용.
+#  ZDNet AI           404.
+#  Microsoft Research 403.
+#  The Batch          deeplearning.ai/the-batch/ 의 feed/, rss.xml 모두 404.
+#  BAIR Blog          연결 자체 실패 (000). 2회 시도.
+#  HF Papers feed     401. 인증 필요.
+#  Cohere / 구 Stability 경로  200 이지만 HTML. 피드 아님.
+# ============================================================

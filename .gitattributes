@@ -1,0 +1,19 @@
+# 줄바꿈을 LF 로 통일한다.
+#
+# Windows 에서 작업하지만 GitHub Actions 는 Linux 에서 돈다.
+# 셸 스크립트가 CRLF 로 저장되면 `#!/bin/sh\r` 이 되어
+# Linux 에서 "bad interpreter" 로 실행이 실패한다.
+* text=auto eol=lf
+
+# 확실히 해둘 것들
+*.sh        text eol=lf
+*.py        text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
+*.md        text eol=lf
+.githooks/* text eol=lf
+
+# 바이너리는 건드리지 않는다
+*.db        binary
+*.png       binary
+*.jpg       binary

@@ -1,0 +1,46 @@
+# ============================================================
+#  Notion 연동 설정
+#
+#  ※ 여기에는 비밀값을 절대 넣지 않는다.
+#    토큰은 GitHub Secrets 와 로컬 .env 에만 둔다.
+#    이 파일에는 이름(${...})만 적는다.
+# ============================================================
+
+version: 1
+
+auth:
+  # 인증 방식: 내부 통합(Internal Integration)의 정적 토큰.
+  # OAuth 가 아니다 — 토큰 교환 절차도, 갱신도, 만료도 없다.
+  # 헤더에 그대로 넣으면 된다:  Authorization: Bearer <token>
+  #
+  # (공개 통합 Public Integration 은 OAuth 를 쓰지만, 그건 남에게
+  #  배포하는 앱을 위한 것이라 이 프로젝트와 무관하다.)
+  #
+  # ※ OAuth 동의 화면의 역할을 "페이지 연결"이 대신한다.
+  #   토큰이 있어도 페이지마다 ⋯ → 연결 로 통합을 추가해야 접근이 열린다.
+  #   빠뜨리면 404 가 난다. 가장 흔한 실패 지점이다.
+  type: internal_integration_token
+  token_env: "NOTION_TOKEN"      # 값이 아니라 환경변수 이름이다
+  api_version: "2022-06-28"
+
+# 보고서 DB 를 만들 상위 페이지.
+# 사용자가 제공한 페이지이며 비밀값이 아니다.
+parent_page:
+  id: "3d750b64-1268-80d3-9b0e-d7866ecd3aef"
+  url: "https://www.notion.so/3d750b64126880d39b0ed7866ecd3aef"
+  title_hint: "AI"
+  # 등록일 2026-09-10. 접근 가능 여부는 아직 미확인 —
+  # scripts/check_notion.py 로 확인할 것.
+
+# DB 는 코드로 생성한다 (DESIGN.md 6.1절 속성표 기준).
+# 생성 후 여기에 database_id 를 기록한다.
+database:
+  id: null                        # 생성 전
+  name: "AI 이슈 보고서"
+
+# 호출 제약 (DESIGN.md 3.4절)
+limits:
+  blocks_per_append: 100
+  rich_text_max_chars: 2000
+  requests_per_second: 3
+  retry_backoff_seconds: [1, 2, 4, 8]

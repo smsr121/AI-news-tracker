@@ -1,0 +1,66 @@
+#!/bin/sh
+# 커밋 전 비밀값 차단 훅.
+#
+# 비공개 저장소라 GitHub Push Protection 을 쓸 수 없으므로
+# (시크릿 스캐닝은 공개 저장소에서만 무료)
+# 이것이 실질적인 마지막 자동 방어선이다.
+#
+# 활성화:  git config core.hooksPath .githooks
+#
+# gitleaks 가 설치돼 있으면 그걸 쓰고, 없으면 아래 패턴 검사로 대체한다.
+#   설치:  winget install gitleaks   또는   brew install gitleaks
+
+fail() {
+    echo ""
+    echo "  ✗ 커밋을 중단했다: $1"
+    echo ""
+    echo "  비밀값은 .env 와 GitHub Secrets 에만 둔다."
+    echo "  설정 파일에는 이름만 적는다:  token_env: \"NOTION_TOKEN\""
+    echo ""
+    echo "  이 검사를 건너뛰어야 할 확실한 이유가 있다면:"
+    echo "    git commit --no-verify"
+    echo "  (오탐이 아니라면 절대 쓰지 말 것)"
+    echo ""
+    exit 1
+}
+
+# ── 1. .env 류가 스테이징됐는가 ─────────────────────────
+staged=$(git diff --cached --name-only)
+for f in $staged; do
+    case "$f" in
+        .env|.env.*|*.key|*.pem|secrets.*|credentials.*)
+            [ "$f" = ".env.example" ] && continue
+            fail "$f 가 커밋 목록에 있다"
+            ;;
+    esac
+done
+
+# ── 2. gitleaks 가 있으면 위임 ──────────────────────────
+if command -v gitleaks >/dev/null 2>&1; then
+    gitleaks protect --staged --redact --no-banner || fail "gitleaks 가 비밀값을 탐지했다"
+    exit 0
+fi
+
+# ── 3. 대체 패턴 검사 ───────────────────────────────────
+# gitleaks 만큼 정교하지 않다. 이 프로젝트가 쓰는 키 형태만 본다.
+patterns='
+ntn_[A-Za-z0-9]{30,}
+secret_[A-Za-z0-9]{30,}
+sk-[A-Za-z0-9_-]{20,}
+sk-ant-[A-Za-z0-9_-]{20,}
+ghp_[A-Za-z0-9]{30,}
+github_pat_[A-Za-z0-9_]{30,}
+AKIA[0-9A-Z]{16}
+'
+
+for p in $patterns; do
+    [ -z "$p" ] && continue
+    if git diff --cached -U0 | grep -qE "^\+.*$p"; then
+        echo ""
+        echo "  탐지된 패턴: $p"
+        git diff --cached -U0 --name-only | sed 's/^/    /'
+        fail "비밀값으로 보이는 문자열이 있다"
+    fi
+done
+
+exit 0
