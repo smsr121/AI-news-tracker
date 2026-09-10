@@ -645,7 +645,7 @@ Actions는 매 실행마다 빈 머신에서 시작하므로 상태를 어딘가
 
 ### 시크릿 관리 — 다층 방어
 
-필요한 시크릿은 Notion 토큰, Reddit OAuth(2개), LLM API 키다. 노출을 막기 위해 층을 쌓는다.
+필요한 시크릿은 Notion 토큰, Anthropic API 키, (보류된) Reddit OAuth 2개다. 노출을 막기 위해 층을 쌓는다.
 
 | 층 | 조치 | 효과 |
 |---|---|---|
@@ -731,7 +731,7 @@ python -m tracker.replay --profile a --threshold 70 --since 30d
 1. **Notion 빈 상위 페이지 URL** — 통합을 연결한 상태로
 2. **Notion 통합 토큰** — GitHub Secrets에 직접 입력
 3. **Reddit OAuth 앱** — client id / secret, GitHub Secrets에 직접 입력
-4. **LLM API 키** — GitHub Secrets에 직접 입력
+4. **Anthropic API 키** (`ANTHROPIC_API_KEY`) — GitHub Secrets에 직접 입력
 
 ### 다음 단계
 

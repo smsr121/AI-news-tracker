@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""샘플 보고서를 실제 Notion 페이지로 발행한다 — 디자인 결정을 눈으로 하기 위한 도구.
+
+    python scripts/preview_notion.py                    # 권장안(table + block bars)
+    python scripts/preview_notion.py --variant code     # D-1 후보 비교
+    python scripts/preview_notion.py --variant callout
+    python scripts/preview_notion.py --bars emoji       # D-2 후보 비교
+    python scripts/preview_notion.py --colored          # D-5: 근거별 callout 색
+    python scripts/preview_notion.py --cleanup          # 만든 샘플 전부 삭제
+
+LLM 을 쓰지 않는다. 본문은 PRD 15장 예시를 하드코딩한 것이다.
+파이프라인과 독립적이라 수집기가 없어도 돌아간다 — 디자인을 데이터보다 먼저 끝내기 위한 설계다.
+"""
+
+import argparse
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import notion_lib as nl  # noqa: E402
+
+KST = timezone(timedelta(hours=9))
+MARK = "[미리보기]"          # 정리할 때 이 표식으로 찾는다
+
+BARS = {
+    "block": ("█", "░"),
+    "shade": ("▓", "░"),
+    "emoji": ("🟦", "⬜"),
+}
+
+# 발행 근거별 callout 색 (D-5 후보)
+TRIGGER_COLOR = {
+    "확산 우세": "green_background",
+    "1차출처": "purple_background",
+    "반응속도": "orange_background",
+    "단독 돌파": "red_background",
+}
+
+
+# ── 샘플 데이터 (PRD 15장) ────────────────────────────────────
+
+SAMPLE_MAIN = {
+    "title": "OpenAI, GPT-5 발표",
+    "score": 88.1,
+    "trigger": "확산 우세",
+    "sources": ["official", "news", "community"],
+    "tags": ["모델"],
+    "n_sources": 5,
+    # (라벨, 정규화값, 기여점수, 비중%)
+    "breakdown": [("확산 D", 0.92, 50.6, 57),
+                  ("1차출처 P", 1.00, 25.0, 28),
+                  ("반응속도 V", 0.62, 12.4, 14)],
+    "bypass": None,
+    "body": [
+        ("무슨 일인가", [
+            "OpenAI가 새 대형 모델 GPT-5를 공개했다. 컨텍스트 창은 이전 세대보다 늘었고, "
+            "추론 시간 확장(inference-time scaling)을 기본으로 적용했다고 밝혔다. "
+            "API는 발표 당일부터 열렸으며 가격은 입력 100만 토큰당 $X, 출력 $Y로 공지됐다.",
+        ]),
+        ("왜 중요한가", [
+            "이 발표가 바꾸는 것은 성능 수치보다 가격 구조다. 같은 성능대의 기존 모델 대비 "
+            "출력 단가가 낮아지면서, 그동안 비용 때문에 미뤄졌던 장문 생성 작업이 실행 가능한 "
+            "범위로 들어온다.",
+            "다만 발표된 벤치마크는 자체 측정치다. 독립 검증이 나오기 전까지는 판단을 유보할 "
+            "필요가 있다.",
+        ]),
+        ("세부 내용", [
+            "컨텍스트 창은 1M 토큰. 최대 출력은 128K.",
+            "기존 세대에서 쓰이던 고정 사고 예산 방식은 제거됐고, 노력 수준(effort)을 "
+            "단계로 지정하는 방식으로 대체됐다.",
+        ]),
+        ("엇갈리는 시각", [
+            "__QUOTE__벤치마크가 자체 측정이라 비교 기준이 불명확하다는 지적이 나왔다.",
+            "__QUOTE__반면 초기 사용자들은 장문 작업에서 체감 차이가 크다는 반응을 보였다.",
+        ]),
+    ],
+    "sources_list": [
+        ("OpenAI", "Introducing GPT-5", "https://openai.com/index/introducing-gpt-5"),
+        ("Ars Technica", "OpenAI launches GPT-5", "https://arstechnica.com/ai/"),
+        ("The Verge", "What GPT-5 changes", "https://www.theverge.com/ai-artificial-intelligence"),
+    ],
+}
+
+SAMPLE_BYPASS = {
+    "title": "오픈소스 모델 공개 — 커뮤니티 급확산",
+    "score": 51.1,
+    "trigger": "단독 돌파",
+    "sources": ["community", "blogs"],
+    "tags": ["모델"],
+    "n_sources": 2,
+    "breakdown": [("확산 D", 0.565, 31.1, 61),
+                  ("반응속도 V", 1.00, 20.0, 39),
+                  ("1차출처 P", 0.00, 0.0, 0)],
+    "bypass": "커뮤니티 폭발",
+    "body": [
+        ("무슨 일인가", [
+            "공식 발표 없이 Hugging Face에 모델 가중치가 올라왔다. 게시 3시간 만에 "
+            "r/LocalLLaMA와 Hacker News에서 동시에 상위권에 올랐다.",
+        ]),
+        ("왜 중요한가", [
+            "점수는 51.1점으로 임계값 75에 한참 못 미친다. 그럼에도 발행된 이유는 "
+            "반응 속도가 30일 중앙값의 7.3배로 단독 돌파 조건(5배)을 넘겼기 때문이다.",
+            "정규화된 V는 1.0에서 천장을 치기 때문에, 이런 아웃라이어는 점수만으로는 "
+            "걸러낼 수 없다. 이 사례가 단독 돌파 규칙이 필요한 이유를 보여준다.",
+        ]),
+    ],
+    "sources_list": [
+        ("Hacker News", "Show HN: new open weights model", "https://news.ycombinator.com/"),
+        ("r/LocalLLaMA", "New model dropped", "https://www.reddit.com/r/LocalLLaMA/"),
+    ],
+}
+
+SAMPLE_FOLLOWUP = {
+    "title_suffix": "9/11",
+    "body": [
+        "발표 다음 날 독립 벤치마크 결과가 나왔다. 공개된 수치 중 두 항목에서 "
+        "자체 측정치와 차이가 확인됐다.",
+        "가격 정책도 일부 조정됐다. 배치 처리 할인율이 발표 시점과 다르게 공지됐다.",
+    ],
+    "sources_list": [
+        ("Ars Technica", "Independent benchmarks of GPT-5", "https://arstechnica.com/ai/"),
+    ],
+}
+
+
+# ── 렌더링 ────────────────────────────────────────────────────
+
+def bar(value, style, width=10):
+    filled_ch, empty_ch = BARS[style]
+    n = max(0, min(width, round(value * width)))
+    return filled_ch * n + empty_ch * (width - n)
+
+
+def score_blocks(sample, variant, bar_style):
+    """D-1 후보별로 점수 분해를 렌더링한다."""
+    bd = sample["breakdown"]
+    total = sample["score"]
+    thr = 75
+    if sample["bypass"]:
+        summary = f"{total} / 임계값 {thr} — 단독 돌파 ({sample['bypass']})"
+    else:
+        summary = f"{total} / 임계값 {thr}"
+
+    if variant == "table":
+        rows = [[label, bar(v, bar_style), f"{v:.2f}", f"{pts}점 ({share}%)"]
+                for label, v, pts, share in bd]
+        rows.append(["합계", "", "", summary])
+        return [nl.table(rows, 4)]
+
+    if variant == "code":
+        lines = [f"발행 근거: {sample['trigger']}", ""]
+        for label, v, pts, share in bd:
+            lines.append(f"  {label:10} {bar(v, bar_style)}  {v:.2f}   {pts:>5}점 ({share:>2}%)")
+        lines.append("  " + "─" * 42)
+        lines.append(f"  합계 {summary}")
+        return [nl.code("\n".join(lines))]
+
+    # callout
+    rich = [nl.rt(f"발행 근거: {sample['trigger']}\n", bold=True)]
+    for label, v, pts, share in bd:
+        rich.append(nl.rt(f"{label}  {bar(v, bar_style)}  {v:.2f}  {pts}점 ({share}%)\n"))
+    rich.append(nl.rt(f"합계 {summary}"))
+    return [nl.callout(rich, emoji="📊", color="gray_background")]
+
+
+def body_blocks(sample):
+    blocks = []
+    for heading, paras in sample["body"]:
+        blocks.append(nl.heading(heading, 2))
+        for p in paras:
+            if p.startswith("__QUOTE__"):
+                blocks.append(nl.quote(p.replace("__QUOTE__", "")))
+            else:
+                blocks.append(nl.paragraph(nl.rt(p)))
+    blocks.append(nl.heading("출처", 2))
+    for outlet, title, url in sample["sources_list"]:
+        blocks.append(nl.bullet(nl.rt(f"[{outlet}] "), nl.rt(title, link=url)))
+    return blocks
+
+
+def status_callout(sample, followups=None, color="gray_background"):
+    """페이지 최상단 상태 바.
+
+    Notion API 는 블록을 맨 앞에 삽입할 수 없다 (append 는 항상 끝, after 는
+    특정 블록 뒤). 그래서 후속 링크를 나중에 위에 붙이려면 이 블록이
+    페이지 생성 시점부터 존재해야 한다. 후속이 생기면 이 블록만 교체한다.
+    """
+    if followups:
+        rich = [nl.rt(f"후속 보고서 {len(followups)}건 → ")]
+        for i, (pid, label) in enumerate(followups):
+            if i:
+                rich.append(nl.rt(" · "))
+            rich.append(nl.rt(label, link=nl.page_url(pid)))
+        rich.append(nl.rt(f"\n발행 근거: {sample['trigger']}"))
+        return nl.callout(rich, emoji="📌", color=color)
+    return nl.callout([nl.rt(f"발행 근거: {sample['trigger']}")],
+                      emoji="📊", color=color)
+
+
+def create_page(db_id, sample, variant, bar_style, colored, now):
+    color = (TRIGGER_COLOR.get(sample["trigger"], "gray_background")
+             if colored else "gray_background")
+    children = ([status_callout(sample, None, color)]
+                + score_blocks(sample, variant, bar_style)
+                + [nl.divider()] + body_blocks(sample))
+
+    trigger = sample["trigger"]
+    page = nl.call("POST", "/pages", {
+        "parent": {"database_id": db_id},
+        "properties": {
+            "제목": {"title": [nl.rt(f"{MARK} {sample['title']}")]},
+            "발행일": {"date": {"start": now.isoformat()}},
+            "최종 활동일": {"date": {"start": now.isoformat()}},
+            "유형": {"select": {"name": "원본"}},
+            "점수": {"number": sample["score"]},
+            "발행 근거": {"select": {"name": trigger}},
+            "소스": {"multi_select": [{"name": s} for s in sample["sources"]]},
+            "태그": {"multi_select": [{"name": t} for t in sample["tags"]]},
+            "출처 수": {"number": sample["n_sources"]},
+        },
+        "children": children[:100],
+    })
+    return page["id"], color
+
+
+def create_followup(db_id, parent_id, parent_title, now):
+    fu = SAMPLE_FOLLOWUP
+    children = [
+        nl.callout([nl.rt("원본 보고서: "),
+                    nl.rt(parent_title, link=nl.page_url(parent_id)),
+                    nl.rt(" (9/10)")], emoji="⬅️"),
+        nl.divider(),
+        nl.heading("새로 밝혀진 것", 2),
+    ]
+    for p in fu["body"]:
+        children.append(nl.paragraph(nl.rt(p)))
+    children.append(nl.heading("출처", 2))
+    for outlet, title, url in fu["sources_list"]:
+        children.append(nl.bullet(nl.rt(f"[{outlet}] "), nl.rt(title, link=url)))
+
+    page = nl.call("POST", "/pages", {
+        "parent": {"database_id": db_id},
+        "properties": {
+            "제목": {"title": [nl.rt(f"{MARK} ↳ 후속 · {parent_title} ({fu['title_suffix']})")]},
+            "발행일": {"date": {"start": (now + timedelta(days=1)).isoformat()}},
+            "유형": {"select": {"name": "후속"}},
+            "관련 사건": {"relation": [{"id": parent_id}]},
+        },
+        "children": children,
+    })
+    return page["id"]
+
+
+def refresh_status_callout(parent_id, sample, followups, color="gray_background"):
+    """원본 최상단 상태 callout 을 후속 링크가 포함된 내용으로 교체한다.
+
+    맨 앞 삽입이 불가능하므로 '추가'가 아니라 '교체'다 — 그래서 페이지 생성 시
+    이 블록을 미리 만들어 둔다 (status_callout 참조).
+    """
+    first = nl.call("GET", f"/blocks/{parent_id}/children?page_size=1").get("results", [])
+    if not first or first[0]["type"] != "callout":
+        raise RuntimeError("최상단 callout 을 찾지 못했다 — 페이지 구조가 예상과 다르다")
+    block = status_callout(sample, followups, color)
+    nl.call("PATCH", f"/blocks/{first[0]['id']}", {"callout": block["callout"]})
+
+
+def cleanup(db_id):
+    print("\n미리보기 페이지 정리\n" + "─" * 52)
+    res = nl.call("POST", f"/databases/{db_id}/query", {"page_size": 100})
+    n = 0
+    for page in res.get("results", []):
+        title = "".join(t.get("plain_text", "")
+                        for t in page["properties"]["제목"]["title"])
+        if MARK in title:
+            nl.call("PATCH", f"/pages/{page['id']}", {"archived": True})
+            nl.ok(f"삭제: {title[:50]}")
+            n += 1
+    print("─" * 52)
+    print(f"{n}건 정리됨.\n")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--variant", choices=["table", "code", "callout"], default="table",
+                    help="D-1: 점수 분해 표현 방식")
+    ap.add_argument("--bars", choices=list(BARS), default="block",
+                    help="D-2: 막대 문자")
+    ap.add_argument("--colored", action="store_true",
+                    help="D-5: 발행 근거별 callout 색 적용")
+    ap.add_argument("--cleanup", action="store_true", help="만든 샘플 전부 삭제")
+    args = ap.parse_args()
+
+    text = (nl.ROOT / "config" / "notion.yaml").read_text(encoding="utf-8")
+    m = re.search(r'database:\s*\n\s*id:\s*"([^"]+)"', text)
+    if not m:
+        nl.fail("config/notion.yaml 에 database.id 가 없다. 먼저 create_db.py 를 실행할 것.")
+        return 1
+    db_id = m.group(1)
+
+    if args.cleanup:
+        return cleanup(db_id)
+
+    print(f"\n미리보기 발행  (variant={args.variant}, bars={args.bars},"
+          f" colored={args.colored})\n" + "─" * 52)
+    now = datetime.now(KST).replace(microsecond=0)
+
+    main_id, color = create_page(db_id, SAMPLE_MAIN, args.variant, args.bars, args.colored, now)
+    nl.ok(f"원본 — {SAMPLE_MAIN['title']} ({SAMPLE_MAIN['score']}점)")
+
+    bypass_id, _ = create_page(db_id, SAMPLE_BYPASS, args.variant, args.bars, args.colored, now)
+    nl.ok(f"단독 돌파 — {SAMPLE_BYPASS['title']} ({SAMPLE_BYPASS['score']}점)")
+
+    fu_id = create_followup(db_id, main_id, SAMPLE_MAIN["title"], now)
+    nl.ok("후속 — 별도 페이지 + Relation 연결")
+
+    refresh_status_callout(main_id, SAMPLE_MAIN, [(fu_id, "9/11 벤치마크 반박")], color)
+    nl.ok("원본 최상단 상태 callout 을 후속 링크 포함으로 교체")
+
+    print("─" * 52)
+    print(f"DB:  {nl.page_url(db_id)}")
+    print("\n확인 후 정리:  python scripts/preview_notion.py --cleanup\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

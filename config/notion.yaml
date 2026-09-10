@@ -35,7 +35,7 @@ parent_page:
 # DB 는 코드로 생성한다 (DESIGN.md 6.1절 속성표 기준).
 # 생성 후 여기에 database_id 를 기록한다.
 database:
-  id: null                        # 생성 전
+  id: "3d750b64-1268-816f-b593-fc411643a2ec"
   name: "AI 이슈 보고서"
 
 # 호출 제약 (DESIGN.md 3.4절)
