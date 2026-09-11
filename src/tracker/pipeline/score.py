@@ -173,22 +173,46 @@ def score_all(clusters, engagement):
     return results
 
 
-def write_log(results, when=None):
-    """채점 결과를 JSONL 로 남긴다. **임계값 미달 건도 전부 남긴다.**
+def _worth_logging(r):
+    """이 클러스터를 로그에 남길 가치가 있는가.
 
-    이 로그가 백테스트의 유일한 재료다. 미달 건을 빼면
-    "임계값을 낮췄다면 무엇이 들어왔을까" 를 되돌려볼 수 없다.
+    임계값 미달 건도 남기는 것이 원칙이다 — 그래야 "임계값을 낮췄다면
+    무엇이 들어왔을까" 를 되돌려볼 수 있다.
+
+    다만 **어떤 설정으로도 발행될 수 없는 것**까지 남길 필요는 없다.
+    실측상 클러스터의 97% 가 소스 1곳·커뮤니티 반응 0·공식 아님인
+    arXiv 논문이다. 이것들은 임계값을 아무리 낮춰도 순위에 오르지 않는다.
+    하루 6회 × 313건을 전부 남기면 로그가 연 45MB 로 불어난다.
+
+    그래서 '신호가 하나라도 있는 것'만 남긴다. 연 8MB 수준이 된다.
+    """
+    v = r.vars
+    return (v.get("n_sources_raw", 0) >= 2
+            or v.get("hn_points", 0) > 0
+            or v.get("P", 0) > 0
+            or r.published)
+
+
+def write_log(results, when=None):
+    """채점 결과를 JSONL 로 남긴다.
+
+    하루 한 파일이고 **실행할 때마다 그날 파일을 새로 쓴다**(append 아님).
+    4시간마다 덧붙이면 같은 사건이 하루 6번 쌓인다.
+    대신 하루 안에서의 점수 변화 이력은 남지 않는다 — 임계값 백테스트에는
+    필요 없는 정보라 크기를 택했다.
     """
     cfg = (config.scoring().get("logging") or {})
     if not cfg.get("log_all_clusters", True):
         results = [r for r in results if r.published]
+    else:
+        results = [r for r in results if _worth_logging(r)]
 
     when = when or datetime.now(timezone.utc)
     pattern = cfg.get("path", "logs/scores/{date}.jsonl")
     path = config.ROOT / pattern.format(date=when.strftime("%Y-%m-%d"))
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(path, "a", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         for r in results:
             c = r.cluster
             f.write(json.dumps({

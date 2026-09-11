@@ -1,0 +1,93 @@
+name: 수집 및 채점
+
+# 하루 3회. 목표가 속도가 아니라 정보의 질이므로 자주 돌릴 이유가 없다.
+# a안이 어차피 확산이 쌓이길 6~18시간 기다리므로 폴링을 빨리 해도
+# 발행이 빨라지지 않는다.
+#
+# 가장 짧은 피드 창이 TechCrunch 1.6일(약 38시간)이라
+# 8시간 간격이면 4번 연속 실패해도 기사를 잃지 않는다.
+on:
+  schedule:
+    # UTC 기준. KST 로 07:00 / 15:00 / 23:00
+    - cron: "0 22,6,14 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "수집 기간(일)"
+        default: "7"
+      papers:
+        description: "arXiv 최대 건수"
+        default: "200"
+
+permissions:
+  contents: write        # 채점 로그를 저장소에 커밋하기 위해 필요
+
+# 실행이 겹치면 로그 커밋이 충돌한다. 앞선 실행을 기다린다.
+concurrency:
+  group: track
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 의존성 설치
+        run: pip install -q -r requirements.txt
+
+      - name: 수집 및 채점
+        id: run
+        env:
+          # 발행을 아직 켜지 않았으므로 Notion 토큰은 필요 없다.
+          # publish 단계를 붙일 때 여기에 추가한다.
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python scripts/pipeline_dry.py \
+            --days "${{ github.event.inputs.days || 7 }}" \
+            --papers "${{ github.event.inputs.papers || 200 }}" \
+            --log | tee run.log
+          echo "published=$(grep -oP '발행 \K[0-9]+(?=건)' run.log | head -1)" >> "$GITHUB_OUTPUT"
+
+      - name: 실행 요약
+        if: always()
+        run: |
+          {
+            echo "## 수집 결과"
+            echo '```'
+            sed -n '/^==*$/,$p' run.log | tail -40
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 채점 로그 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "채점 로그 $(date -u '+%Y-%m-%d %H:%M') UTC (발행 ${{ steps.run.outputs.published }}건)"
+          # 다른 실행이 먼저 푸시했을 수 있다. 리베이스 후 재시도.
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && exit 0
+            echo "푸시 실패 — 재시도 $i"
+            sleep 5
+          done
+          exit 1
+
+      - name: 실패 시 로그 보존
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-log-${{ github.run_id }}
+          path: run.log
+          retention-days: 14

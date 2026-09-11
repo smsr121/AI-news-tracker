@@ -157,7 +157,11 @@ def build(items):
         if target:
             target.add(item)
         else:
-            clusters.append(Cluster(f"c{len(clusters):04d}", item))
+            # 클러스터 id 를 순번(c0001)으로 두면 매 실행마다 값이 달라져
+            # 로그에서 같은 사건을 추적할 수 없다. 씨앗 항목의 id 를 쓴다.
+            # 항목을 시간순으로 처리하므로 씨앗은 그 사건의 가장 이른 글이고,
+            # 실행이 바뀌어도 같은 값이 나온다.
+            clusters.append(Cluster(item.id, item))
 
     multi = [c for c in clusters if c.n_sources_raw > 1]
     stats = {
