@@ -30,6 +30,14 @@ BARS = {
     "emoji": ("🟦", "⬜"),
 }
 
+# 그래프 라벨 — 내부 변수명(D/P/V)은 우리끼리 정한 기호라
+# 처음 보는 사람에게 아무 의미가 없다. 읽어서 바로 이해되는 말로 바꾼다.
+READABLE = {
+    "확산 D": "여러 곳이 다룸",
+    "1차출처 P": "공식 발표",
+    "반응속도 V": "커뮤니티 반응",
+}
+
 # 발행 근거별 callout 색 (D-5 후보)
 TRIGGER_COLOR = {
     "확산 우세": "green_background",
@@ -133,6 +141,148 @@ def bar(value, style, width=10):
     return filled_ch * n + empty_ch * (width - n)
 
 
+# ── 세로 막대 그래프 ──────────────────────────────────────────
+#
+# Notion 에는 차트 블록이 없고 CSS 도 못 넣는다. 대신 rich_text 는
+# 고정 팔레트 색을 지원하므로, 표의 각 칸에 색을 입힌 블록 문자를 쌓아
+# 세로 막대를 만든다.
+#
+# 핵심: 블록 요소 문자(U+2581~U+2588)는 한 글자 안에서 아래부터 높이가 차오른다.
+# 그래서 표의 행을 쌓지 않아도 한 줄에 세로 막대가 만들어진다.
+STEPS = "▁▂▃▄▅▆▇█"   # 1/8 높이 → 꽉 참
+BAR_WIDTH = 3         # 막대 하나의 가로 두께 (문자 반복 수)
+
+
+def value_color(value):
+    """값이 클수록 빨강. 파랑 → 노랑 → 빨강."""
+    if value < 0.4:
+        return "blue"
+    if value < 0.7:
+        return "yellow"
+    return "red"
+
+
+def bar_glyph(value):
+    """값(0~1)을 높이 문자 하나로 바꾼다."""
+    if value <= 0:
+        return "▁", "gray"
+    idx = min(len(STEPS) - 1, max(0, round(value * len(STEPS)) - 1))
+    return STEPS[idx], value_color(value)
+
+
+def vbar_table(breakdown):
+    """세로 막대 그래프 (mini). 표 2행 — 막대 줄과 라벨 줄.
+
+    가장 컴팩트하지만 표 셀은 본문 크기로 고정이라 막대가 작다.
+    """
+    bars, labels = [], []
+    for label, value, _pts, _share in breakdown:
+        glyph, color = bar_glyph(value)
+        bars.append([nl.rt(glyph * BAR_WIDTH, color=color)])
+        labels.append([nl.rt(label)])
+    return nl.table([bars, labels], len(breakdown))
+
+
+def vbar_big(breakdown):
+    """세로 막대 그래프 (big). heading 블록으로 글자 자체를 키운다.
+
+    표 셀은 폰트 크기를 못 바꾸므로 표를 쓰지 않는다.
+    대신 비례폭 폰트라 라벨과 막대의 좌우 정렬은 정확하지 않다.
+    """
+    bar_rich, label_rich = [], []
+    for i, (label, value, _pts, _share) in enumerate(breakdown):
+        glyph, color = bar_glyph(value)
+        if i:
+            bar_rich.append(nl.rt("  "))
+            label_rich.append(nl.rt("   "))
+        bar_rich.append(nl.rt(glyph * BAR_WIDTH, color=color))
+        label_rich.append(nl.rt(label))
+    return [
+        {"object": "block", "type": "heading_1",
+         "heading_1": {"rich_text": bar_rich}},
+        nl.paragraph(*label_rich),
+    ]
+
+
+# 세로로 보이려면 높이 > 폭 이어야 한다.
+# 표 행 하나가 약 32px 이므로 8행이면 약 256px.
+# 막대 폭은 좁게 가져가야 비율이 산다 — 3글자면 약 24px.
+STACK_LEVELS = 8      # 픽셀 방식의 높이 단계
+STACK_CELL = "███"    # 좁게. 넓히면 다시 가로 줄처럼 보인다
+
+
+def stack_color(level):
+    """막대 안에서 아래→위로 파랑 → 노랑 → 주황 → 빨강.
+
+    Notion 팔레트는 10색 고정이고 임의 색상도 그라데이션도 못 넣는다.
+    부드럽게 보이게 하려면 쓸 수 있는 색을 최대한 촘촘히 끼워 넣는 수밖에 없다.
+    이 램프에 쓸 만한 건 blue / yellow / orange / red 넷이다.
+    """
+    ratio = level / STACK_LEVELS
+    if ratio <= 0.25:
+        return "blue"
+    if ratio <= 0.50:
+        return "yellow"
+    if ratio <= 0.75:
+        return "orange"
+    return "red"
+
+
+NBSP = " "       # 일반 공백은 줄 끝에서 잘릴 수 있어 non-breaking space 를 쓴다
+
+# 이모지 사각형은 '색'이 아니라 '그림'이라 Notion 팔레트 제약을 받지 않는다.
+# 배경색(파스텔 고정)이나 글자색으로는 낼 수 없는 진한 원색이 나온다.
+EMOJI_SQUARE = {"blue": "🟦", "yellow": "🟨", "orange": "🟧",
+                "red": "🟥", "gray": "⬜"}
+EMOJI_WIDTH = 2   # 이모지는 글자 두 칸 폭이라 2개면 충분하다
+
+
+def vbar_stack(breakdown, style="bg"):
+    """세로 막대 그래프. 막대 하나가 셀 하나 안에 들어간다.
+
+    단계마다 셀을 나누면 Notion 이 셀 경계선과 여백을 그려서 막대가 토막난다.
+    그래서 한 셀 안에서 줄바꿈으로 쌓는다.
+
+    칠하는 방법이 세 가지다. Notion 의 color 속성은 글자색이거나 배경색이거나
+    둘 중 하나만 되므로(겹칠 수 없다) 진하기와 매끈함을 동시에 얻을 수 없다:
+
+      style="bg"     배경색.   틈이 없지만 팔레트가 파스텔 고정이라 흐리다.
+                               배경색은 형광펜 용도라 진한 값 자체가 존재하지 않는다.
+      style="vivid"  글자색.   더 진하지만 줄 사이에 미세한 틈이 남는다.
+      style="emoji"  이모지.   색이 아니라 그림이라 팔레트 제약을 안 받는다.
+                               가장 진하지만 역시 줄 틈이 있고 크기를 못 줄인다.
+
+    빈 단계도 같은 폭의 투명한 줄로 채워서 모든 막대가 바닥에 정렬되게 한다.
+    """
+    def fill(color, tail):
+        if style == "emoji":
+            return nl.rt(EMOJI_SQUARE[color] * EMOJI_WIDTH + tail)
+        if style == "vivid":
+            return nl.rt(STACK_CELL + tail, color=color)
+        return nl.rt(NBSP * len(STACK_CELL) + tail, color=color + "_background")
+
+    def blank(tail):
+        pad = EMOJI_WIDTH * 2 if style == "emoji" else len(STACK_CELL)
+        return nl.rt(NBSP * pad + tail)
+
+    bar_cells = []
+    for _label, value, _pts, _share in breakdown:
+        filled_to = round(value * STACK_LEVELS)
+        runs = []
+        for level in range(STACK_LEVELS, 0, -1):
+            tail = "" if level == 1 else "\n"
+            if level <= filled_to:
+                runs.append(fill(stack_color(level), tail))
+            elif level == 1 and value <= 0:
+                runs.append(fill("gray", tail))     # 값 0 의 바닥선
+            else:
+                runs.append(blank(tail))            # 자리만 차지해 바닥 정렬 유지
+        bar_cells.append(runs)
+
+    labels = [[nl.rt(READABLE.get(label, label))] for label, *_ in breakdown]
+    return nl.table([bar_cells, labels], len(breakdown))
+
+
 def score_blocks(sample, variant, bar_style):
     """D-1 후보별로 점수 분해를 렌더링한다."""
     bd = sample["breakdown"]
@@ -142,6 +292,21 @@ def score_blocks(sample, variant, bar_style):
         summary = f"{total} / 임계값 {thr} — 단독 돌파 ({sample['bypass']})"
     else:
         summary = f"{total} / 임계값 {thr}"
+
+    if variant == "mini":
+        return [vbar_table(bd)]
+
+    if variant == "big":
+        return vbar_big(bd)
+
+    if variant in ("bg", "stack"):
+        return [vbar_stack(bd, "bg")]
+
+    if variant == "vivid":
+        return [vbar_stack(bd, "vivid")]
+
+    if variant == "emoji":
+        return [vbar_stack(bd, "emoji")]
 
     if variant == "table":
         rows = [[label, bar(v, bar_style), f"{v:.2f}", f"{pts}점 ({share}%)"]
@@ -187,16 +352,22 @@ def status_callout(sample, followups=None, color="gray_background"):
     특정 블록 뒤). 그래서 후속 링크를 나중에 위에 붙이려면 이 블록이
     페이지 생성 시점부터 존재해야 한다. 후속이 생기면 이 블록만 교체한다.
     """
+    # 그래프에서 숫자를 뺐으므로 점수와 임계값은 여기로 옮긴다.
+    if sample["bypass"]:
+        line = (f"발행 근거: 단독 돌파 ({sample['bypass']})"
+                f"  ·  {sample['score']}점 / 임계값 75")
+    else:
+        line = f"발행 근거: {sample['trigger']}  ·  {sample['score']}점 / 임계값 75"
+
     if followups:
         rich = [nl.rt(f"후속 보고서 {len(followups)}건 → ")]
         for i, (pid, label) in enumerate(followups):
             if i:
                 rich.append(nl.rt(" · "))
             rich.append(nl.rt(label, link=nl.page_url(pid)))
-        rich.append(nl.rt(f"\n발행 근거: {sample['trigger']}"))
+        rich.append(nl.rt("\n" + line))
         return nl.callout(rich, emoji="📌", color=color)
-    return nl.callout([nl.rt(f"발행 근거: {sample['trigger']}")],
-                      emoji="📊", color=color)
+    return nl.callout([nl.rt(line)], emoji="📊", color=color)
 
 
 def create_page(db_id, sample, variant, bar_style, colored, now):
@@ -284,8 +455,9 @@ def cleanup(db_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", choices=["table", "code", "callout"], default="table",
-                    help="D-1: 점수 분해 표현 방식")
+    ap.add_argument("--variant",
+                    choices=["emoji", "vivid", "bg", "big", "mini", "table", "code", "callout"],
+                    default="emoji", help="D-1: 점수 분해 표현 방식")
     ap.add_argument("--bars", choices=list(BARS), default="block",
                     help="D-2: 막대 문자")
     ap.add_argument("--colored", action="store_true",

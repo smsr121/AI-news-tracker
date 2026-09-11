@@ -124,13 +124,24 @@ class NotionError(Exception):
 
 # ── 블록 생성 헬퍼 (DESIGN.md 5장 구현 계약) ──────────────────
 
-def rt(content, link=None, bold=False):
-    """rich_text 객체 하나. 2000자 제한은 호출부에서 처리한다."""
+def rt(content, link=None, bold=False, color=None):
+    """rich_text 객체 하나. 2000자 제한은 호출부에서 처리한다.
+
+    color 는 Notion 고정 팔레트만 받는다:
+      default gray brown orange yellow green blue purple pink red
+      (+ 각각 _background 접미사)
+    임의 색상(헥스)은 지원되지 않는다.
+    """
     o = {"type": "text", "text": {"content": content}}
     if link:
         o["text"]["link"] = {"url": link}
+    ann = {}
     if bold:
-        o["annotations"] = {"bold": True}
+        ann["bold"] = True
+    if color:
+        ann["color"] = color
+    if ann:
+        o["annotations"] = ann
     return o
 
 
@@ -170,10 +181,21 @@ def code(text, language="plain text"):
 
 
 def table(rows, width):
-    """rows: [[cell_text, ...], ...] — 각 셀은 문자열."""
+    """rows: [[cell, ...], ...]
+
+    각 셀은 문자열이거나 rich_text 객체의 리스트다.
+    빈 문자열/None 은 빈 셀이 된다.
+    """
     children = []
     for row in rows:
-        cells = [[rt(c)] if c else [] for c in row]
+        cells = []
+        for c in row:
+            if not c:
+                cells.append([])
+            elif isinstance(c, list):
+                cells.append(c)
+            else:
+                cells.append([rt(c)])
         while len(cells) < width:
             cells.append([])
         children.append({"object": "block", "type": "table_row",
@@ -185,3 +207,47 @@ def table(rows, width):
 
 def page_url(page_id):
     return "https://www.notion.so/" + page_id.replace("-", "")
+
+
+# ── 파일 업로드 ───────────────────────────────────────────────
+
+def upload_file(path, content_type="image/png"):
+    """로컬 파일을 Notion 에 올리고 file_upload id 를 돌려준다.
+
+    Notion 자체 저장소를 쓰므로 외부 호스팅(S3 등)이 필요 없다.
+    비공개 저장소의 raw URL 은 인증이 걸려 Notion 이 못 읽으므로 이 경로가 유일하다.
+    """
+    import mimetypes  # noqa: F401  (확장 시 사용)
+    from pathlib import Path as _P
+
+    name = _P(path).name
+    session = call("POST", "/file_uploads",
+                   {"mode": "single_part", "filename": name, "content_type": content_type})
+    upload_url, fid = session["upload_url"], session["id"]
+
+    boundary = "----notionupload7a3f"
+    body = bytearray()
+    body.extend(f"--{boundary}\r\n".encode())
+    body.extend(f'Content-Disposition: form-data; name="file"; filename="{name}"\r\n'.encode())
+    body.extend(f"Content-Type: {content_type}\r\n\r\n".encode())
+    body.extend(open(path, "rb").read())
+    body.extend(f"\r\n--{boundary}--\r\n".encode())
+
+    req = urllib.request.Request(
+        upload_url, method="POST", data=bytes(body),
+        headers={"Authorization": f"Bearer {token()}",
+                 "Notion-Version": API_VERSION,
+                 "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        result = json.loads(r.read())
+    if result.get("status") != "uploaded":
+        raise NotionError(0, f"업로드 미완료: {result.get('status')}", result)
+    return fid
+
+
+def image_block(file_upload_id, caption=None):
+    b = {"object": "block", "type": "image",
+         "image": {"type": "file_upload", "file_upload": {"id": file_upload_id}}}
+    if caption:
+        b["image"]["caption"] = [rt(caption)]
+    return b
