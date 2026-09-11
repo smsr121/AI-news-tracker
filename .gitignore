@@ -34,3 +34,7 @@ venv/
 Thumbs.db
 *.tmp
 .scratch/
+
+# 채점 로그는 커밋한다 (백테스트의 재료).
+# 단 임시 실험 로그는 제외.
+logs/scores/*.tmp.jsonl

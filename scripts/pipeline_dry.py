@@ -1,72 +1,93 @@
 #!/usr/bin/env python3
-"""수집 → 중복 제거 → 클러스터링을 끝까지 돌려 분포를 본다.
+"""수집 → 중복 제거 → 클러스터링 → 채점을 끝까지 돌린다.
 
     python scripts/pipeline_dry.py --days 7
+    python scripts/pipeline_dry.py --days 7 --log     # 채점 로그를 남긴다
 
-발행하지 않는다. n_sources 분포를 눈으로 확인해 임계값을 판단하기 위한 도구다.
+Notion 에 발행하지 않는다. 분포를 눈으로 확인하고 로그를 쌓기 위한 도구다.
 """
-import argparse, sys
+
+import argparse
+import sys
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 for _s in (sys.stdout, sys.stderr):
-    try: _s.reconfigure(encoding="utf-8", errors="replace")
-    except Exception: pass
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
-from tracker.collectors import rss, papers, community
-from tracker.pipeline import normalize, cluster
+from tracker.collectors import community, papers, rss   # noqa: E402
+from tracker.pipeline import cluster, normalize, score  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=7)
 ap.add_argument("--papers", type=int, default=200, help="arXiv 최대 건수")
-ap.add_argument("--top", type=int, default=12)
+ap.add_argument("--log", action="store_true", help="채점 결과를 로그에 남긴다")
 args = ap.parse_args()
 
-print(f"\n{'='*64}\n수집 (최근 {args.days}일)\n{'='*64}")
+BAR = "=" * 64
+
+# ── 수집 ──────────────────────────────────────────────────────
+print("\n" + BAR)
+print("수집 (최근 {}일)".format(args.days))
+print(BAR)
 items = []
 for klass in ("official", "news", "blogs"):
     got, rep = rss.collect(klass, args.days)
-    bad = [r for r in rep if r[1] == 0]
-    print(f"  {klass:10} {len(got):5}건   피드 {len(rep)}개 중 무수확 {len(bad)}개")
+    empty = [r for r in rep if r[1] == 0]
+    print("  {:10} {:5}건   피드 {}개 중 무수확 {}개".format(
+        klass, len(got), len(rep), len(empty)))
     items += got
 
 got, rep = papers.collect(args.days, args.papers)
-print(f"  {'papers':10} {len(got):5}건   {rep[0][2] or ''}")
+print("  {:10} {:5}건   {}".format("papers", len(got), rep[0][2] or ""))
 items += got
 
 got, rep, eng = community.collect(args.days)
-print(f"  {'community':10} {len(got):5}건   질의 {len(rep)}개")
+note = next((r[2] for r in rep if "필터" in r[0]), "")
+print("  {:10} {:5}건   {}".format("community", len(got), note))
 items += got
+print("\n  합계 {}건".format(len(items)))
 
-print(f"\n  합계 {len(items)}건")
-
-print(f"\n{'='*64}\n중복 제거\n{'='*64}")
+# ── 중복 제거 ─────────────────────────────────────────────────
+print("\n" + BAR)
+print("중복 제거")
+print(BAR)
 items, stats = normalize.dedupe(items)
 for k, v in stats.items():
-    print(f"  {k:10} {v}")
+    print("  {:10} {}".format(k, v))
 
-print(f"\n{'='*64}\n클러스터링\n{'='*64}")
+# ── 클러스터링 ────────────────────────────────────────────────
+print("\n" + BAR)
+print("클러스터링")
+print(BAR)
 clusters, cstats = cluster.build(items)
 for k, v in cstats.items():
-    print(f"  {k:14} {v}")
+    print("  {:14} {}".format(k, v))
 
-print(f"\n  n_sources_raw 분포 (상한 적용 전)")
-dist = Counter(c.n_sources_raw for c in clusters)
-for n in sorted(dist):
-    bar = "#" * min(50, dist[n])
-    print(f"    {n:2}곳  {dist[n]:5}개  {bar}")
+print("\n  n_sources_raw 분포 (상한 적용 전)")
+for n, cnt in sorted(Counter(c.n_sources_raw for c in clusters).items()):
+    print("    {:2}곳  {:5}개  {}".format(n, cnt, "#" * min(50, cnt)))
 
-print(f"\n  n_sources 분포 (클래스 상한 적용 후 — D 계산에 쓰는 값)")
-dist2 = Counter(c.n_sources() for c in clusters)
-for n in sorted(dist2):
-    print(f"    {n:2}곳  {dist2[n]:5}개")
+# ── 채점 ──────────────────────────────────────────────────────
+print("\n" + BAR)
+print("채점")
+print(BAR)
+results = score.score_all(clusters, eng)
+published = [r for r in results if r.published]
+print("  클러스터 {}개 → 발행 {}건\n".format(len(results), len(published)))
+print("  {:>6}  {:14} {:12} 제목".format("점수", "사유", "근거"))
+print("  " + "-" * 74)
+for r in sorted(published, key=lambda r: -r.score):
+    print("  {:6.1f}  {:14} {:12} {}".format(
+        r.score, str(r.published_by)[:13], str(r.trigger)[:11],
+        r.cluster.title[:40]))
 
-multi = sorted([c for c in clusters if c.n_sources_raw > 1],
-               key=lambda c: -c.n_sources_raw)
-print(f"\n{'='*64}\n여러 소스가 다룬 사건 상위 {args.top}\n{'='*64}")
-if not multi:
-    print("  없음 — 묶인 사건이 하나도 없다")
-for c in multi[:args.top]:
-    print(f"\n  [{c.n_sources_raw}곳 → 상한 후 {c.n_sources()}] {c.title[:66]}")
-    print(f"     tier={c.best_tier}  소스: {', '.join(sorted(c.source_keys))}")
+if args.log:
+    path = score.write_log(results)
+    print("\n채점 로그: {}".format(path))
+    print("  {}건 기록 (임계값 미달 포함 — 백테스트의 재료)".format(len(results)))
+    print("  확인:  python -m tracker.replay --threshold 70")

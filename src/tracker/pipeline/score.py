@@ -1,0 +1,208 @@
+"""채점 — config/scoring.yaml 을 해석해 적용한다.
+
+이 모듈의 목적은 **채점 규칙을 코드에 두지 않는 것**이다.
+가중치·임계값·단독돌파 조건은 전부 설정 파일에 있고, 여기서는 그것을 읽어
+평가할 뿐이다. 숫자를 고칠 때 파이썬 파일을 열 필요가 없다.
+
+모든 클러스터를 변수값까지 통째로 로그에 남긴다. 임계값 미달 건도 남긴다 —
+그래야 나중에 재수집 없이 "임계값이 달랐다면?" 을 되돌려볼 수 있다(replay.py).
+"""
+
+import json
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .. import config
+from ..expr import ExprError, evaluate
+
+TIER_P = {"tier1_lab": 1.0, "tier2_company": 0.6, "none": 0.0}
+
+
+class Scored:
+    """클러스터 하나의 채점 결과."""
+
+    __slots__ = ("cluster", "vars", "scores", "published_by", "trigger")
+
+    def __init__(self, cluster, variables, scores, published_by, trigger):
+        self.cluster = cluster
+        self.vars = variables
+        self.scores = scores
+        # 발행 사유: None(미발행) / "점수" / 단독돌파 규칙명
+        self.published_by = published_by
+        # 발행 근거 표시용 — 기여도 1위 축
+        self.trigger = trigger
+
+    @property
+    def published(self):
+        return self.published_by is not None
+
+    @property
+    def score(self):
+        return self.scores.get(config.scoring().get("active_profile", "a"), 0.0)
+
+
+def _percentile(value, population):
+    if not population:
+        return 0.0
+    return sum(1 for p in population if p <= value) / len(population)
+
+
+def variables_for(cluster, engagement, hn_points_pool):
+    """클러스터 하나의 변수를 계산한다.
+
+    정규화된 변수(D/P/V)와 상한 없는 원시 변수(n_sources_raw/hn_points)를
+    함께 돌려준다. 원시 변수는 단독 돌파 판정에만 쓴다 — 정규화가
+    아웃라이어 정보를 파괴하기 때문이다.
+    """
+    n = cluster.n_sources()
+    n_raw = cluster.n_sources_raw
+
+    best = None
+    for item in cluster.items:
+        e = engagement.get(item.id)
+        if e and (best is None or e["points"] > best["points"]):
+            best = e
+    hn_points = best["points"] if best else 0
+    hn_comments = best["comments"] if best else 0
+
+    variables = config.scoring().get("variables") or {}
+    d_formula = (variables.get("D") or {}).get("formula")
+    if d_formula:
+        try:
+            D = evaluate(d_formula, {"n_sources": n})
+        except ExprError:
+            D = math.log2(1 + n) / math.log2(5)
+    else:
+        D = math.log2(1 + n) / math.log2(5)
+    D = max(0.0, min(1.0, D))
+
+    return {
+        "D": D,
+        "P": TIER_P.get(cluster.best_tier, 0.0),
+        "V": _percentile(hn_points, hn_points_pool) if hn_points else 0.0,
+        # V_accel 은 같은 항목을 두 시점에 관측해야 계산된다.
+        # engagement 테이블에 시계열이 쌓이기 전까지는 0 이다.
+        "V_accel": 0.0,
+        # ── 원시 변수 (상한 없음) ──
+        "n_sources_raw": n_raw,
+        "hn_points": hn_points,
+        "hn_comments": hn_comments,
+        # V_ratio 는 30일 중앙값이 필요하다. 데이터가 쌓이면 채운다.
+        "V_ratio": 0.0,
+    }
+
+
+def _bypass(variables):
+    """단독 돌파 규칙을 평가한다. 걸린 규칙 이름을 돌려준다."""
+    cfg = config.scoring().get("bypass_rules") or {}
+    if not cfg.get("enabled", True):
+        return None
+    for rule in cfg.get("rules") or []:
+        cond = rule.get("when")
+        if not cond:
+            continue
+        try:
+            if evaluate(cond, variables):
+                return rule.get("name", "단독 돌파")
+        except ExprError:
+            # 아직 계산되지 않는 변수를 쓰는 규칙은 조용히 건너뛴다
+            # (예: V_ratio — 30일 데이터가 필요하다)
+            continue
+    return None
+
+
+def _dominant(variables, formula):
+    """기여도 1위 축의 이름. Notion 의 '발행 근거' 속성에 들어간다."""
+    labels = (config.scoring().get("score_breakdown") or {}).get("labels") or {}
+    best, best_val = None, -1.0
+    for key in ("D", "P", "V", "V_accel"):
+        if key not in variables:
+            continue
+        # 가중치를 알아내기 위해 해당 변수만 1, 나머지는 0 으로 두고 평가한다
+        probe = {k: (1.0 if k == key else 0.0) for k in variables}
+        probe.update({k: v for k, v in variables.items()
+                      if k not in ("D", "P", "V", "V_accel")})
+        try:
+            weight = evaluate(formula, probe)
+        except ExprError:
+            continue
+        contribution = weight * variables[key]
+        if contribution > best_val:
+            best, best_val = key, contribution
+    return labels.get(best, best or "?")
+
+
+def score_all(clusters, engagement):
+    """모든 클러스터를 채점한다. Scored 목록을 돌려준다."""
+    cfg = config.scoring()
+    profiles = cfg.get("profiles") or {}
+    active = cfg.get("active_profile", "a")
+    pool = sorted(e["points"] for e in engagement.values())
+
+    results = []
+    for cluster in clusters:
+        variables = variables_for(cluster, engagement, pool)
+
+        scores = {}
+        for name, profile in profiles.items():
+            formula = profile.get("formula")
+            if not formula:
+                continue
+            try:
+                scores[name] = round(evaluate(formula, variables), 1)
+            except ExprError:
+                scores[name] = 0.0
+
+        profile = profiles.get(active) or {}
+        threshold = profile.get("threshold", 65)
+        passed = scores.get(active, 0.0) >= threshold
+
+        rule = _bypass(variables)
+        if passed:
+            published_by = "점수"
+        elif rule:
+            published_by = rule
+        else:
+            published_by = None
+
+        trigger = (f"단독 돌파 ({rule})" if published_by == rule and rule
+                   else _dominant(variables, profile.get("formula", "")))
+
+        results.append(Scored(cluster, variables, scores, published_by, trigger))
+    return results
+
+
+def write_log(results, when=None):
+    """채점 결과를 JSONL 로 남긴다. **임계값 미달 건도 전부 남긴다.**
+
+    이 로그가 백테스트의 유일한 재료다. 미달 건을 빼면
+    "임계값을 낮췄다면 무엇이 들어왔을까" 를 되돌려볼 수 없다.
+    """
+    cfg = (config.scoring().get("logging") or {})
+    if not cfg.get("log_all_clusters", True):
+        results = [r for r in results if r.published]
+
+    when = when or datetime.now(timezone.utc)
+    pattern = cfg.get("path", "logs/scores/{date}.jsonl")
+    path = config.ROOT / pattern.format(date=when.strftime("%Y-%m-%d"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(path, "a", encoding="utf-8") as f:
+        for r in results:
+            c = r.cluster
+            f.write(json.dumps({
+                "ts": when.isoformat(),
+                "cluster_id": c.id,
+                "title": c.title,
+                "sources": sorted(c.source_keys),
+                "tier": c.best_tier,
+                "n_sources": c.n_sources(),
+                "vars": {k: (round(v, 4) if isinstance(v, float) else v)
+                         for k, v in r.vars.items()},
+                "scores": r.scores,
+                "published_by": r.published_by,
+                "trigger": r.trigger,
+                "urls": [i.url for i in c.items][:5],
+            }, ensure_ascii=False) + "\n")
+    return path

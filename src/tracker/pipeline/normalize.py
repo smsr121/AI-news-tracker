@@ -26,6 +26,11 @@ def dedupe(items):
         if key in by_url:
             dup_url += 1
             cur = by_url[key]
+            # 소스를 합치지 **않는다.**
+            # 같은 URL 이면 같은 문서다. HN 이 openai.com 링크를 올린 것은
+            # 독립 취재가 아니라 같은 글을 공유한 것이므로 확산(D)으로 세면
+            # 이중 계산이 된다. 확산은 '다른 문서가 같은 사건을 다루는 것'이다.
+            # 커뮤니티의 기여는 D 가 아니라 V(반응 속도)로 들어간다.
             if tier_rank.get(item.source_tier, 0) > tier_rank.get(cur.source_tier, 0):
                 by_url[key] = item
             continue
@@ -41,6 +46,7 @@ def dedupe(items):
         if tkey in by_title:
             dup_title += 1
             cur = by_title[tkey]
+            # URL 이 달라도 제목이 같으면 같은 글의 재게시로 본다. 위와 동일.
             if tier_rank.get(item.source_tier, 0) > tier_rank.get(cur.source_tier, 0):
                 by_title[tkey] = item
             continue

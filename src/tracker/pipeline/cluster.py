@@ -69,8 +69,16 @@ class Cluster:
 
     # ── D 변수의 근거 ────────────────────────────────────────
     @property
+    def source_pairs(self):
+        """(클래스, 키) 쌍 전부. 중복 제거로 합쳐진 출처까지 포함한다."""
+        pairs = set()
+        for i in self.items:
+            pairs |= i.all_sources
+        return pairs
+
+    @property
     def source_keys(self):
-        return {i.source_key for i in self.items}
+        return {k for _c, k in self.source_pairs}
 
     @property
     def n_sources_raw(self):
@@ -85,8 +93,8 @@ class Cluster:
         """
         caps = (config.scoring().get("diffusion") or {}).get("class_caps") or {}
         per_class = {}
-        for item in self.items:
-            per_class.setdefault(item.source_class, set()).add(item.source_key)
+        for klass, key in self.source_pairs:
+            per_class.setdefault(klass, set()).add(key)
         total = 0
         for klass, keys in per_class.items():
             total += min(len(keys), caps.get(klass, 1))

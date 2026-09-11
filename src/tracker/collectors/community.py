@@ -12,7 +12,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 
-from .. import config, fetch
+from .. import config, fetch, relevance
 from ..models import Item
 
 ALGOLIA = "https://hn.algolia.com/api/v1/search"
@@ -43,6 +43,7 @@ def collect(max_age_days=14):
     since = int((datetime.now(timezone.utc) - timedelta(days=max_age_days)).timestamp())
 
     seen, items, engagement, report = set(), [], {}, []
+    filtered = 0
 
     for q in queries:
         url = ALGOLIA + "?" + urlencode({
@@ -67,6 +68,14 @@ def collect(max_age_days=14):
 
             # Ask HN 등 외부 URL 이 없는 글은 HN 자체 페이지를 쓴다.
             link = h.get("url") or f"https://news.ycombinator.com/item?id={object_id}"
+
+            # Algolia 는 본문까지 검색하므로 AI 와 무관한 글이 섞여 들어온다.
+            # (실측: AirPods 5, No Man's Sky, bzip3, LibreOffice ...)
+            # 걸러내지 않으면 단독 돌파 규칙을 타고 그대로 발행된다.
+            if not relevance.is_relevant(h.get("title", ""), link):
+                filtered += 1
+                continue
+
             created = datetime.fromtimestamp(h.get("created_at_i", 0), timezone.utc)
 
             item = Item(
@@ -86,5 +95,8 @@ def collect(max_age_days=14):
             }
             added += 1
         report.append((f"hn:{q}", added, None))
+
+    if filtered:
+        report.append(("hn:필터", 0, f"AI 무관 {filtered}건 제외"))
 
     return items, report, engagement

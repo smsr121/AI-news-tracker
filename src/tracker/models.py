@@ -62,7 +62,7 @@ class Item:
 
     __slots__ = ("source_class", "source_key", "source_tier", "url",
                  "url_canonical", "id", "title", "summary",
-                 "published_at", "fetched_at", "outbound_links")
+                 "published_at", "fetched_at", "outbound_links", "also_seen_in")
 
     def __init__(self, source_class, source_key, source_tier, url, title,
                  summary=None, published_at=None, outbound_links=None):
@@ -79,6 +79,19 @@ class Item:
         # 기사 본문이 링크한 외부 URL. P 승격 규칙에 쓴다
         # (sources.yaml 의 primary_link_promotion).
         self.outbound_links = outbound_links or []
+
+        # 같은 URL 이 다른 소스에서도 들어왔을 때 그 출처들.
+        # {(source_class, source_key), ...}
+        #
+        # 중복 제거는 항목을 하나로 줄이지만 **소스 정보까지 버리면 안 된다.**
+        # 예: Mistral 공식 발표가 HN 에도 올라오면 실제로는 2곳(공식+커뮤니티)이
+        # 다룬 것인데, HN 항목을 지우면서 그 사실을 잃으면 D 가 과소평가된다.
+        self.also_seen_in = set()
+
+    @property
+    def all_sources(self):
+        """이 항목을 실은 모든 (클래스, 키) 쌍. D 계산에 쓴다."""
+        return {(self.source_class, self.source_key)} | self.also_seen_in
 
     @property
     def title_key(self):
