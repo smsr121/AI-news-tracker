@@ -18,8 +18,8 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import notion_lib as nl  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from tracker import notion as nl  # noqa: E402
 
 RELATION_PROP = "관련 사건"
 SYNCED_PROP = "후속 보고서"

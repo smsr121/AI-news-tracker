@@ -18,8 +18,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import notion_lib as nl  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from tracker import notion as nl  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 MARK = "[미리보기]"          # 정리할 때 이 표식으로 찾는다

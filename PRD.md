@@ -802,7 +802,27 @@ ai-issue-tracker/
 
 4단계에서 **임계값 미달 건까지 전부** 로그에 남기는 것이 백테스트의 전제다. 여기서 걸러버리면 나중에 재평가할 재료가 없어진다.
 
-### 14.3 실패 격리
+### 14.3 구현 현황 (2026-09-11)
+
+| 모듈 | 상태 |
+|---|---|
+| `collectors/rss.py` (official·news·blogs) | ✅ |
+| `collectors/papers.py` (arXiv) | ✅ |
+| `collectors/community.py` (HN) | ✅ · Reddit 은 보류 |
+| `collectors/index_poller.py` (Anthropic·Meta) | ❌ 미구현 |
+| `relevance.py` (AI 관련성 필터) | ✅ |
+| `pipeline/normalize.py` | ✅ |
+| `pipeline/cluster.py` | ✅ |
+| `pipeline/score.py` + 채점 로그 | ✅ |
+| `pipeline/replay.py` (백테스트) | ✅ |
+| `pipeline/extract.py` (본문 추출) | ❌ 미구현 |
+| `pipeline/report.py` (LLM) | ⚠️ `report_stub.py` 로 임시 대체 |
+| `pipeline/publish.py` (Notion) | ✅ · 자동화에 미연결 |
+| `.github/workflows/track.yml` | ✅ 하루 3회 |
+
+**현재 운영 상태**: 수집·채점·로그만 자동으로 돈다. **Notion 발행은 켜지 않았다** — 2주치 로그로 임계값을 확정한 뒤 켠다.
+
+### 14.4 실패 격리
 
 - 소스 하나가 실패해도 나머지는 계속 진행한다. 실패는 로그에 남기고 그 소스만 건너뛴다
 - Notion 발행 실패 시 `publish_log`에 기록하지 않아 다음 실행에서 재시도된다
