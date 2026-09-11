@@ -173,7 +173,7 @@ AI 분야는 정보 유입량이 개인이 따라갈 수 있는 수준을 넘어
 | tier1_lab | OpenAI, Google DeepMind, Mistral |
 | tier2_company | Google Blog(AI), Google Research, Hugging Face, NVIDIA, Stability |
 
-- 예상 유입: 하루 ~5건 (Hugging Face 제외 시)
+- **실측 유입: 하루 약 2.5건** (2026-09-11, 피드 보유분과 보유 기간으로 산출)
 
 > **Anthropic과 Meta AI는 공식 RSS가 없다.** 두 곳 모두 흔한 피드 경로가 전부 404였고, 페이지 HTML에 RSS 자동탐색 링크도 없다. 그대로 두면 `P = 1.0`을 못 받아 a안에서 25점을 손해 보므로, **인덱스 폴러**로 별도 처리한다 — 4.7절.
 
@@ -182,14 +182,18 @@ AI 분야는 정보 유입량이 개인이 따라갈 수 있는 수준을 넘어
 기술 매체 RSS. 커버리지는 넓지만 받아쓰기 기사가 많아 클러스터링 의존도가 높다.
 
 - TechCrunch AI, The Verge AI, Ars Technica AI, MIT Tech Review AI, WIRED AI, IEEE Spectrum AI, The Register AI
-- 예상 유입: 하루 ~150건
+- **실측 유입: 하루 약 25건** (초안 추정 150건은 과대했다)
+
+> **피드는 아카이브가 아니라 창(window)이다.** TechCrunch 는 1.6일치(19건), The Verge 는 1.5일치(10건)만 보관한다. 4시간 간격 수집이면 여유 있지만, **수집이 이틀 이상 멈추면 그 사이 기사는 영구히 받을 수 없다.** Actions 실패를 오래 방치하면 안 되는 이유다.
 
 ### 4.3 블로그 (blogs)
 
 개인 블로그와 뉴스레터. 큐레이션 품질이 매우 높아 "무엇이 중요한가"에 대한 판단이 이미 한 번 걸러져 있다.
 
 - Simon Willison, Interconnects, Ahead of AI, Last Week in AI, Import AI, One Useful Thing, SemiAnalysis, Karpathy, Lilian Weng
-- 예상 유입: 하루 ~10건
+- **실측 유입: 하루 약 4건.** 대부분은 발행이 드물고(Karpathy·Lilian Weng 은 수개월에 한 번) Simon Willison 혼자 하루 3건을 차지한다
+
+> **Simon Willison 은 AI 외 주제도 많이 쓴다.** 실측 표본에 Datasette 릴리스, Shopify 모바일 같은 항목이 섞여 있었다. 블로그 클래스에는 키워드 필터가 필요할 수 있다 — `CHECKLIST.md` C-4.
 
 > **주의 — 이들은 서로 독립이 아니다.** 상당수가 같은 HN 글을 보고 쓴다. 그대로 `n_sources`에 넣으면 블로거 5명이 "독립 출처 5곳"으로 잡혀 `D`가 부풀려진다. 4.6절의 상한 규칙으로 처리한다.
 

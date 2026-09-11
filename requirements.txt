@@ -1,0 +1,7 @@
+# ASCII only.
+# Old pip on a Korean-locale Windows box decodes this file as cp949 and
+# crashes on non-ASCII bytes. Rationale for each dependency is in Korean
+# in docs/dependencies.md -- keep this file plain.
+
+PyYAML>=6.0
+feedparser>=6.0
