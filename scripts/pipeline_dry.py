@@ -87,7 +87,8 @@ for r in sorted(published, key=lambda r: -r.score):
         r.cluster.title[:40]))
 
 if args.log:
-    path = score.write_log(results)
+    path, n = score.write_log(results)
     print("\n채점 로그: {}".format(path))
-    print("  {}건 기록 (임계값 미달 포함 — 백테스트의 재료)".format(len(results)))
+    print("  {}건 기록 (전체 {}개 중 신호 있는 것만 — 백테스트의 재료)".format(
+        n, len(results)))
     print("  확인:  python -m tracker.replay --threshold 70")

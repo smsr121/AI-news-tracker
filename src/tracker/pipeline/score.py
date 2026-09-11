@@ -229,4 +229,4 @@ def write_log(results, when=None):
                 "trigger": r.trigger,
                 "urls": [i.url for i in c.items][:5],
             }, ensure_ascii=False) + "\n")
-    return path
+    return path, len(results)
