@@ -337,7 +337,7 @@ callout도 table도 쓰지 않는다. **가볍게 유지하는 것이 목적**�
           [ { "type": "text", "text": { "content": "합계" } } ],
           [ ],
           [ ],
-          [ { "type": "text", "text": { "content": "88.1 / 임계값 75" } } ]
+          [ { "type": "text", "text": { "content": "92.0 / 임계값 65" } } ]
       ] } }
     ]
   }
