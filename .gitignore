@@ -38,3 +38,7 @@ Thumbs.db
 # 채점 로그는 커밋한다 (백테스트의 재료).
 # 단 임시 실험 로그는 제외.
 logs/scores/*.tmp.jsonl
+
+# 커버 PNG 임시 파일 (preview_notion / publish 가 매번 다시 그린다)
+data/_cover*.png
+data/_hub_cover*.png

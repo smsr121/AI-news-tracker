@@ -124,7 +124,7 @@ class NotionError(Exception):
 
 # ── 블록 생성 헬퍼 (DESIGN.md 5장 구현 계약) ──────────────────
 
-def rt(content, link=None, bold=False, color=None):
+def rt(content, link=None, bold=False, color=None, code=False, italic=False):
     """rich_text 객체 하나. 2000자 제한은 호출부에서 처리한다.
 
     color 는 Notion 고정 팔레트만 받는다:
@@ -138,6 +138,10 @@ def rt(content, link=None, bold=False, color=None):
     ann = {}
     if bold:
         ann["bold"] = True
+    if code:
+        ann["code"] = True
+    if italic:
+        ann["italic"] = True
     if color:
         ann["color"] = color
     if ann:
@@ -150,9 +154,16 @@ def paragraph(*rich):
             "paragraph": {"rich_text": list(rich)}}
 
 
-def heading(text, level=2):
+def heading(text, level=2, children=None, color=None):
+    """children 을 주면 토글 heading 이 된다 (접힌 채로 생성된다)."""
     key = f"heading_{level}"
-    return {"object": "block", "type": key, key: {"rich_text": [rt(text)]}}
+    body = {"rich_text": [rt(text)] if isinstance(text, str) else list(text)}
+    if color:
+        body["color"] = color
+    if children is not None:
+        body["is_toggleable"] = True
+        body["children"] = list(children)
+    return {"object": "block", "type": key, key: body}
 
 
 def divider():
@@ -168,11 +179,48 @@ def bullet(*rich):
             "bulleted_list_item": {"rich_text": list(rich)}}
 
 
-def callout(rich, emoji="📌", color="gray_background"):
-    return {"object": "block", "type": "callout",
-            "callout": {"rich_text": rich if isinstance(rich, list) else [rt(rich)],
-                        "icon": {"type": "emoji", "emoji": emoji},
-                        "color": color}}
+def icon(name, color="gray"):
+    """Notion 네이티브 아이콘. 페이지 icon 과 callout icon 양쪽에 쓴다.
+
+    2026-09-11 실측: API 버전 2022-06-28 에서도 동작한다.
+    이름은 아이콘 피커 툴팁 이름(대소문자·공백 무관). 없는 이름은 400.
+    확인된 이름: globe megaphone fire flash redirect chart bookmark newspaper
+                 link alert warning eye clock star target archive document
+                 "arrows left right" "speech bubble" gavel question
+    색: gray lightgray brown yellow orange green blue purple pink red
+    """
+    return {"type": "icon", "icon": {"name": name, "color": color}}
+
+
+def callout(rich, emoji="📌", color="gray_background", icon_obj=None, children=None):
+    """icon_obj 를 주면 emoji 대신 그것을 쓴다 (icon() 결과).
+
+    color="default" 는 배경 없이 회색 외곽선만 그린다.
+    """
+    body = {"rich_text": rich if isinstance(rich, list) else [rt(rich)],
+            "icon": icon_obj or {"type": "emoji", "emoji": emoji},
+            "color": color}
+    if children:
+        body["children"] = list(children)
+    return {"object": "block", "type": "callout", "callout": body}
+
+
+def bookmark(url, caption=None):
+    b = {"object": "block", "type": "bookmark", "bookmark": {"url": url}}
+    if caption:
+        b["bookmark"]["caption"] = [rt(caption)]
+    return b
+
+
+def columns(cols):
+    """cols: [(width_ratio, [blocks...]), ...]  비율 합은 1.
+
+    모바일 앱에서는 컬럼이 세로로 접힌다 (왼쪽 → 오른쪽 순).
+    """
+    return {"object": "block", "type": "column_list", "column_list": {
+        "children": [{"object": "block", "type": "column",
+                      "column": {"width_ratio": ratio, "children": list(blocks)}}
+                     for ratio, blocks in cols]}}
 
 
 def code(text, language="plain text"):
