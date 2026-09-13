@@ -13,7 +13,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .. import config
+from .. import config, engagement as eng_store
 from ..expr import ExprError, evaluate
 
 TIER_P = {"tier1_lab": 1.0, "tier2_company": 0.6, "none": 0.0}
@@ -48,23 +48,40 @@ def _percentile(value, population):
     return sum(1 for p in population if p <= value) / len(population)
 
 
-def variables_for(cluster, engagement, hn_points_pool):
+def variables_for(cluster, engagement, hn_points_pool, series=None, dist=None):
     """클러스터 하나의 변수를 계산한다.
 
     정규화된 변수(D/P/V)와 상한 없는 원시 변수(n_sources_raw/hn_points)를
     함께 돌려준다. 원시 변수는 단독 돌파 판정에만 쓴다 — 정규화가
     아웃라이어 정보를 파괴하기 때문이다.
+
+    series / dist 는 engagement 시계열(30일). 있으면 V 를 시간당 증가율의
+    백분위로, V_ratio 를 중앙값 대비 배수로, V_accel 을 가속도로 계산한다.
+    없으면(시계열이 아직 안 쌓였으면) 현재 점수의 백분위로 대체한다.
     """
     n = cluster.n_sources()
     n_raw = cluster.n_sources_raw
 
-    best = None
+    best, best_id = None, None
     for item in cluster.items:
         e = engagement.get(item.id)
         if e and (best is None or e["points"] > best["points"]):
-            best = e
+            best, best_id = e, item.id
     hn_points = best["points"] if best else 0
     hn_comments = best["comments"] if best else 0
+
+    # ── 시계열 기반 V / V_ratio / V_accel ──
+    V = V_ratio = V_accel = 0.0
+    obs = (series or {}).get(best_id) if best_id else None
+    if obs and dist and dist.get("n", 0) >= 20:
+        rate = eng_store.rate_per_hour(obs)
+        pool = dist["rates"]
+        V = sum(1 for r in pool if r <= rate) / len(pool) if pool else 0.0
+        V_ratio = rate / dist["median"] if dist["median"] > 0 else 0.0
+        V_accel = eng_store.accel(obs)
+    elif hn_points:
+        # 시계열이 아직 부족하다 — 현재 점수의 백분위로 대체
+        V = _percentile(hn_points, hn_points_pool)
 
     variables = config.scoring().get("variables") or {}
     d_formula = (variables.get("D") or {}).get("formula")
@@ -80,16 +97,13 @@ def variables_for(cluster, engagement, hn_points_pool):
     return {
         "D": D,
         "P": TIER_P.get(cluster.best_tier, 0.0),
-        "V": _percentile(hn_points, hn_points_pool) if hn_points else 0.0,
-        # V_accel 은 같은 항목을 두 시점에 관측해야 계산된다.
-        # engagement 테이블에 시계열이 쌓이기 전까지는 0 이다.
-        "V_accel": 0.0,
+        "V": max(0.0, min(1.0, V)),
+        "V_accel": max(0.0, min(1.0, V_accel)),
         # ── 원시 변수 (상한 없음) ──
         "n_sources_raw": n_raw,
         "hn_points": hn_points,
         "hn_comments": hn_comments,
-        # V_ratio 는 30일 중앙값이 필요하다. 데이터가 쌓이면 채운다.
-        "V_ratio": 0.0,
+        "V_ratio": round(V_ratio, 3),
     }
 
 
@@ -140,9 +154,13 @@ def score_all(clusters, engagement):
     active = cfg.get("active_profile", "a")
     pool = sorted(e["points"] for e in engagement.values())
 
+    # 30일 시계열. 아직 안 쌓였으면 빈 dict — variables_for 가 대체 경로를 탄다.
+    series = eng_store.load(30)
+    dist = eng_store.stats(series) if series else None
+
     results = []
     for cluster in clusters:
-        variables = variables_for(cluster, engagement, pool)
+        variables = variables_for(cluster, engagement, pool, series, dist)
 
         scores = {}
         for name, profile in profiles.items():

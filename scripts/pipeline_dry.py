@@ -19,7 +19,8 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-from tracker.collectors import community, papers, rss   # noqa: E402
+from tracker import engagement as eng_store                          # noqa: E402
+from tracker.collectors import community, index_poller, papers, rss  # noqa: E402
 from tracker.pipeline import cluster, normalize, score  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -41,6 +42,11 @@ for klass in ("official", "news", "blogs"):
     print("  {:10} {:5}건   피드 {}개 중 무수확 {}개".format(
         klass, len(got), len(rep), len(empty)))
     items += got
+
+got, rep = index_poller.collect()
+notes = [r[2] for r in rep if r[2]]
+print("  {:10} {:5}건   {}".format("index", len(got), " / ".join(notes)[:60]))
+items += got
 
 got, rep = papers.collect(args.days, args.papers)
 print("  {:10} {:5}건   {}".format("papers", len(got), rep[0][2] or ""))
@@ -87,6 +93,8 @@ for r in sorted(published, key=lambda r: -r.score):
         r.cluster.title[:40]))
 
 if args.log:
+    epath, en = eng_store.record(eng)
+    print("\n반응 시계열: {}  ({}건 관측 추가)".format(epath, en))
     path, n = score.write_log(results)
     print("\n채점 로그: {}".format(path))
     print("  {}건 기록 (전체 {}개 중 신호 있는 것만 — 백테스트의 재료)".format(

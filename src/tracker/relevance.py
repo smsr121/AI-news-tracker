@@ -51,12 +51,22 @@ DOMAINS = {
 # "declaring it has no AI" 처럼 AI 를 부정하는 맥락을 걸러낸다.
 NEGATIVE = {"no ai", "without ai", "ai-free", "anti-ai"}
 
+# 이 접두사로 시작하는 HN 글은 사건이 아니라 토론·질문이다.
+# 2026-09-13 실측: "Ask HN: Can we please limit the AI news flood?" 가 824점으로
+# 단독 돌파 규칙(hn_points >= 700)을 타고 발행 판정됐다. AI 뉴스가 많다는
+# 불평 스레드지 보고서를 쓸 사건이 아니다.
+# Show HN 은 실제 출시가 많아 남긴다. Launch HN 도 마찬가지.
+META_PREFIXES = ("ask hn:", "tell hn:", "poll:")
+
 _WORD = re.compile(r"[a-z0-9][a-z0-9.\-+]*")
 
 
 def is_relevant(title, url=None):
     """제목이나 도메인이 AI 관련인가."""
     t = (title or "").lower()
+
+    if t.startswith(META_PREFIXES):
+        return False
 
     for neg in NEGATIVE:
         if neg in t:

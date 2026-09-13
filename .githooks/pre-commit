@@ -53,9 +53,13 @@ github_pat_[A-Za-z0-9_]{30,}
 AKIA[0-9A-Z]{16}
 '
 
+# 패턴 앞에 글자·숫자가 붙어 있으면 키가 아니다.
+# 2026-09-13 오탐: URL 슬러그 "...-ai-risk-progress-and-insights..." 의
+# "risk-" 가 sk-[...] 에 걸렸다. 진짜 키(sk-ant-..., sk-proj-...)는
+# 항상 단어 경계에서 시작한다.
 for p in $patterns; do
     [ -z "$p" ] && continue
-    if git diff --cached -U0 | grep -qE "^\+.*$p"; then
+    if git diff --cached -U0 | grep -qE "^\+.*(^|[^A-Za-z0-9])$p"; then
         echo ""
         echo "  탐지된 패턴: $p"
         git diff --cached -U0 --name-only | sed 's/^/    /'
