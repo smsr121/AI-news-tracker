@@ -204,6 +204,7 @@
    "https://www.anthropic.com/news/kiyoung-choi-representative-director-anthropic-korea",
    "https://www.anthropic.com/news/krishna-rao-joins-anthropic",
    "https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and",
+   "https://www.anthropic.com/news/life-sciences-verification-program",
    "https://www.anthropic.com/news/lyft-announcement",
    "https://www.anthropic.com/news/mariano-florentino-long-term-benefit-trust",
    "https://www.anthropic.com/news/maryland-partnership",
@@ -321,6 +322,7 @@
    "https://www.anthropic.com/research/claude-code-expertise",
    "https://www.anthropic.com/research/claude-personal-guidance",
    "https://www.anthropic.com/research/claude-plays-robotics",
+   "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
    "https://www.anthropic.com/research/claude-values-models-languages",
    "https://www.anthropic.com/research/clio",
    "https://www.anthropic.com/research/coding-agents-social-sciences",
@@ -446,8 +448,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-09-13T06:40:07.564969+00:00",
-  "last_count": 443
+  "last_new_at": "2026-09-17T22:13:57.181205+00:00",
+  "last_count": 445
  },
  "meta-ai": {
   "urls": [
