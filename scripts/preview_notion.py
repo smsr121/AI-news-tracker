@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from tracker import config, notion as nl  # noqa: E402
-import chart  # noqa: E402  (scripts/chart.py — 커버 PNG)
+from tracker import chart  # noqa: E402  (scripts/chart.py — 커버 PNG)
 
 THRESHOLD = ((config.scoring().get("profiles") or {})
              .get(config.scoring().get("active_profile", "a"), {})

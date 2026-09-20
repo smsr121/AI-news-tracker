@@ -92,7 +92,8 @@ for scored in published[:args.n]:
     t1 = time.perf_counter()
 
     try:
-        sections = report.build(scored, bodies)
+        result = report.build(scored, bodies)
+        sections, tldr = result["sections"], result["tldr"]
     except llm.LLMError as e:
         print("\n  LLM 실패 [{}]: {}\n".format(e.status, e.message))
         continue
@@ -100,6 +101,8 @@ for scored in published[:args.n]:
     print("  추출 {:.1f}s · 생성 {:.1f}s · 응답 모델 {}\n".format(
         t1 - t0, t2 - t1, llm.last_model))
 
+    if tldr:
+        print("TL;DR  {}\n".format(tldr))
     for heading, paragraphs in sections:
         print("## {}".format(heading))
         for p in paragraphs:
@@ -110,7 +113,7 @@ for scored in published[:args.n]:
     print("  본문 {}자".format(total))
 
     if args.publish:
-        page_id = publish.publish_original(scored, sections, title_prefix=MARK)
+        page_id = publish.publish_original(scored, result, title_prefix=MARK)
         print("  → 발행됨  {}".format(nl.page_url(page_id)))
 
 print("═" * 66)

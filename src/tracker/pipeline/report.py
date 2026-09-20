@@ -28,6 +28,7 @@ def _system_prompt():
         "",
         "## 출력 JSON 구조",
         "{",
+        '  "tldr": "한 줄 요약. 60자 이내. 무슨 일인지와 왜 중요한지를 한 문장에.",',
     ]
     for sec in cfg.get("sections") or []:
         key = sec["key"]
@@ -39,6 +40,11 @@ def _system_prompt():
     lines += ["}", "",
               "각 값은 한국어 문단이다. 문단을 나누려면 \\n\\n 을 쓴다.",
               "본문 전체 분량은 {}~{}자.".format(*cfg.get("length_chars", [800, 1500])),
+              "",
+              "## 인라인 표기 (Notion 에서 서식으로 바뀐다)",
+              "- 핵심 수치·제품명·결정적 단어는 **굵게** 로 감싼다. 한 문단에 1~2개만.",
+              "- 코드·모델 ID·API 이름은 `백틱` 으로 감싼다.",
+              "- 유보·경고·한계를 말하는 문단은 맨 앞에 __CAVEAT__ 를 붙인다 (회색으로 낮춰 보인다).",
               "", "## 문체 규칙"]
     for rule in cfg.get("style") or []:
         lines.append("- " + rule)
@@ -83,6 +89,7 @@ def build(scored, bodies=None):
         bodies = extract.extract_cluster(scored.cluster)
 
     data = llm.generate_json(_system_prompt(), _user_prompt(scored, bodies))
+    tldr = (data.get("tldr") or "").strip() if isinstance(data, dict) else ""
 
     sections = []
     for sec in cfg.get("sections") or []:
@@ -98,7 +105,7 @@ def build(scored, bodies=None):
         if key == "dissent":
             paragraphs = [("quote", p) for p in paragraphs]
         sections.append((sec["heading"], paragraphs))
-    return sections
+    return {"tldr": tldr, "sections": sections}
 
 
 def followup(scored, bodies=None, original_summary=""):

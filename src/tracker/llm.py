@@ -68,7 +68,8 @@ def _gemini(system, user, model, json_output=True):
     payload = {
         "system_instruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 4096},
+        # 한국어는 토큰이 많이 든다. 1,500자 보고서 + JSON 껍데기가 4096 을 넘길 수 있다.
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 8192},
     }
     if json_output:
         payload["generationConfig"]["responseMimeType"] = "application/json"
@@ -162,5 +163,11 @@ def generate_json(system, user):
             text = text.rstrip()[:-3]
     try:
         return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    # 모델이 문자열 안에 개행을 이스케이프 없이 넣는 경우가 있다.
+    # strict=False 는 문자열 안의 제어 문자를 허용한다.
+    try:
+        return json.loads(text, strict=False)
     except json.JSONDecodeError as e:
         raise LLMError(0, "JSON 파싱 실패: {} — 앞부분: {!r}".format(e, text[:120]))
