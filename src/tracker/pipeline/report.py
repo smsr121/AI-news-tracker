@@ -8,8 +8,7 @@
 
 provider 는 llm.py 가 숨긴다. 이 모듈은 Gemini 인지 Claude 인지 모른다.
 
-report_stub.py 를 대체한다. stub 은 LLM 없이 발행 경로를 검증하려고
-만든 임시 구현이었다.
+LLM 없이 발행 경로만 검증하던 임시 생성기(report_stub, 2026-09-11)를 대체했다.
 """
 
 import json

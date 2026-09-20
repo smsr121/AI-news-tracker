@@ -804,25 +804,26 @@ ai-issue-tracker/
 
 4단계에서 **임계값 미달 건까지 전부** 로그에 남기는 것이 백테스트의 전제다. 여기서 걸러버리면 나중에 재평가할 재료가 없어진다.
 
-### 14.3 구현 현황 (2026-09-11)
+### 14.3 구현 현황 (2026-09-20)
 
 | 모듈 | 상태 |
 |---|---|
 | `collectors/rss.py` (official·news·blogs) | ✅ |
 | `collectors/papers.py` (arXiv) | ✅ |
 | `collectors/community.py` (HN) | ✅ · Reddit 은 보류 |
-| `collectors/index_poller.py` (Anthropic·Meta) | ❌ 미구현 |
+| `collectors/index_poller.py` (Anthropic·Meta) | ✅ |
 | `relevance.py` (AI 관련성 필터) | ✅ |
 | `pipeline/normalize.py` | ✅ |
 | `pipeline/cluster.py` | ✅ |
 | `pipeline/score.py` + 채점 로그 | ✅ |
 | `pipeline/replay.py` (백테스트) | ✅ |
-| `pipeline/extract.py` (본문 추출) | ❌ 미구현 |
-| `pipeline/report.py` (LLM) | ⚠️ `report_stub.py` 로 임시 대체 |
-| `pipeline/publish.py` (Notion) | ✅ · 자동화에 미연결 |
+| `pipeline/extract.py` (본문 추출) | ✅ |
+| `llm.py` + `pipeline/report.py` | ✅ Gemini 무료, 폴백 체인 (`config/report.yaml` `llm.models`) |
+| `pipeline/publish.py` (Notion) | ✅ 허브 레이아웃 v2 · **자동화에 미연결** (D-5) |
+| `pipeline/digest.py` + `digest.yml` | ✅ 금 19:00 KST · Secrets 미등록이라 Actions 에선 아직 실패 |
 | `.github/workflows/track.yml` | ✅ 하루 3회 |
 
-**현재 운영 상태**: 수집·채점·로그만 자동으로 돈다. **Notion 발행은 켜지 않았다** — 2주치 로그로 임계값을 확정한 뒤 켠다.
+**현재 운영 상태**: 수집·채점·로그가 자동으로 돈다. 보고서 생성·발행은 로컬(`scripts/report_test.py`)로 검증 완료. **Actions 연결은 GitHub Secrets 등록(CHECKLIST D-1) 뒤에 한다.**
 
 ### 14.4 실패 격리
 
