@@ -118,17 +118,39 @@ def _anthropic(system, user, model, json_output=True):
 
 PROVIDERS = {"gemini": _gemini, "anthropic": _anthropic}
 
+# 마지막으로 실제 응답한 모델. 폴백 체인에서 어느 것이 답했는지 알기 위해.
+last_model = None
+
 
 def generate(system, user, json_output=True):
-    """설정된 provider 로 생성한다. 문자열을 돌려준다."""
+    """설정된 provider 로 생성한다. 문자열을 돌려준다.
+
+    모델은 목록이다. 앞 모델이 과부하(503)·한도(429)면 다음 모델로 넘어간다.
+    2026-09-20 실측: gemini-3.8-flash 와 3.7-flash 가 연달아 503 이었다.
+    무인 실행(Actions)에서 이걸 안 넘기면 보고서가 그냥 빠진다.
+    """
     cfg = config.report().get("llm") or {}
     provider = cfg.get("provider", "gemini")
-    model = cfg.get("model")
+    models = cfg.get("models") or ([cfg["model"]] if cfg.get("model") else [])
     if provider not in PROVIDERS:
         raise LLMError(0, "알 수 없는 provider: {}".format(provider))
-    if not model:
-        raise LLMError(0, "config/report.yaml 의 llm.model 이 비어 있다")
-    return PROVIDERS[provider](system, user, model, json_output)
+    if not models:
+        raise LLMError(0, "config/report.yaml 의 llm.models 가 비어 있다")
+
+    global last_model
+    last = None
+    for model in models:
+        try:
+            out = PROVIDERS[provider](system, user, model, json_output)
+            last_model = model
+            return out
+        except LLMError as e:
+            last = e
+            if e.status in (429, 503, 502, 500):
+                continue          # 과부하·한도 — 다음 모델
+            raise                 # 키 오류·400 등은 넘겨도 소용없다
+    raise LLMError(last.status if last else 0,
+                   "모든 모델 실패 ({}) — 마지막: {}".format(", ".join(models), last.message if last else ""))
 
 
 def generate_json(system, user):

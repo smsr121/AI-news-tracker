@@ -58,7 +58,8 @@ if args.cleanup:
     sys.exit(0)
 
 cfg = config.report().get("llm") or {}
-print("\nLLM: {} / {}".format(cfg.get("provider"), cfg.get("model")))
+print("\nLLM: {} / {}".format(cfg.get("provider"),
+                              " > ".join(cfg.get("models") or [cfg.get("model") or "?"])))
 
 print("수집·채점 중…")
 items = []
@@ -96,7 +97,8 @@ for scored in published[:args.n]:
         print("\n  LLM 실패 [{}]: {}\n".format(e.status, e.message))
         continue
     t2 = time.perf_counter()
-    print("  추출 {:.1f}s · 생성 {:.1f}s\n".format(t1 - t0, t2 - t1))
+    print("  추출 {:.1f}s · 생성 {:.1f}s · 응답 모델 {}\n".format(
+        t1 - t0, t2 - t1, llm.last_model))
 
     for heading, paragraphs in sections:
         print("## {}".format(heading))

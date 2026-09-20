@@ -22,10 +22,12 @@ except llm.LLMError as e:
     print("\n  실패: {}\n".format(e.message))
     sys.exit(1)
 
-current = (config.report().get("llm") or {}).get("model")
+cfg = config.report().get("llm") or {}
+current_list = cfg.get("models") or ([cfg["model"]] if cfg.get("model") else [])
+current = set(current_list)
 print("\n사용 가능한 Gemini 모델 ({}개)\n".format(len(models)))
 for mid, name in sorted(models):
-    mark = "  ◀ 현재 설정" if mid == current else ""
+    mark = "  ◀ 설정 {}순위".format(current_list.index(mid)+1) if mid in current else ""
     print("  {:36} {}{}".format(mid, name, mark))
 if current and current not in {m for m, _ in models}:
     print("\n  !! 설정된 모델 '{}' 이 목록에 없다. config/report.yaml 을 고칠 것.".format(current))

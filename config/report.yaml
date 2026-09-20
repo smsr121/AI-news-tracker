@@ -20,7 +20,14 @@ version: 1
 # ------------------------------------------------------------
 llm:
   provider: gemini              # gemini | anthropic
-  model: gemini-2.5-flash       # scripts/llm_models.py 로 사용 가능 목록 확인
+  # 앞에서부터 시도한다. 과부하(503)·한도(429)면 다음으로 넘어간다.
+  # 2026-09-20 실측: 3.8 과 3.7 이 연달아 503 — 무료 등급은 최신 모델일수록 붐빈다.
+  # 목록은 scripts/llm_models.py 로 확인한다.
+  models:
+    - gemini-3.8-flash
+    - gemini-3.7-flash
+    - gemini-3.5-flash
+    - gemini-2.5-flash
 
   # 나중에 Claude 로 바꿀 때 참고 (비용 추정: 건당 약 $0.125, 월 16건 약 $2)
   #   provider: anthropic
