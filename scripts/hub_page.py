@@ -3,6 +3,7 @@
 
     python scripts/hub_page.py            # 뼈대 생성 (커버·아이콘·섹션·자리표시)
     python scripts/hub_page.py --cleanup  # 이 스크립트가 만든 허브 페이지 삭제
+    python scripts/hub_page.py --recover <page_id>   # 커버만 다시 그려 교체
 
 허브는 보고서 DB **위에** 얹는 한 장의 페이지다. 파이프라인은 DB 에 페이지를
 넣기만 하고, 허브는 구조가 바뀌지 않으므로 최초 1회만 만들면 된다.
@@ -17,7 +18,6 @@ Notion API 로 **못 만드는 것**: 연결된 DB 뷰(linked view), 갤러리 �
 
 import argparse
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -42,11 +42,17 @@ def db_url():
 
 
 def render_cover():
+    import hub_cover
     out = ROOT / "data" / "_hub_cover.png"
-    subprocess.run(["powershell", "-ExecutionPolicy", "Bypass", "-File",
-                    str(ROOT / "scripts" / "hub_cover.ps1"), str(out)],
-                   check=True, capture_output=True)
+    hub_cover.render(str(out))
     return out
+
+
+def recover(page_id):
+    """기존 허브의 커버만 갈아끼운다 (--recover)."""
+    fid = nl.upload_file(str(render_cover()))
+    nl.call("PATCH", f"/pages/{page_id}",
+            {"cover": {"type": "file_upload", "file_upload": {"id": fid}}})
 
 
 # ── 블록 ──────────────────────────────────────────────────────
@@ -129,9 +135,14 @@ def cleanup():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cleanup", action="store_true")
+    ap.add_argument("--recover", metavar="PAGE_ID", help="커버만 교체")
     args = ap.parse_args()
     if args.cleanup:
         cleanup()
+        return 0
+    if args.recover:
+        recover(args.recover)
+        nl.ok("커버 교체")
         return 0
     print("\n허브 페이지 생성\n" + "─" * 52)
     pid = create()
