@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""수집 → 중복 제거 → 클러스터링 → 채점을 끝까지 돌린다.
+"""수집 → 중복 제거 → 클러스터링 → 채점 → (발행). Actions 가 하루 3회 돌리는 진입점.
 
-    python scripts/pipeline_dry.py --days 7
-    python scripts/pipeline_dry.py --days 7 --log     # 채점 로그를 남긴다
+    python scripts/track.py --days 7               # 화면 출력만
+    python scripts/track.py --days 7 --log         # 채점 로그·반응 시계열을 남긴다
+    python scripts/track.py --days 7 --log --publish   # + 판정 통과 건을 Notion 에 발행
+    python scripts/track.py --publish --dry        # 무엇이 발행될지만 보여준다
 
-Notion 에 발행하지 않는다. 분포를 눈으로 확인하고 로그를 쌓기 위한 도구다.
+--publish 가 없으면 Notion 도 LLM 도 건드리지 않는다. (옛 이름 pipeline_dry.py)
 """
 
 import argparse
@@ -21,12 +23,15 @@ for _s in (sys.stdout, sys.stderr):
 
 from tracker import engagement as eng_store                          # noqa: E402
 from tracker.collectors import community, index_poller, papers, rss  # noqa: E402
-from tracker.pipeline import cluster, normalize, score  # noqa: E402
+from tracker import notion as nl                                     # noqa: E402
+from tracker.pipeline import cluster, dispatch, normalize, score  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=7)
 ap.add_argument("--papers", type=int, default=200, help="arXiv 최대 건수")
 ap.add_argument("--log", action="store_true", help="채점 결과를 로그에 남긴다")
+ap.add_argument("--publish", action="store_true", help="판정 통과 건을 보고서로 만들어 Notion 에 발행")
+ap.add_argument("--dry", action="store_true", help="--publish 와 함께: 발행 대상만 보여주고 발행하지 않는다")
 args = ap.parse_args()
 
 BAR = "=" * 64
@@ -100,3 +105,14 @@ if args.log:
     print("  {}건 기록 (전체 {}개 중 신호 있는 것만 — 백테스트의 재료)".format(
         n, len(results)))
     print("  확인:  python -m tracker.replay --threshold 70")
+
+# ── 발행 ──────────────────────────────────────────────────────
+if args.publish:
+    print("\n" + BAR)
+    print("발행" + ("  (dry — 실제로 만들지 않음)" if args.dry else ""))
+    print(BAR)
+    nl.load_env()
+    n_orig, n_fu, n_fail = dispatch.run(results, dry=args.dry)
+    print("\n  원본 {}건 · 후속 {}건 · 실패 {}건".format(n_orig, n_fu, n_fail))
+    if n_fail:
+        sys.exit(2)          # Actions 가 빨간불을 켜되, 로그 커밋 단계는 always() 로 진행한다

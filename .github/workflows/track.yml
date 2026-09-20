@@ -1,4 +1,4 @@
-name: 수집 및 채점
+name: 수집·채점·발행
 
 # 하루 3회. 목표가 속도가 아니라 정보의 질이므로 자주 돌릴 이유가 없다.
 # a안이 어차피 확산이 쌓이길 6~18시간 기다리므로 폴링을 빨리 해도
@@ -43,18 +43,24 @@ jobs:
       - name: 의존성 설치
         run: pip install -q -r requirements.txt
 
-      - name: 수집 및 채점
+      - name: 수집·채점·발행
         id: run
         env:
-          # 발행을 아직 켜지 않았으므로 Notion 토큰은 필요 없다.
-          # publish 단계를 붙일 때 여기에 추가한다.
+          # 값은 GitHub Secrets 에만 있다. 로그에 찍히면 GitHub 이 마스킹한다.
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
-          python scripts/pipeline_dry.py \
+          set +e
+          python scripts/track.py \
             --days "${{ github.event.inputs.days || 7 }}" \
             --papers "${{ github.event.inputs.papers || 200 }}" \
-            --log | tee run.log
-          echo "published=$(grep -oP '발행 \K[0-9]+(?=건)' run.log | head -1)" >> "$GITHUB_OUTPUT"
+            --log --publish | tee run.log
+          rc=${PIPESTATUS[0]}
+          echo "published=$(grep -oP '원본 \K[0-9]+(?=건)' run.log | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          # 발행 일부 실패(2)는 로그 커밋까지 마친 뒤 빨간불. 그 외 오류는 즉시.
+          [ "$rc" = "0" ] || [ "$rc" = "2" ] || exit "$rc"
 
       - name: 실행 요약
         if: always()
@@ -66,11 +72,12 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 채점 로그 커밋
+      - name: 채점 로그·발행 이력 커밋
+        if: always()
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add logs/ data/index_state.json data/engagement/
+          git add logs/ data/index_state.json data/engagement/ data/published.json
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
             exit 0
@@ -82,6 +89,12 @@ jobs:
             echo "푸시 실패 — 재시도 $i"
             sleep 5
           done
+          exit 1
+
+      - name: 발행 실패 여부 반영
+        if: steps.run.outputs.rc == '2'
+        run: |
+          echo "::error::발행 중 일부 실패 — 다음 실행에서 재시도된다. run.log 참조"
           exit 1
 
       - name: 실패 시 로그 보존

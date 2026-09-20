@@ -82,6 +82,7 @@ issue_report:
 followup:
   as_separate_page: true
   min_interval_hours: 24        # 하루에 최대 한 장
+  min_new_items: 2              # 이력에 없던 새 URL 이 이만큼 늘어야 '새 소식'으로 본다
   length_chars: [200, 500]
   title_format: "↳ 후속 · {original_title} ({date})"
   guide: "기존 보고서에 이미 있는 내용은 반복하지 않는다. 새로 밝혀진 것만 쓴다."

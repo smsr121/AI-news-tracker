@@ -109,7 +109,7 @@ def main(argv=None):
     rows = load(parse_since(args.since))
     if not rows:
         print("\n채점 로그가 없다. 먼저 파이프라인을 한 번 돌려야 한다:")
-        print("  python scripts/pipeline_dry.py --log\n")
+        print("  python scripts/track.py --log\n")
         return 1
 
     cur_formula = profile.get("formula", "100*(0.55*D + 0.20*P + 0.25*V)")
