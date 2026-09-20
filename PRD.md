@@ -819,11 +819,12 @@ ai-issue-tracker/
 | `pipeline/replay.py` (백테스트) | ✅ |
 | `pipeline/extract.py` (본문 추출) | ✅ |
 | `llm.py` + `pipeline/report.py` | ✅ Gemini 무료, 폴백 체인 (`config/report.yaml` `llm.models`) |
-| `pipeline/publish.py` (Notion) | ✅ 허브 레이아웃 v2 · **자동화에 미연결** (D-5) |
-| `pipeline/digest.py` + `digest.yml` | ✅ 금 19:00 KST · Secrets 미등록이라 Actions 에선 아직 실패 |
+| `pipeline/publish.py` (Notion) | ✅ 허브 레이아웃 v2 |
+| `pipeline/dispatch.py` (판정→보고서→발행→이력) | ✅ 하루 3회 자동. 첫 자동 발행 2026-09-20 |
+| `pipeline/digest.py` + `digest.yml` | ✅ 금 19:00 KST 자동 |
 | `.github/workflows/track.yml` | ✅ 하루 3회 |
 
-**현재 운영 상태**: 수집·채점·로그가 자동으로 돈다. 보고서 생성·발행은 로컬(`scripts/report_test.py`)로 검증 완료. **Actions 연결은 GitHub Secrets 등록(CHECKLIST D-1) 뒤에 한다.**
+**현재 운영 상태**: **전 구간 자동.** 하루 3회 수집·채점·발행(`scripts/track.py --log --publish`), 금요일 다이제스트. 남은 것은 실제 발행물을 보며 임계값·돌파 규칙을 조정하는 일(CHECKLIST C-2).
 
 ### 14.4 실패 격리
 
