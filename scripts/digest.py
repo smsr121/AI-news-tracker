@@ -32,7 +32,10 @@ ap.add_argument("--days", type=int, default=7)
 ap.add_argument("--publish", action="store_true", help="Notion 에 발행")
 args = ap.parse_args()
 
+nl.load_env()
 d = digest.build(args.days)
+print("한 줄 설명 생성 중…")
+digest.describe(d)
 title = digest.title_for(d)
 total = sum(len(items) for _n, items in d["sections"])
 
@@ -42,6 +45,8 @@ for name, items in d["sections"]:
     print("\n## {} ({}건)".format(name, len(items)))
     for it in items:
         print("  · {}".format(it["title"][:70]))
+        if it.get("desc"):
+            print("      {}".format(it["desc"]))
         print("      {}  ·  {}".format(it["why"], ", ".join(it["sources"][:3])))
 print("─" * 64)
 print("후보 총계: 출시 {launch} · 논의 {talk} · 확산 {spread} · 점수 {near}".format(**d["counts"]))

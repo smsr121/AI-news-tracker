@@ -10,8 +10,8 @@ HN 77→89점, 첫날 V_ratio 13.8배였지만 다른 소스가 다루지 않아
 내려갔고 아무 데도 표시되지 않았다. 사용자는 다른 경로로 알았다.
 
 이 모듈은 **수집하지 않는다.** 이미 쌓인 채점 로그만 읽는다.
-LLM 도 쓰지 않는다 — 제목·출처·점수·이유 한 줄이면 훑기에 충분하다.
-나중에 모델이 정해지면 한 줄 요약을 덧붙인다.
+LLM 은 딱 한 번 — 항목 전체에 "무엇에 관한 것인지" 한 줄씩 붙일 때만
+(describe). 실패해도 다이제스트는 나간다.
 
 핵심 설계: 채점 로그는 하루 한 스냅샷이라 **날짜별 파일을 전부 훑으면
 그 사건의 일별 이력이 나온다.** V_ratio 같은 순간 신호는 최신 값이 아니라
@@ -169,6 +169,52 @@ def _is_launch(item):
     return any(w in t for w in _LAUNCH_WORDS)
 
 
+# ── 한 줄 설명 ────────────────────────────────────────────────
+
+def describe(digest):
+    """항목마다 "무엇에 관한 것인지" 한국어 한 줄을 붙인다 (item["desc"]).
+
+    제목이 영어라 훑기만으로는 뭔지 모른다 (사용자 요청, 2026-09-20).
+    항목당 본문 앞부분을 조금 가져와 LLM 한 번에 전부 묻는다. 실패하면
+    desc 없이 그대로 발행한다 — 다이제스트가 LLM 때문에 빠지면 안 된다.
+    """
+    from .. import llm
+    from . import extract
+
+    cfg = (config.report().get("weekly_digest") or {})
+    if not cfg.get("describe", True):
+        return
+    max_chars = int(cfg.get("desc_max_chars", 60))
+    items = [it for _n, its in digest["sections"] for it in its]
+    if not items:
+        return
+
+    lines = []
+    for i, it in enumerate(items, 1):
+        snippet = ""
+        if it.get("url"):
+            text, _note = extract.extract(it["url"], timeout=12)
+            snippet = " ".join((text or "")[:700].split())
+        lines.append("{}. {}\n   {}".format(i, it["title"], snippet or "(본문 없음)"))
+
+    system = ("아래 항목 각각이 무엇에 관한 것인지 한국어 한 문장으로 설명한다. "
+              "{}자 이내, 평서형, 번역투 금지, 제목을 그대로 옮기지 않는다. "
+              "제품명·회사명·모델명은 음차하지 않고 원문 그대로 쓴다 (Qwen, Astra). "
+              "본문이 없으면 제목만으로 최선을 다하되 확실하지 않으면 짧게. "
+              'JSON 으로만 답한다: {{"1": "...", "2": "..."}}'.format(max_chars))
+    try:
+        data = llm.generate_json(system, "\n\n".join(lines))
+    except llm.LLMError as e:
+        print("  한 줄 설명 생략 (LLM 실패): {}".format(str(e)[:80]))
+        return
+    if not isinstance(data, dict):
+        return
+    for i, it in enumerate(items, 1):
+        d = (data.get(str(i)) or "").strip()
+        if d:
+            it["desc"] = d[:max_chars + 20]
+
+
 def render_blocks(digest):
     """Notion 블록 — DESIGN 4.3: callout 도 table 도 없이 가볍게."""
     from .. import notion as nl
@@ -178,10 +224,11 @@ def render_blocks(digest):
         blocks.append(nl.heading(name, 2))
         for it in items:
             src = ", ".join(it["sources"][:3])
-            blocks.append(nl.bullet(
-                nl.rt(it["title"][:120], link=it["url"] or None, bold=True),
-                nl.rt("  —  {}  ·  {}".format(it["why"], src)),
-            ))
+            parts = [nl.rt(it["title"][:120], link=it["url"] or None, bold=True)]
+            if it.get("desc"):
+                parts.append(nl.rt("  " + it["desc"]))
+            parts.append(nl.rt("  —  {}  ·  {}".format(it["why"], src), color="gray"))
+            blocks.append(nl.bullet(*parts))
     if not blocks:
         blocks.append(nl.paragraph(nl.rt("이번 주는 임계값 아래에 눈여겨볼 것이 없었다.")))
     return blocks

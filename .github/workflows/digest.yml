@@ -36,6 +36,7 @@ jobs:
       - name: 다이제스트 발행
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
           if [ -z "$NOTION_TOKEN" ]; then

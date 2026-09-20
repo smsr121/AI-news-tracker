@@ -147,15 +147,31 @@ def generate(system, user, json_output=True):
             return out
         except LLMError as e:
             last = e
-            if e.status in (429, 503, 502, 500):
-                continue          # 과부하·한도 — 다음 모델
+            if e.status in (429, 503, 502, 500, 404):
+                continue          # 과부하·한도·모델 소멸(404) — 다음 모델
             raise                 # 키 오류·400 등은 넘겨도 소용없다
     raise LLMError(last.status if last else 0,
                    "모든 모델 실패 ({}) — 마지막: {}".format(", ".join(models), last.message if last else ""))
 
 
-def generate_json(system, user):
-    """JSON 을 요청하고 파싱해서 돌려준다. 코드펜스가 섞여 와도 벗겨낸다."""
+def generate_json(system, user, retries=1):
+    """JSON 을 요청하고 파싱해서 돌려준다. 코드펜스가 섞여 와도 벗겨낸다.
+
+    파싱에 실패하면 한 번 더 생성한다 (2026-09-20: 긴 보고서에서 따옴표
+    이스케이프가 깨진 응답이 나왔다. 같은 입력이라도 다음 응답은 대개 멀쩡하다).
+    """
+    last = None
+    for _attempt in range(retries + 1):
+        try:
+            return _generate_json_once(system, user)
+        except LLMError as e:
+            if not e.message.startswith("JSON 파싱 실패"):
+                raise
+            last = e
+    raise last
+
+
+def _generate_json_once(system, user):
     text = generate(system, user, json_output=True).strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1] if "\n" in text else text[3:]

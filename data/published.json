@@ -1,11 +1,11 @@
 {
   "6aae488b1bb65e59": {
-    "page_id": "3e150b64-1268-8181-804f-eeb3f8091d5f",
+    "page_id": "3e150b64-1268-8190-b1c5-e1260e439826",
     "title": "Introducing Gemini 3.8 Live and 3.8 Live Extended Thinking",
     "score": 67.4,
     "published_by": "점수",
     "published_at": "2026-09-20T22:24:04+09:00",
-    "tldr": "구글이 실시간 음성 대화와 추론을 동시 수행하는 **Gemini 3.8 Live** 모델군을 출시했다.",
+    "tldr": "구글이 실시간 음성 대화와 복잡한 추론을 동시에 수행하는 **Gemini 3.8 Live** 모델 2종을 출시했다.",
     "urls": [
       "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking",
       "https://deepmind.google/blog/introducing-gemini-3-8-live-and-3-8-live-extended-thinking",
@@ -14,45 +14,45 @@
       "https://simonwillison.net/2026/Sep/16/one-claude"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T22:24:04+09:00"
+    "last_activity": "2026-09-20T23:26:25+09:00"
   },
   "bc853dab02e9efe1": {
-    "page_id": "3e150b64-1268-81ed-960e-e6203a2a14d0",
+    "page_id": "3e150b64-1268-8133-9e50-c506819cdacc",
     "title": "Anthropic finally adds AGENTS.md support to Claude Code",
-    "score": 57.8,
+    "score": 37.5,
     "published_by": "전면 보도",
     "published_at": "2026-09-20T22:24:15+09:00",
-    "tldr": "Anthropic이 Claude Code 2.1.277에 범용 지침 파일 AGENTS.md 지원을 추가했다.",
+    "tldr": "앤트로픽이 클로드 코드에 AGENTS.md 지원을 추가하여 개발자들의 도구 호환성 불편을 해소했습니다.",
     "urls": [
       "https://simonwillison.net/2026/Sep/18/probably-gonna-eat-you",
       "https://simonwillison.net/2026/Sep/18/thariq-shihipar",
       "https://twitter.com/trq212/status/2101009392611278961"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T22:24:15+09:00"
+    "last_activity": "2026-09-20T23:27:03+09:00"
   },
   "3dc5ace0f577c042": {
-    "page_id": "3e150b64-1268-812e-8eef-f58996a57935",
+    "page_id": "3e150b64-1268-8129-aa1e-c6b19939b7f0",
     "title": "Microsoft exec called AI scraping the “largest theft of labor in human history”",
-    "score": 55.6,
+    "score": 37.5,
     "published_by": "커뮤니티 폭발",
     "published_at": "2026-09-20T22:24:32+09:00",
-    "tldr": "MS와 오픈AI가 AI 학습용 기사 수집을 내부에서 '인류 최대의 노동 착취'이자 '대체재'로 규정한 문서가 법원에서 공개됐다.",
+    "tldr": "마이크로소프트와 오픈AI 내부 문건이 공개되면서, 이들이 AI 학습용 뉴스 수집을 역사상 최대 규모의 노동 절도이자 공정 이용을 조롱하는 행위로 인식했다는 사실이 드러났다.",
     "urls": [
       "https://arstechnica.com/tech-policy/2026/09/microsoft-exec-called-ai-scraping-the-largest-theft-of-labor-in-human-history",
       "https://techcrunch.com/2026/09/17/microsoft-exec-called-ai-scraping-the-largest-theft-of-labor-in-human-history-new-unredacted-filings-reveal",
       "https://tomshardware.com/tech-industry/artificial-intelligence/microsoft-director-called-ai-scraping-the-largest-theft-of-labor-in-human-history-while-openai-head-brands-chatgpt-an-existential-threat-to-publishers-revelations-come-from-legal-briefs-filed-in-nyt-lawsuit"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T22:24:32+09:00"
+    "last_activity": "2026-09-20T23:27:41+09:00"
   },
   "b34c9950bb391a26": {
-    "page_id": "3e150b64-1268-819a-922b-f171c5986b8f",
+    "page_id": "3e150b64-1268-81c5-81b0-ef5a4772756f",
     "title": "The AI industry has taken a doomer turn. What now?",
     "score": 47.4,
     "published_by": "전면 보도",
     "published_at": "2026-09-20T22:25:23+09:00",
-    "tldr": "인공지능 업계 리더들이 안전성 우려로 일제히 개발 속도 조절을 촉구하며 통제와 협력으로의 전환을 모색하고 나섰다.",
+    "tldr": "최고 AI 기업 수장들이 속도를 늦추고 안전에 집중해야 한다고 촉구하며, 인공지능 발전 속도를 둘러싼 거대 전환점을 맞았다.",
     "urls": [
       "https://arstechnica.com/ai/2026/09/ai-leaders-want-to-hit-the-brakes-after-years-of-reckless-speed",
       "https://lastweekin.ai/p/last-week-in-ai-344-navierstokes",
@@ -60,19 +60,19 @@
       "https://technologyreview.com/2026/09/14/1144048/the-ai-industry-has-taken-a-doomer-turn-what-now"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T22:25:23+09:00"
+    "last_activity": "2026-09-20T23:28:15+09:00"
   },
   "a97d132c2500d2b3": {
-    "page_id": "3e150b64-1268-81d4-85b4-eab8e1965605",
+    "page_id": "3e150b64-1268-81eb-91bc-f722a64ce777",
     "title": "Nvidia announces native GPU programming in Rust",
-    "score": 36.2,
+    "score": 23.7,
     "published_by": "커뮤니티 폭발",
     "published_at": "2026-09-20T22:26:06+09:00",
-    "tldr": "엔비디아가 **CUDA Rust**를 발표하며 AI 시스템 개발의 안전성과 성능을 동시에 확보했다.",
+    "tldr": "NVIDIA가 GPU 커널을 C++ 대신 **Rust**로 직접 작성할 수 있는 기술을 발표해, AI 시스템 계층 전반의 메모리 안전성이 크게 강화된다.",
     "urls": [
       "https://developer.nvidia.com/blog/introducing-cuda-rust-two-tracks-for-writing-gpu-kernels"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T22:26:06+09:00"
+    "last_activity": "2026-09-20T23:28:47+09:00"
   }
 }
