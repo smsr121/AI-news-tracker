@@ -34,6 +34,7 @@ ap.add_argument("--n", type=int, default=1, help="상위 몇 건")
 ap.add_argument("--days", type=int, default=7)
 ap.add_argument("--publish", action="store_true")
 ap.add_argument("--cleanup", action="store_true")
+ap.add_argument("--match", default="", help="제목에 이 문자열이 든 사건만")
 args = ap.parse_args()
 
 nl.load_env()
@@ -76,6 +77,8 @@ items, _ = normalize.dedupe(items)
 clusters, _ = cluster.build(items)
 results = score.score_all(clusters, eng)
 published = sorted([r for r in results if r.published], key=lambda r: -r.score)
+if args.match:
+    published = [r for r in published if args.match.lower() in r.cluster.title.lower()]
 print("발행 판정 {}건 → 상위 {}건 시험\n".format(len(published), args.n))
 
 for scored in published[:args.n]:

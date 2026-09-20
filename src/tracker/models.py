@@ -6,7 +6,7 @@ PRD 6장의 raw_items 테이블에 대응한다. DB 는 아직 없고 지금은 
 import hashlib
 import re
 from datetime import datetime, timezone
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlparse, parse_qsl, urlencode, urlsplit, urlunsplit
 
 # 추적 파라미터 — 같은 글인데 URL 만 달라 보이게 만드는 주범이다.
 TRACKING_PARAMS = {
@@ -16,6 +16,15 @@ TRACKING_PARAMS = {
     "ref", "ref_src", "source", "src", "cmpid", "sh", "s",
     "__twitter_impression", "guccounter", "amp",
 }
+
+
+def _host(url):
+    """비교용 호스트. www. 를 뗀다."""
+    try:
+        h = urlparse(url).netloc.lower()
+    except ValueError:
+        return ""
+    return h[4:] if h.startswith("www.") else h
 
 
 def canonical_url(url):
@@ -62,7 +71,8 @@ class Item:
 
     __slots__ = ("source_class", "source_key", "source_tier", "url",
                  "url_canonical", "id", "title", "summary",
-                 "published_at", "fetched_at", "outbound_links", "also_seen_in")
+                 "published_at", "fetched_at", "outbound_links", "also_seen_in",
+                 "meta")
 
     def __init__(self, source_class, source_key, source_tier, url, title,
                  summary=None, published_at=None, outbound_links=None):
@@ -76,9 +86,15 @@ class Item:
         self.summary = (summary or "").strip() or None
         self.published_at = published_at
         self.fetched_at = datetime.now(timezone.utc)
-        # 기사 본문이 링크한 외부 URL. P 승격 규칙에 쓴다
-        # (sources.yaml 의 primary_link_promotion).
-        self.outbound_links = outbound_links or []
+        # 소스별 부가 정보 (HN 글 id 등). 채점에는 쓰지 않고 본문 추출이 참고한다
+        self.meta = {}
+        # 기사 본문이 링크한 외부 URL. P 승격 규칙과 클러스터링(공유 링크)에 쓴다.
+        # **같은 사이트로 가는 링크는 뺀다.** 태그·카테고리·관련글 링크는
+        # 그 사이트의 모든 글이 공유하므로, 남겨 두면 무관한 글들이 한 클러스터로
+        # 이어진다 (2026-09-20: simonwillison.net/tags/llms 로 AGENTS.md 건과
+        # Gemini 해킹 건이 묶였다).
+        host = _host(self.url_canonical)
+        self.outbound_links = [u for u in (outbound_links or []) if _host(u) != host]
 
         # 같은 URL 이 다른 소스에서도 들어왔을 때 그 출처들.
         # {(source_class, source_key), ...}

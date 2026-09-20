@@ -87,29 +87,57 @@ def rich(text, color=None):
     return out
 
 
-def para(text):
-    """문단 하나 → 블록. __CAVEAT__ 는 회색, "### " 로 시작하면 소제목.
+CAVEAT = "__CAVEAT__"
+_BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
 
-    모델이 세부 내용을 나눌 때 마크다운 ### 를 쓴다 (프롬프트가 "소제목으로
-    나눈다"고 하므로). 그대로 두면 글자 "### " 가 보인다.
+
+def _strip_caveat(text):
+    """맨 앞 __CAVEAT__ 표식을 떼고 (본문, 회색 여부) 를 돌려준다."""
+    s = text.strip()
+    if s.startswith(CAVEAT):
+        return s[len(CAVEAT):].strip(), True
+    return s, False
+
+
+def para(text):
+    """문단 하나 → paragraph 블록. __CAVEAT__ 는 회색."""
+    body, gray = _strip_caveat(text)
+    return nl.paragraph(*rich(body, color="gray" if gray else None))
+
+
+def md_blocks(text):
+    """모델이 쓴 문단(마크다운 비슷한 것)을 Notion 블록 목록으로.
+
+    다루는 것: "### 소제목", "- 목록" / "1. 목록", 빈 줄로 나뉜 문단, __CAVEAT__.
+    모델은 프롬프트가 뭐라 하든 이 정도는 섞어 쓴다. 그대로 두면 글자
+    "### " 와 "- " 가 본문에 보인다 (2026-09-20 첫 자동 발행에서 실제로 그랬다).
     """
-    if text.startswith("__CAVEAT__"):
-        return nl.paragraph(*rich(text[len("__CAVEAT__"):], color="gray"))
-    return nl.paragraph(*rich(text))
+    blocks, buf = [], []
+
+    def flush():
+        if buf:
+            blocks.append(para(" ".join(buf)))
+            del buf[:]
+
+    for line in text.split("\n"):
+        s = line.strip()
+        if not s:
+            flush()
+        elif s.startswith("### ") or s.startswith("## "):
+            flush()
+            blocks.append(nl.heading(s.lstrip("#").strip(), 3))
+        elif _BULLET.match(s):
+            flush()
+            body, gray = _strip_caveat(_BULLET.sub("", s, 1))
+            blocks.append(nl.bullet(*rich(body, color="gray" if gray else None)))
+        else:
+            buf.append(s)
+    flush()
+    return blocks
 
 
 def paras(text):
-    """문단 하나가 '### 제목 / 본문' 꼴이면 heading_3 + paragraph 두 블록으로."""
-    if text.startswith("__CAVEAT__"):
-        return [para(text)]
-    lines = text.split("\n")
-    if lines[0].startswith("### "):
-        rest = "\n".join(lines[1:]).strip()
-        out = [nl.heading(lines[0][4:].strip(), 3)]
-        if rest:
-            out.append(nl.paragraph(*rich(rest)))
-        return out
-    return [para(text)]
+    return md_blocks(text)
 
 
 # ── 상단 ──────────────────────────────────────────────────────
@@ -200,37 +228,52 @@ def head(scored, tldr, followups=None):
 
 # ── 본문 ──────────────────────────────────────────────────────
 
+def _section_styles():
+    """report.yaml 의 sections 에서 heading → render 방식. 모르는 섹션은 open."""
+    cfg = config.report().get("issue_report") or {}
+    return {s["heading"]: s.get("render", "open") for s in cfg.get("sections") or []}
+
+
 def body(sections):
-    """무슨 일/왜 중요 은 펼침. 반론은 ⇄ callout. 세부는 토글."""
-    sec = dict(sections)
+    """섹션을 report.yaml 이 정한 순서·방식으로 그린다.
+
+    render 값 (config/report.yaml issue_report.sections[].render):
+      open     제목 + 본문 펼침                       (기본)
+      toggle   제목을 토글로, 본문은 접힘             — 세부 내용
+      callout  ⇄ 아이콘 callout 하나에 문단을 모음    — 반응과 반론
+    섹션 순서는 sections 의 순서다. report.py 가 그 순서로 넘겨준다.
+    """
+    styles = _section_styles()
     blocks = []
-    for key in ("무슨 일인가", "왜 중요한가"):
-        if key in sec:
-            blocks.append(nl.heading(key, 2))
-            for p in sec[key]:
-                blocks += paras(p if isinstance(p, str) else p[1])
-
-    if "엇갈리는 시각" in sec:
-        blocks.append(nl.heading("엇갈리는 시각", 2))
-        parts = []
-        for i, p in enumerate(sec["엇갈리는 시각"]):
-            text = p[1] if isinstance(p, tuple) else p
-            if i:
-                parts.append(nl.rt("\n"))
-            parts.append(nl.rt("— "))
-            parts += rich(text)
-        blocks.append(nl.callout(parts, icon_obj=nl.icon("arrows left right", "gray"),
-                                 color="default"))
-
-    if "세부 내용" in sec:
-        blocks.append(nl.heading("세부 내용", 2,
-                                 children=[b for p in sec["세부 내용"]
-                                           for b in paras(p if isinstance(p, str) else p[1])]))
+    for heading, paragraphs in sections:
+        texts = [p[1] if isinstance(p, tuple) else p for p in paragraphs]
+        style = styles.get(heading, "open")
+        if style == "callout":
+            blocks.append(nl.heading(heading, 2))
+            parts = []
+            for i, text in enumerate(texts):
+                body_, gray = _strip_caveat(text)
+                if i:
+                    parts.append(nl.rt("\n"))
+                parts.append(nl.rt("— "))
+                parts += rich(body_, color="gray" if gray else None)
+            blocks.append(nl.callout(parts, icon_obj=nl.icon("arrows left right", "gray"),
+                                     color="default"))
+        elif style == "toggle":
+            blocks.append(nl.heading(heading, 2,
+                                     children=[b for t in texts for b in md_blocks(t)]))
+        else:
+            blocks.append(nl.heading(heading, 2))
+            for t in texts:
+                blocks += md_blocks(t)
     return blocks
 
 
 def sources(cluster):
-    """공식 발표 1건은 bookmark 카드, 나머지는 bullet. 토글 heading 아래에."""
+    """맨 아래 펼쳐진 출처 목록. 공식 발표 1건은 bookmark 카드, 나머지는 링크 bullet.
+
+    처음엔 토글로 접었는데 링크가 있는지조차 안 보였다 (2026-09-20). 펼친다.
+    """
     rank = {"tier1_lab": 0, "tier2_company": 1, "none": 2}
     ordered = sorted(cluster.items, key=lambda i: (rank.get(i.source_tier, 2),
                                                    i.published_at or i.fetched_at))
@@ -245,7 +288,8 @@ def sources(cluster):
         else:
             blocks.append(nl.bullet(nl.rt("[{}] ".format(item.source_key), color="gray"),
                                     nl.rt(item.title[:180] or item.url, link=item.url)))
-    return [nl.heading("출처", 2, children=blocks)]
+    return [nl.divider(), nl.heading("출처", 2)] + blocks
+
 
 
 # ── 커버 ──────────────────────────────────────────────────────

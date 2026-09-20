@@ -86,6 +86,7 @@ def collect(max_age_days=14):
                 title=h.get("title", ""),
                 published_at=created,
             )
+            item.meta["hn_id"] = object_id
             items.append(item)
             engagement[item.id] = {
                 "points": h.get("points", 0),

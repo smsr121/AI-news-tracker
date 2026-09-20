@@ -14,8 +14,9 @@ import re
 from html.parser import HTMLParser
 
 from .. import fetch
+from ..collectors import hn_thread
 
-MAX_CHARS = 6000          # 항목당 본문 상한. LLM 입력 15K 토큰 예산에 맞춘다
+MAX_CHARS = 9000          # 항목당 본문 상한. 6건 × 9,000자 ≈ 20K 토큰 — Gemini 무료 등급에서 여유
 SKIP_TAGS = {"script", "style", "noscript", "nav", "header", "footer",
              "aside", "form", "svg", "iframe", "button"}
 BLOCK_TAGS = {"p", "div", "br", "li", "h1", "h2", "h3", "h4", "tr", "section",
@@ -88,7 +89,7 @@ def extract(url, timeout=25):
     return text, note
 
 
-def extract_cluster(cluster, limit=4):
+def extract_cluster(cluster, limit=6):
     """클러스터의 주요 항목 본문을 가져온다. [(item, text, note), ...]
 
     tier 높은 것(공식 발표)을 우선하고, 그 다음 시간순이다.
@@ -108,5 +109,15 @@ def extract_cluster(cluster, limit=4):
             text, note = item.summary, "RSS 요약으로 대체"
         out.append((item, text, note))
         if len(out) >= limit:
+            break
+
+    # HN 스레드는 별도 자료로 붙인다 — limit 와 무관하게 하나.
+    # 기사는 "무슨 일"을 주고 댓글은 "반응과 반론"을 준다. 둘은 다른 재료다.
+    for item in cluster.items:
+        hn_id = (getattr(item, "meta", None) or {}).get("hn_id")
+        if hn_id:
+            text, n = hn_thread.digest(hn_id)
+            if n:
+                out.append((item, text, "HN 댓글 {}개".format(n)))
             break
     return out
