@@ -1,0 +1,55 @@
+name: 주간 다이제스트
+
+# 금요일 저녁 KST. 임계값 아래에 머문 것을 한 줄씩 정리해 Notion 에 발행한다.
+# 수집하지 않는다 — 저장소에 쌓인 채점 로그만 읽는다. LLM 도 쓰지 않는다.
+#
+# 심층 보고서와 달리 이건 켠다. 발행되는 건 제목·링크·한 줄 이유뿐이라
+# 모델 결정(CHECKLIST A-1)과 무관하고, 놓친 것을 매주 확인하는 것이 목적이다.
+on:
+  schedule:
+    - cron: "0 10 * * 5"        # 금요일 10:00 UTC = 19:00 KST
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "기간(일)"
+        default: "7"
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 의존성 설치
+        run: pip install -q -r requirements.txt
+
+      - name: 다이제스트 발행
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "::error::NOTION_TOKEN 시크릿이 없다. Settings → Secrets → Actions 에 등록할 것."
+            exit 1
+          fi
+          python scripts/digest.py --days "${{ github.event.inputs.days || 7 }}" --publish | tee run.log
+
+      - name: 실행 요약
+        if: always()
+        run: |
+          {
+            echo "## 주간 다이제스트"
+            echo '```'
+            cat run.log 2>/dev/null | tail -50
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
