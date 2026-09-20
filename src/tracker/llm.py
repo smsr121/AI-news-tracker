@@ -1,0 +1,144 @@
+"""LLM 어댑터 — provider 를 설정 한 줄로 갈아끼운다 (CHECKLIST A-3).
+
+    config/report.yaml
+      llm:
+        provider: gemini          # gemini | anthropic
+        model: gemini-2.5-flash
+
+무료(Gemini)로 시작하기로 했다 (2026-09-20). 나중에 품질이 아쉬우면
+provider 만 바꾼다. 보고서 생성 코드(report.py)는 provider 를 모른다.
+
+의존성 없이 REST 를 직접 호출한다. 프로젝트 전체가 그렇게 돼 있고
+(Notion 도 urllib), 호출하는 엔드포인트가 하나뿐이라 SDK 가 과하다.
+
+키는 환경변수에서만 읽는다. 코드·설정·로그 어디에도 값이 나타나지 않는다.
+"""
+
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+
+from . import config
+
+
+class LLMError(Exception):
+    def __init__(self, status, message):
+        self.status, self.message = status, message
+        super().__init__("[{}] {}".format(status, message))
+
+
+def _post(url, payload, headers, timeout=120, retries=3):
+    body = json.dumps(payload).encode("utf-8")
+    delay = 2
+    for attempt in range(retries):
+        req = urllib.request.Request(url, method="POST", data=body,
+                                     headers=dict(headers, **{"Content-Type": "application/json"}))
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            try:
+                msg = json.loads(raw).get("error", {}).get("message", "")
+            except Exception:
+                msg = raw[:200].decode("utf-8", "replace")
+            if e.code in (429, 500, 502, 503) and attempt < retries - 1:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise LLMError(e.code, msg)
+        except Exception as e:
+            if attempt < retries - 1:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise LLMError(0, str(e))
+    raise LLMError(0, "재시도 소진")
+
+
+# ── Gemini ────────────────────────────────────────────────────
+
+def _gemini(system, user, model, json_output=True):
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise LLMError(0, "GEMINI_API_KEY 가 없다. .env 또는 GitHub Secrets 를 확인할 것.")
+    url = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent".format(model)
+    payload = {
+        "system_instruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {"temperature": 0.4, "maxOutputTokens": 4096},
+    }
+    if json_output:
+        payload["generationConfig"]["responseMimeType"] = "application/json"
+    # 키는 헤더로 보낸다 — URL 에 넣으면 로그에 남을 수 있다
+    res = _post(url, payload, {"x-goog-api-key": key})
+    try:
+        parts = res["candidates"][0]["content"]["parts"]
+        return "".join(p.get("text", "") for p in parts)
+    except (KeyError, IndexError):
+        reason = (res.get("candidates") or [{}])[0].get("finishReason")
+        raise LLMError(0, "응답에 본문이 없다 (finishReason={})".format(reason))
+
+
+def gemini_models():
+    """이 키로 쓸 수 있는 모델 목록. 모델 ID 를 추측하지 않기 위한 도구."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise LLMError(0, "GEMINI_API_KEY 가 없다")
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+        headers={"x-goog-api-key": key})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read())
+    out = []
+    for m in data.get("models", []):
+        if "generateContent" in (m.get("supportedGenerationMethods") or []):
+            out.append((m["name"].split("/")[-1], m.get("displayName", "")))
+    return out
+
+
+# ── Anthropic (나중에 provider 를 바꿀 때) ─────────────────────
+
+def _anthropic(system, user, model, json_output=True):
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not key:
+        raise LLMError(0, "ANTHROPIC_API_KEY 가 없다.")
+    payload = {
+        "model": model,
+        "max_tokens": 4096,
+        "system": system + ("\n\n반드시 JSON 만 출력한다." if json_output else ""),
+        "messages": [{"role": "user", "content": user}],
+    }
+    res = _post("https://api.anthropic.com/v1/messages", payload,
+                {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    return "".join(b.get("text", "") for b in res.get("content", []) if b.get("type") == "text")
+
+
+PROVIDERS = {"gemini": _gemini, "anthropic": _anthropic}
+
+
+def generate(system, user, json_output=True):
+    """설정된 provider 로 생성한다. 문자열을 돌려준다."""
+    cfg = config.report().get("llm") or {}
+    provider = cfg.get("provider", "gemini")
+    model = cfg.get("model")
+    if provider not in PROVIDERS:
+        raise LLMError(0, "알 수 없는 provider: {}".format(provider))
+    if not model:
+        raise LLMError(0, "config/report.yaml 의 llm.model 이 비어 있다")
+    return PROVIDERS[provider](system, user, model, json_output)
+
+
+def generate_json(system, user):
+    """JSON 을 요청하고 파싱해서 돌려준다. 코드펜스가 섞여 와도 벗겨낸다."""
+    text = generate(system, user, json_output=True).strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else text[3:]
+        if text.rstrip().endswith("```"):
+            text = text.rstrip()[:-3]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise LLMError(0, "JSON 파싱 실패: {} — 앞부분: {!r}".format(e, text[:120]))

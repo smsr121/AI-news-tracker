@@ -1,0 +1,118 @@
+"""한글 심층 보고서 생성 — 파이프라인에서 LLM 을 쓰는 유일한 단계.
+
+입력: 채점된 클러스터 + 본문 추출 결과
+출력: [(섹션 제목, [문단 | ('quote', 문단)]), ...]  — publish.py 가 그대로 받는다
+
+프롬프트의 톤·구조·규칙은 코드가 아니라 config/report.yaml 에 있다.
+문장 하나 고치려고 파이썬 파일을 열지 않게 하려는 것이다.
+
+provider 는 llm.py 가 숨긴다. 이 모듈은 Gemini 인지 Claude 인지 모른다.
+
+report_stub.py 를 대체한다. stub 은 LLM 없이 발행 경로를 검증하려고
+만든 임시 구현이었다.
+"""
+
+import json
+
+from .. import config, llm
+from . import extract
+
+SECTION_KEYS = ["what", "why", "detail", "dissent"]
+
+
+def _system_prompt():
+    cfg = config.report().get("issue_report") or {}
+    lines = [
+        "너는 AI 산업 동향을 추적하는 한국어 보고서 작성자다.",
+        "아래 자료를 읽고 지정된 구조의 JSON 으로만 답한다. JSON 밖에 아무것도 쓰지 않는다.",
+        "",
+        "## 출력 JSON 구조",
+        "{",
+    ]
+    for sec in cfg.get("sections") or []:
+        key = sec["key"]
+        if key == "sources":
+            continue
+        opt = " (해당 없으면 빈 문자열)" if sec.get("optional") else ""
+        lines.append('  "{}": "{}{}",'.format(key, sec.get("guide", ""), opt))
+    lines[-1] = lines[-1].rstrip(",")
+    lines += ["}", "",
+              "각 값은 한국어 문단이다. 문단을 나누려면 \\n\\n 을 쓴다.",
+              "본문 전체 분량은 {}~{}자.".format(*cfg.get("length_chars", [800, 1500])),
+              "", "## 문체 규칙"]
+    for rule in cfg.get("style") or []:
+        lines.append("- " + rule)
+    lines += ["", "## 저작권"]
+    for rule in cfg.get("copyright") or []:
+        lines.append("- " + rule)
+    lines += ["", "## 절대 규칙",
+              "- 자료에 없는 사실을 만들지 않는다. 확인되지 않으면 '자료에 없다'고 쓴다.",
+              "- 자료가 영어면 한국어로 옮기되 고유명사·제품명은 원문 그대로 둔다.",
+              "- 수치는 자료의 값을 그대로 쓴다."]
+    return "\n".join(lines)
+
+
+def _user_prompt(scored, bodies):
+    c = scored.cluster
+    v = scored.vars
+    parts = [
+        "# 사건",
+        "제목: {}".format(c.title),
+        "다룬 소스: {}곳 — {}".format(c.n_sources_raw, ", ".join(sorted(c.source_keys))),
+        "채점: 확산 {:.2f} · 공식발표 {:.2f} · 커뮤니티 반응 {:.2f}{}".format(
+            v.get("D", 0), v.get("P", 0), v.get("V", 0),
+            " · HN {}점/{}댓글".format(v["hn_points"], v.get("hn_comments", 0))
+            if v.get("hn_points") else ""),
+        "",
+        "# 자료",
+    ]
+    for i, (item, text, note) in enumerate(bodies, 1):
+        when = item.published_at.strftime("%Y-%m-%d") if item.published_at else "?"
+        parts += ["",
+                  "## 자료 {} — [{}] {}".format(i, item.source_key, item.title),
+                  "URL: {}  ·  게시: {}  ·  본문: {}".format(item.url, when, note),
+                  "",
+                  text or "(본문 없음)"]
+    return "\n".join(parts)
+
+
+def build(scored, bodies=None):
+    """보고서 섹션을 만든다. bodies 가 없으면 직접 추출한다."""
+    cfg = config.report().get("issue_report") or {}
+    if bodies is None:
+        bodies = extract.extract_cluster(scored.cluster)
+
+    data = llm.generate_json(_system_prompt(), _user_prompt(scored, bodies))
+
+    sections = []
+    for sec in cfg.get("sections") or []:
+        key = sec["key"]
+        if key == "sources":
+            continue                       # 출처는 publish.py 가 항목에서 직접 만든다
+        text = (data.get(key) or "").strip() if isinstance(data, dict) else ""
+        if not text:
+            if sec.get("optional"):
+                continue
+            text = "자료에 해당 내용이 없다."
+        paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
+        if key == "dissent":
+            paragraphs = [("quote", p) for p in paragraphs]
+        sections.append((sec["heading"], paragraphs))
+    return sections
+
+
+def followup(scored, bodies=None, original_summary=""):
+    """후속 보고서 — 새로 밝혀진 것만. 원본에 있는 내용은 반복하지 않는다."""
+    cfg = config.report().get("followup") or {}
+    if bodies is None:
+        bodies = extract.extract_cluster(scored.cluster, limit=3)
+    system = ("너는 AI 산업 동향 보고서의 후속 소식 작성자다. JSON 으로만 답한다.\n"
+              '{"whats_new": "새로 밝혀진 것만. ' + cfg.get("guide", "") + '"}\n'
+              "분량 {}~{}자. 한국어 평서형.".format(*cfg.get("length_chars", [200, 500])))
+    user = _user_prompt(scored, bodies)
+    if original_summary:
+        user = "# 원본 보고서에 이미 있는 내용 (반복 금지)\n{}\n\n".format(original_summary) + user
+    data = llm.generate_json(system, user)
+    text = (data.get("whats_new") or "").strip() if isinstance(data, dict) else ""
+    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()] or ["자료에 새 내용이 없다."]
+    return [("새로 밝혀진 것", paragraphs)]
