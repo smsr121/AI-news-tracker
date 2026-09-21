@@ -95,5 +95,19 @@
     "followups": [],
     "last_activity": "2026-09-21T07:14:22+09:00",
     "title_en": "Gemini Hacked Three Companies in First Known Breakout by Google’s AI"
+  },
+  "9a9e52586c85749b": {
+    "page_id": "3e250b64-1268-8181-87e8-fb7db4f7b1c1",
+    "title": "OpenAI, 광고 쿠키로 외부 웹사이트 활동과 ChatGPT 계정 연결",
+    "title_en": "ChatGPT now knows what you do on other websites via ad collector",
+    "score": 48.0,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-09-21T21:25:42+09:00",
+    "tldr": "OpenAI가 광고 픽셀과 쿠키로 이용자의 외부 웹 서핑 기록을 ChatGPT 계정과 연동한 사실이 확인됐다.",
+    "urls": [
+      "https://buchodi.com/chatgpt-now-knows-what-you-do-on-other-websites-via-ad-collector"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-21T21:25:42+09:00"
   }
 }
