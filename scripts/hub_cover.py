@@ -18,11 +18,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from tracker.chart import write_png  # noqa: E402
 
-BG = (0x14, 0x14, 0x14)
+# 밝은 회색 바탕 (2026-09-21, 보고서 커버와 같은 톤). 빛덩이는 바탕이 밝아
+# 세기를 낮춰야 파스텔로 남는다.
+BG = (0xF1, 0xF1, 0xEF)
 # (중심 x비율, 중심 y비율, 반지름 비율(폭 기준), 세기, 색)
 GLOWS = [
-    (0.08, 1.05, 0.55, 0.42, (0x4A, 0x90, 0xD9)),   # 파랑 — 왼쪽 아래
-    (0.92, -0.10, 0.50, 0.38, (0xF5, 0x8A, 0x1F)),  # 주황 — 오른쪽 위
+    (0.08, 1.05, 0.55, 0.30, (0x4A, 0x90, 0xD9)),   # 파랑 — 왼쪽 아래
+    (0.92, -0.10, 0.50, 0.28, (0xF5, 0x8A, 0x1F)),  # 주황 — 오른쪽 위
 ]
 
 

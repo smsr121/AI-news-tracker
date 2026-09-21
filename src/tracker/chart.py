@@ -91,8 +91,11 @@ def render(path, values, width=480, height=300, bar_w=64, gap=56, pad_bottom=8):
 # 어두운 바탕을 쓰는 이유: 밝은 회색은 다크모드에서 튀지만
 # 짙은 바탕은 양쪽 테마에서 다 자연스럽다 (사진 커버가 대개 그렇다).
 
-COVER_BG = (0x1F, 0x21, 0x24)
-COVER_TICK = (0xFF, 0xFF, 0xFF)
+# 밝은 회색 바탕 — 라이트 모드 기준 (2026-09-21, 사용자 요청).
+# 짙은 바탕(#1F2124)은 다크 모드에선 자연스러웠지만 라이트 모드 갤러리 카드에서
+# 검은 사각형으로 튀었다. 눈금은 바탕과 대비되도록 진한 회색.
+COVER_BG = (0xF1, 0xF1, 0xEF)
+COVER_TICK = (0x55, 0x55, 0x55)
 
 
 def render_cover(path, score, threshold, width=1500, height=360,
