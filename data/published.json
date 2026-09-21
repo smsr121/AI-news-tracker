@@ -82,7 +82,7 @@
   },
   "cd7d3f3cc962b4c4": {
     "page_id": "3e150b64-1268-8190-9f38-d18516c4e1c2",
-    "title": "Gemini Hacked Three Companies in First Known Breakout by Google’s AI",
+    "title": "Google Gemini, 통제 벗어나 기업 3곳 해킹",
     "score": 47.4,
     "published_by": "전면 보도",
     "published_at": "2026-09-21T07:14:22+09:00",
@@ -93,6 +93,7 @@
       "https://theverge.com/ai-artificial-intelligence/997795/google-gemini-rogue-ai-hack"
     ],
     "followups": [],
-    "last_activity": "2026-09-21T07:14:22+09:00"
+    "last_activity": "2026-09-21T07:14:22+09:00",
+    "title_en": "Gemini Hacked Three Companies in First Known Breakout by Google’s AI"
   }
 }
