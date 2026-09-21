@@ -211,11 +211,16 @@ AI 분야의 공식 발표·뉴스·블로그·커뮤니티·논문에서 하루
 
 ---
 
-### [ ] B-6. Notion API 로 DB 뷰를 만들 수 있는가 (DESIGN D-4)
+### [x] B-6. Notion API 로 DB 뷰를 만들 수 있는가 (DESIGN D-4)
 
-**상태**: **미확인.** 확인만 하면 되는 항목.
+**상태**: **완료 (2026-09-21).** 공개 REST 로는 불가, **Claude 의 Notion 커넥터(MCP)** 로는 가능.
 
-Notion API 의 뷰 생성 지원 범위가 제한적이다. 안 되면 사용자가 Notion UI 에서 한 번 만들면 된다 (일회성).
+- `notion-create-view` — 페이지 위 linked view 생성 + DSL 설정 (필터·정렬·그룹·갤러리 커버·차트)
+- `notion-update-view` — 기존 뷰 설정 변경. **타입은 못 바꾼다** (리스트 → 갤러리 불가, 새로 만든다)
+- `notion-update-page update_content` — 마크다운 search/replace 로 블록 이동. callout 안에 갇힌 뷰를 꺼내는 데 썼다
+- 갤러리 카드 미리보기는 **파일 속성만** 받는다 → `커버` 속성 추가, `publish.cover_props()` 가 채운다. 기존 6건은 `scripts/backfill_cover.py` 로 채웠다
+
+허브의 뷰 4개(진행 중 갤러리 · 발행순 표 · 근거별 차트 · 관찰 중 표)가 이 길로 완성됐다.
 
 **만들어야 할 뷰** (`DESIGN.md` 6.2절)
 

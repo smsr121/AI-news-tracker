@@ -514,6 +514,9 @@ def render_score_table(breakdown, total, threshold, bypass_rule=None) -> dict:
 | 소스 | Multi-select | official / news / blogs / community / papers |
 | 태그 | Multi-select | 모델 / 연구 / 산업 / 정책 (`[미결 D-6]`) |
 | 출처 수 | Number | `n_sources_raw` |
+| 커버 | Files | 점수 띠 PNG (페이지 커버와 같은 그림). **갤러리 카드 미리보기용** — 2026-09-21 추가 |
+
+**`커버` 속성이 따로 있는 이유**: 갤러리 뷰의 카드 미리보기를 "페이지 커버"로 두는 건 UI 에서만 되고, API(REST·MCP 모두)로는 **파일 속성**만 지정할 수 있다. 그래서 `publish.cover_props()` 가 같은 PNG 를 두 번 올려 페이지 커버와 속성 양쪽에 넣는다.
 
 ### 6.2 뷰
 
@@ -526,7 +529,7 @@ def render_score_table(breakdown, total, threshold, bypass_rule=None) -> dict:
 | 전체 타임라인 | 없음 | 발행일 ↓ | 원본·후속 섞어서 |
 | 근거별 | 없음 | 발행 근거 그룹 | 튜닝용 |
 
-`[미결 D-4]` — **Notion API의 뷰 생성 지원 범위가 제한적이다.** 안 되면 사용자가 Notion UI에서 한 번 만든다. 일회성이라 부담은 작지만, 자동화 범위를 확정하려면 구현 시 확인해야 한다.
+**D-4 해소 (2026-09-21)**: 공개 REST API 로는 뷰를 못 만들지만, **Claude 의 Notion 커넥터(MCP)** 로는 된다 — `notion-create-view` 가 페이지 위에 linked view 를 만들고 DSL(`FILTER` / `SORT BY` / `GROUP BY` / `COVER` / `CHART`)로 설정한다. 뷰 **타입**은 나중에 못 바꾸므로 처음부터 맞게 만든다. 허브 페이지의 뷰 4개는 이 길로 완성했다 (진행 중 = 갤러리, 커버 속성 `커버`, 카드 소).
 
 ---
 
@@ -558,7 +561,7 @@ python scripts/preview_notion.py --sample bypass --variant table
 | **D-1** | 점수 그래프 칠하는 방식 | `bg`(기본, 매끈하나 흐림) / `vivid` / `emoji`(가장 진함) | **형태는 확정**(세로 8단계, 폭 3, 4색 램프). 남은 건 칠하는 방식뿐 — 3.3절 참조. `chart_style` 설정으로 전환 |
 | ~~D-2~~ | ~~막대 문자~~ | — | **해소됨.** 3차 시도(표 행 쌓기)로 옮기면서 문자 선택 문제가 사라졌다 |
 | **D-3** | 요약 callout | 본문 맨 위 2줄 TL;DR을 넣을 것인가 | 훑기에 도움 vs 중복. 첫 보고서 몇 건 받아보고 판단 |
-| **D-4** | DB 뷰 생성 | API 지원 여부 | 구현 시 확인 |
+| ~~D-4~~ | ~~DB 뷰 생성~~ | — | **해소.** REST 불가, MCP 커넥터 가능 (6.2절) |
 | **D-5** | 색 사용 | callout 배경색을 발행 근거별로 다르게 할 것인가 | **다크 모드에서도 읽히는지 반드시 확인** |
 | **D-6** | 태그 체계 | 모델 / 연구 / 산업 / 정책 4분류로 충분한가 | 2주 로그의 실제 분포로 판단 |
 | **D-7** | 이미지(PNG) 첨부 방식 | 픽셀을 직접 그려 Notion 팔레트 제약을 우회 | **보류 (2026-09-11).** 실현 가능 확인 — 아래 참조 |

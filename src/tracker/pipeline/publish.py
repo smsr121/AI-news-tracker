@@ -328,6 +328,21 @@ def upload_cover(score):
     return nl.upload_file(str(COVER_TMP))
 
 
+def cover_props(score):
+    """페이지 커버 + `커버` 파일 속성. 같은 그림을 두 번 올린다.
+
+    갤러리 뷰의 카드 미리보기는 페이지 커버를 API 로 지정할 수 없고 **파일 속성**만
+    받는다 (Notion MCP view DSL 의 COVER 도 속성 전용). 그래서 허브의 "진행 중"
+    갤러리는 `커버` 속성을 보고, 페이지를 열면 페이지 커버가 보인다.
+    file_upload id 는 한 번만 붙일 수 있어 업로드를 두 번 한다 (7KB, 1초).
+    """
+    page_cover = upload_cover(score)
+    prop_cover = upload_cover(score)
+    return ({"type": "file_upload", "file_upload": {"id": page_cover}},
+            {"files": [{"type": "file_upload", "name": "cover.png",
+                        "file_upload": {"id": prop_cover}}]})
+
+
 # ── 발행 ──────────────────────────────────────────────────────
 
 def _database_id():
@@ -355,12 +370,14 @@ def publish_original(scored, report, title_prefix=""):
     name, color = TRIGGER_ICON.get(_trigger_name(scored), ("chart", "gray"))
 
     children = [head(scored, tldr), nl.divider()] + body(sections) + sources(c)
+    page_cover, cover_prop = cover_props(scored.score)
 
     page = nl.call("POST", "/pages", {
         "parent": {"database_id": _database_id()},
         "icon": nl.icon(name, color),
-        "cover": {"type": "file_upload", "file_upload": {"id": upload_cover(scored.score)}},
+        "cover": page_cover,
         "properties": {
+            "커버": cover_prop,
             "제목": {"title": [nl.rt(title_prefix + title[:190])]},
             "발행일": {"date": {"start": now.isoformat()}},
             "최종 활동일": {"date": {"start": now.isoformat()}},

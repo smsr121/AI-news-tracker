@@ -8,9 +8,16 @@
 허브는 보고서 DB **위에** 얹는 한 장의 페이지다. 파이프라인은 DB 에 페이지를
 넣기만 하고, 허브는 구조가 바뀌지 않으므로 최초 1회만 만들면 된다.
 
-Notion API 로 **못 만드는 것**: 연결된 DB 뷰(linked view), 갤러리 카드 설정,
-차트 뷰, 외부 위젯 임베드. 그래서 그 자리에 안내 callout 을 놓아두고,
-사용자가 Notion UI 에서 `/linked` 로 끼운 뒤 callout 을 지운다.
+공개 REST API 로 **못 만드는 것**: 연결된 DB 뷰(linked view), 뷰 설정, 블록 이동.
+그래서 그 자리에 안내 callout 을 놓아둔다. 뷰는 두 길 중 하나로 끼운다:
+
+  (a) Notion UI 에서 `/linked` — 단, **callout 바깥**에 넣고 callout 을 지울 것.
+      안에 넣으면 회색 테두리 상자에 갇힌다 (2026-09-20 실제로 그렇게 됐다).
+  (b) Claude 의 Notion 커넥터(MCP) — `notion-create-view` 가 linked view 를
+      만들고 DSL 로 필터·정렬·갤러리 커버까지 설정한다. `notion-update-page`
+      의 update_content 로 블록을 callout 밖으로 꺼낼 수도 있다.
+      2026-09-21 에 이 길로 허브를 완성했다. 갤러리 카드 미리보기는 페이지
+      커버가 아니라 **`커버` 파일 속성**만 받는다 (publish.cover_props 참조).
 
 '다크'는 페이지 속성이 아니라 사용자 테마다 (설정 → 테마 → 다크).
 페이지가 할 수 있는 건 다크 테마에서 자연스러운 커버·색 선택뿐이다.
