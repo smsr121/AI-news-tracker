@@ -68,7 +68,8 @@ def _publish_original(scored, ledger):
     page_id = publish.publish_original(scored, rep)
     ledger[c.id] = {
         "page_id": page_id,
-        "title": c.title[:190],
+        "title": (rep.get("title") or c.title)[:190],
+        "title_en": c.title[:190],
         "score": round(scored.score, 1),
         "published_by": str(scored.published_by),
         "published_at": _now().isoformat(),
@@ -88,7 +89,8 @@ def _publish_followup(scored, cid, entry, ledger, new_items):
     # 후속 자료는 새로 들어온 항목만 — 원본에 이미 쓴 자료를 다시 읽히지 않는다
     bodies = extract.extract_cluster(_Subset(c, new_items), limit=3)
     rep = report.followup(scored, bodies, original_summary=entry.get("tldr", ""))
-    page_id = publish.publish_followup(scored, rep, entry["page_id"], label)
+    page_id = publish.publish_followup(scored, rep, entry["page_id"], label,
+                                       original_title=entry.get("title"))
     entry.setdefault("followups", []).append(
         {"page_id": page_id, "label": label, "at": _now().isoformat()})
     entry["urls"] = sorted(set(entry.get("urls", [])) | {i.url_canonical for i in c.items})

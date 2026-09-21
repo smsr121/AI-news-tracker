@@ -30,6 +30,7 @@ KST = timezone(timedelta(hours=9))
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=7)
 ap.add_argument("--publish", action="store_true", help="Notion 에 발행")
+ap.add_argument("--replace", action="store_true", help="같은 제목이 있으면 휴지통으로 보내고 다시 발행")
 args = ap.parse_args()
 
 nl.load_env()
@@ -44,7 +45,7 @@ print("─" * 64)
 for name, items in d["sections"]:
     print("\n## {} ({}건)".format(name, len(items)))
     for it in items:
-        print("  · {}".format(it["title"][:70]))
+        print("  · {}".format((it.get("title_ko") or it["title"])[:70]))
         if it.get("desc"):
             print("      {}".format(it["desc"]))
         print("      {}  ·  {}".format(it["why"], ", ".join(it["sources"][:3])))
@@ -69,8 +70,11 @@ res = nl.call("POST", "/databases/{}/query".format(db_id), {
     "page_size": 1,
 })
 if res.get("results"):
-    print("\n이미 발행됨: {}\n".format(nl.page_url(res["results"][0]["id"])))
-    sys.exit(0)
+    if not args.replace:
+        print("\n이미 발행됨: {}\n".format(nl.page_url(res["results"][0]["id"])))
+        sys.exit(0)
+    nl.call("PATCH", "/pages/{}".format(res["results"][0]["id"]), {"archived": True})
+    print("옛 다이제스트를 휴지통으로 보냈다.")
 
 now = datetime.now(KST).replace(microsecond=0)
 page = nl.call("POST", "/pages", {

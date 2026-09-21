@@ -318,10 +318,12 @@ def publish_original(scored, report, title_prefix=""):
     """
     if isinstance(report, dict):
         tldr, sections = report.get("tldr", ""), report.get("sections", [])
+        title = report.get("title") or ""
     else:
-        tldr, sections = "", report
+        tldr, sections, title = "", report, ""
 
     c = scored.cluster
+    title = title or c.title            # 모델이 제목을 못 냈으면 원문 제목
     now = datetime.now(KST).replace(microsecond=0)
     name, color = TRIGGER_ICON.get(_trigger_name(scored), ("chart", "gray"))
 
@@ -332,7 +334,7 @@ def publish_original(scored, report, title_prefix=""):
         "icon": nl.icon(name, color),
         "cover": {"type": "file_upload", "file_upload": {"id": upload_cover(scored.score)}},
         "properties": {
-            "제목": {"title": [nl.rt(title_prefix + c.title[:190])]},
+            "제목": {"title": [nl.rt(title_prefix + title[:190])]},
             "발행일": {"date": {"start": now.isoformat()}},
             "최종 활동일": {"date": {"start": now.isoformat()}},
             "유형": {"select": {"name": "원본"}},
@@ -350,13 +352,15 @@ def publish_original(scored, report, title_prefix=""):
     return page["id"]
 
 
-def publish_followup(scored, report, original_page_id, label, title_prefix=""):
+def publish_followup(scored, report, original_page_id, label, title_prefix="",
+                     original_title=None):
     """후속은 **별도 페이지**. 원본에 붙이면 옛 발행일 자리에 묻혀 알아챌 수 없다."""
     sections = report.get("sections", report) if isinstance(report, dict) else report
     c = scored.cluster
+    otitle = original_title or c.title
     now = datetime.now(KST).replace(microsecond=0)
     children = ([nl.callout([nl.rt("원본 보고서: "),
-                             nl.rt(c.title[:80], link=nl.page_url(original_page_id))],
+                             nl.rt(otitle[:80], link=nl.page_url(original_page_id))],
                             icon_obj=nl.icon("arrow left", "gray"), color="default"),
                  nl.divider()]
                 + [b for h, ps in sections for b in [nl.heading(h, 2)] + [para(p if isinstance(p, str) else p[1]) for p in ps]]
@@ -365,7 +369,7 @@ def publish_followup(scored, report, original_page_id, label, title_prefix=""):
         "parent": {"database_id": _database_id()},
         "icon": nl.icon("arrow right", "gray"),
         "properties": {
-            "제목": {"title": [nl.rt("{}↳ 후속 · {} ({})".format(title_prefix, c.title[:150], label))]},
+            "제목": {"title": [nl.rt("{}↳ 후속 · {} ({})".format(title_prefix, otitle[:150], label))]},
             "발행일": {"date": {"start": now.isoformat()}},
             "유형": {"select": {"name": "후속"}},
             "관련 사건": {"relation": [{"id": original_page_id}]},

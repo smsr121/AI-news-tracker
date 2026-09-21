@@ -1,7 +1,7 @@
 """한글 심층 보고서 생성 — 파이프라인에서 LLM 을 쓰는 유일한 단계.
 
 입력: 채점된 클러스터 + 본문 추출 결과
-출력: {"tldr": str, "sections": [(섹션 제목, [문단, ...]), ...]}  — publish.py 가 그대로 받는다
+출력: {"title": 한국어 제목, "tldr": str, "sections": [(섹션 제목, [문단, ...]), ...]}  — publish.py 가 그대로 받는다
 
 프롬프트의 톤·구조·규칙은 코드가 아니라 config/report.yaml 에 있다.
 문장 하나 고치려고 파이썬 파일을 열지 않게 하려는 것이다.
@@ -26,6 +26,7 @@ def _system_prompt():
         "",
         "## 출력 JSON 구조",
         "{",
+        '  "title": "한국어 제목. 40자 이내. 누가 무엇을 했는지가 드러나게. 제품명·회사명은 원문 그대로. 낚시 금지.",',
         '  "tldr": "한 줄 요약. 60자 이내. 무슨 일인지와 왜 중요한지를 한 문장에.",',
     ]
     for sec in sections:
@@ -107,6 +108,7 @@ def build(scored, bodies=None):
     if not isinstance(data, dict):
         data = {}
     tldr = (data.get("tldr") or "").strip()
+    title = (data.get("title") or "").strip()
 
     sections = []
     for sec in cfg.get("sections") or []:
@@ -120,7 +122,7 @@ def build(scored, bodies=None):
             text = "자료에 해당 내용이 없다."
         paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
         sections.append((sec["heading"], paragraphs))
-    return {"tldr": tldr, "sections": sections}
+    return {"title": title, "tldr": tldr, "sections": sections}
 
 
 def followup(scored, bodies=None, original_summary=""):

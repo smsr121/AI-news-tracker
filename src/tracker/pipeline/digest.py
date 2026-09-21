@@ -197,11 +197,12 @@ def describe(digest):
             snippet = " ".join((text or "")[:700].split())
         lines.append("{}. {}\n   {}".format(i, it["title"], snippet or "(본문 없음)"))
 
-    system = ("아래 항목 각각이 무엇에 관한 것인지 한국어 한 문장으로 설명한다. "
-              "{}자 이내, 평서형, 번역투 금지, 제목을 그대로 옮기지 않는다. "
+    system = ("아래 항목 각각에 한국어 제목(title)과 한 문장 설명(desc)을 단다. "
+              "title: 30자 이내, 무엇을 했는지 드러나게, 낚시 금지. "
+              "desc: {}자 이내, 평서형, 번역투 금지, 제목을 그대로 옮기지 않는다. "
               "제품명·회사명·모델명은 음차하지 않고 원문 그대로 쓴다 (Qwen, Astra). "
               "본문이 없으면 제목만으로 최선을 다하되 확실하지 않으면 짧게. "
-              'JSON 으로만 답한다: {{"1": "...", "2": "..."}}'.format(max_chars))
+              'JSON 으로만 답한다: {{"1": {{"title": "...", "desc": "..."}}, "2": ...}}'.format(max_chars))
     try:
         data = llm.generate_json(system, "\n\n".join(lines))
     except llm.LLMError as e:
@@ -210,9 +211,16 @@ def describe(digest):
     if not isinstance(data, dict):
         return
     for i, it in enumerate(items, 1):
-        d = (data.get(str(i)) or "").strip()
-        if d:
-            it["desc"] = d[:max_chars + 20]
+        got = data.get(str(i))
+        if isinstance(got, dict):
+            d = (got.get("desc") or "").strip()
+            k = (got.get("title") or "").strip()
+            if d:
+                it["desc"] = d[:max_chars + 20]
+            if k:
+                it["title_ko"] = k[:60]
+        elif isinstance(got, str) and got.strip():
+            it["desc"] = got.strip()[:max_chars + 20]
 
 
 def render_blocks(digest):
@@ -224,7 +232,7 @@ def render_blocks(digest):
         blocks.append(nl.heading(name, 2))
         for it in items:
             src = ", ".join(it["sources"][:3])
-            parts = [nl.rt(it["title"][:120], link=it["url"] or None, bold=True)]
+            parts = [nl.rt((it.get("title_ko") or it["title"])[:120], link=it["url"] or None, bold=True)]
             if it.get("desc"):
                 parts.append(nl.rt("  " + it["desc"]))
             parts.append(nl.rt("  —  {}  ·  {}".format(it["why"], src), color="gray"))

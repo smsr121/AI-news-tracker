@@ -105,6 +105,8 @@ for cid, entry, scored in plan:
         "발행일": {"date": {"start": entry["published_at"]}}}})
     entry["page_id"] = new_id
     entry["tldr"] = rep.get("tldr", "")
+    entry["title_en"] = entry.get("title_en") or entry["title"]
+    entry["title"] = (rep.get("title") or entry["title"])[:190]
     entry["score"] = round(scored.score, 1)
     entry["urls"] = sorted(set(entry["urls"]) | {i.url_canonical for i in scored.cluster.items})
     entry["last_activity"] = datetime.now(KST).replace(microsecond=0).isoformat()

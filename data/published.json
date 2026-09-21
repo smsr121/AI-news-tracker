@@ -1,7 +1,7 @@
 {
   "6aae488b1bb65e59": {
     "page_id": "3e150b64-1268-8190-b1c5-e1260e439826",
-    "title": "Introducing Gemini 3.8 Live and 3.8 Live Extended Thinking",
+    "title": "구글, 실시간 대화와 추론 가능한 Gemini 3.8 Live 출시",
     "score": 67.4,
     "published_by": "점수",
     "published_at": "2026-09-20T22:24:04+09:00",
@@ -14,11 +14,12 @@
       "https://simonwillison.net/2026/Sep/16/one-claude"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T23:26:25+09:00"
+    "last_activity": "2026-09-20T23:26:25+09:00",
+    "title_en": "Introducing Gemini 3.8 Live and 3.8 Live Extended Thinking"
   },
   "bc853dab02e9efe1": {
     "page_id": "3e150b64-1268-8133-9e50-c506819cdacc",
-    "title": "Anthropic finally adds AGENTS.md support to Claude Code",
+    "title": "Anthropic, Claude Code에 AGENTS.md 지원 추가",
     "score": 37.5,
     "published_by": "전면 보도",
     "published_at": "2026-09-20T22:24:15+09:00",
@@ -29,11 +30,12 @@
       "https://twitter.com/trq212/status/2101009392611278961"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T23:27:03+09:00"
+    "last_activity": "2026-09-20T23:27:03+09:00",
+    "title_en": "Anthropic finally adds AGENTS.md support to Claude Code"
   },
   "3dc5ace0f577c042": {
     "page_id": "3e150b64-1268-8129-aa1e-c6b19939b7f0",
-    "title": "Microsoft exec called AI scraping the “largest theft of labor in human history”",
+    "title": "Microsoft 임원, AI 뉴스 수집을 역사상 최대 노동 절도라 비판",
     "score": 37.5,
     "published_by": "커뮤니티 폭발",
     "published_at": "2026-09-20T22:24:32+09:00",
@@ -44,11 +46,12 @@
       "https://tomshardware.com/tech-industry/artificial-intelligence/microsoft-director-called-ai-scraping-the-largest-theft-of-labor-in-human-history-while-openai-head-brands-chatgpt-an-existential-threat-to-publishers-revelations-come-from-legal-briefs-filed-in-nyt-lawsuit"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T23:27:41+09:00"
+    "last_activity": "2026-09-20T23:27:41+09:00",
+    "title_en": "Microsoft exec called AI scraping the “largest theft of labor in human history”"
   },
   "b34c9950bb391a26": {
     "page_id": "3e150b64-1268-81c5-81b0-ef5a4772756f",
-    "title": "The AI industry has taken a doomer turn. What now?",
+    "title": "AI 기업 수장들, AI 발전 속도 늦추고 안전 집중 촉구",
     "score": 47.4,
     "published_by": "전면 보도",
     "published_at": "2026-09-20T22:25:23+09:00",
@@ -60,11 +63,12 @@
       "https://technologyreview.com/2026/09/14/1144048/the-ai-industry-has-taken-a-doomer-turn-what-now"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T23:28:15+09:00"
+    "last_activity": "2026-09-20T23:28:15+09:00",
+    "title_en": "The AI industry has taken a doomer turn. What now?"
   },
   "a97d132c2500d2b3": {
     "page_id": "3e150b64-1268-81eb-91bc-f722a64ce777",
-    "title": "Nvidia announces native GPU programming in Rust",
+    "title": "Nvidia, Rust로 GPU 커널 직접 작성하는 기술 발표",
     "score": 23.7,
     "published_by": "커뮤니티 폭발",
     "published_at": "2026-09-20T22:26:06+09:00",
@@ -73,7 +77,8 @@
       "https://developer.nvidia.com/blog/introducing-cuda-rust-two-tracks-for-writing-gpu-kernels"
     ],
     "followups": [],
-    "last_activity": "2026-09-20T23:28:47+09:00"
+    "last_activity": "2026-09-20T23:28:47+09:00",
+    "title_en": "Nvidia announces native GPU programming in Rust"
   },
   "cd7d3f3cc962b4c4": {
     "page_id": "3e150b64-1268-8190-9f38-d18516c4e1c2",
