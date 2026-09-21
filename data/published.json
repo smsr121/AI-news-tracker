@@ -109,5 +109,35 @@
     ],
     "followups": [],
     "last_activity": "2026-09-21T21:25:42+09:00"
+  },
+  "6a1fc96b2beacc16": {
+    "page_id": "3e250b64-1268-8183-a78c-fd647b17c9bd",
+    "title": "Amazon, Meta의 AI 에이전트 Muse 쇼핑 접속 차단",
+    "title_en": "Amazon blocks Meta’s Muse AI agent",
+    "score": 54.8,
+    "published_by": "전면 보도",
+    "published_at": "2026-09-22T04:10:18+09:00",
+    "tldr": "Amazon이 이용약관 위반을 이유로 Meta의 AI 비서 Muse를 통한 쇼핑 접속을 전면 차단했다.",
+    "urls": [
+      "https://forbes.com/sites/jonmarkman/2026/09/21/amazon-blocks-metas-new-muse-ai-agent-from-shopping-on-amazoncom",
+      "https://techcrunch.com/2026/09/21/metas-ai-agent-has-been-blocked-from-using-amazon-com",
+      "https://theverge.com/tech/998078/amazon-blocks-meta-muse-ai-agent-shopping"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-22T04:10:18+09:00"
+  },
+  "58292849ad5172bd": {
+    "page_id": "3e250b64-1268-810f-9216-ed7a8c31dd5f",
+    "title": "Qwen Image 2.1 공개, 로컬 실행 가능한 7B 이미지 생성 모델",
+    "title_en": "Qwen Image 2.1",
+    "score": 47.1,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-09-22T04:14:12+09:00",
+    "tldr": "Qwen 팀이 이미지 생성 모델 Qwen Image 2.1을 공개했으며, 로컬에서 구동 가능한 7B 모델의 성능이 주목받고 있다.",
+    "urls": [
+      "https://qwen.ai/blog?id=qwen-image-2.1"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-22T04:14:12+09:00"
   }
 }
