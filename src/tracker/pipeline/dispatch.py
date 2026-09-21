@@ -148,4 +148,6 @@ def run(results, ledger=None, dry=False):
         except Exception as e:                      # noqa: BLE001 — 한 건 때문에 전체를 죽이지 않는다
             n_fail += 1
             _log("예상 못 한 실패 ({}): {}".format(type(e).__name__, str(e)[:120]))
+    if not dry and (n_orig or n_fu):
+        publish.sort_period_options()
     return n_orig, n_fu, n_fail

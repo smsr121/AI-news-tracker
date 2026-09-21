@@ -23,7 +23,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 from tracker import config, notion as nl              # noqa: E402
-from tracker.pipeline import digest                   # noqa: E402
+from tracker.pipeline import digest, publish          # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 
@@ -85,7 +85,9 @@ page = nl.call("POST", "/pages", {
         "최종 활동일": {"date": {"start": now.isoformat()}},
         "유형": {"select": {"name": "다이제스트"}},
         "출처 수": {"number": total},
+        **publish.period_props(now),
     },
     "children": digest.render_blocks(d)[:100],
 })
+publish.sort_period_options()
 print("\n발행됨: {}\n".format(nl.page_url(page["id"])))

@@ -101,8 +101,9 @@ for cid, entry, scored in plan:
     except nl.NotionError as e:
         print("  옛 페이지 보관 실패 (새 페이지는 만들어짐): {}".format(e))
     # 발행일은 원래 날짜를 지킨다 — 다시 만든 날이 아니라 사건이 올라온 날
-    nl.call("PATCH", "/pages/{}".format(new_id), {"properties": {
-        "발행일": {"date": {"start": entry["published_at"]}}}})
+    orig = datetime.fromisoformat(entry["published_at"])
+    nl.call("PATCH", "/pages/{}".format(new_id), {"properties": dict(
+        {"발행일": {"date": {"start": entry["published_at"]}}}, **publish.period_props(orig))})
     entry["page_id"] = new_id
     entry["tldr"] = rep.get("tldr", "")
     entry["title_en"] = entry.get("title_en") or entry["title"]
@@ -113,4 +114,5 @@ for cid, entry, scored in plan:
     publish.save_ledger(ledger)
     print("  교체  {:.0f}s  {}  {}".format(time.perf_counter() - t0, llm.last_model,
                                          nl.page_url(new_id)))
+publish.sort_period_options()
 print("\n끝. published.json 이 바뀌었다 — 커밋할 것.\n")

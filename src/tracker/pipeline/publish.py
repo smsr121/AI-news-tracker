@@ -54,6 +54,33 @@ BAR_COL = 0.16          # 막대 컬럼 하나의 폭 비율. 셋이면 0.48
 _INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`)")
 
 
+def period_props(when):
+    """월·주차 속성. 수식이 아니라 값으로 넣는다 — Notion 뷰 DSL 이 수식 속성으로는
+    그룹화를 못 한다 (2026-09-21 실측). ISO 주차 (월요일 시작)."""
+    iso = when.isocalendar()
+    return {"월": {"select": {"name": when.strftime("%Y-%m")}},
+            "주차": {"select": {"name": "{}-W{:02d}".format(iso[0], iso[1])}}}
+
+
+def sort_period_options():
+    """월·주차 선택지를 최신순으로 정렬한다. 그룹화된 뷰의 그룹 순서가 선택지
+    순서를 따르는데, 새 선택지는 맨 뒤에 붙는다 → 새 주가 맨 아래로 간다.
+    발행 뒤 한 번 부른다. 실패해도 발행은 이미 끝났으니 조용히 넘어간다."""
+    try:
+        db = nl.call("GET", "/databases/{}".format(_database_id()))
+        props = {}
+        for name in ("월", "주차"):
+            opts = (db["properties"].get(name) or {}).get("select", {}).get("options") or []
+            ordered = sorted(opts, key=lambda o: o["name"], reverse=True)
+            if [o["name"] for o in ordered] != [o["name"] for o in opts]:
+                props[name] = {"select": {"options": [{"name": o["name"], "color": o.get("color", "default")}
+                                                      for o in ordered]}}
+        if props:
+            nl.call("PATCH", "/databases/{}".format(_database_id()), {"properties": props})
+    except nl.NotionError:
+        pass
+
+
 # ── 발행 이력 ─────────────────────────────────────────────────
 
 def load_ledger():
@@ -342,6 +369,7 @@ def publish_original(scored, report, title_prefix=""):
             "발행 근거": {"select": {"name": _trigger_name(scored)}},
             "소스": {"multi_select": [{"name": k} for k in sorted({k for k, _ in c.source_pairs})]},
             "출처 수": {"number": c.n_sources_raw},
+            **period_props(now),
         },
         "children": children[:100],
     })
@@ -373,6 +401,7 @@ def publish_followup(scored, report, original_page_id, label, title_prefix="",
             "발행일": {"date": {"start": now.isoformat()}},
             "유형": {"select": {"name": "후속"}},
             "관련 사건": {"relation": [{"id": original_page_id}]},
+            **period_props(now),
         },
         "children": children[:100],
     })
