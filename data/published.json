@@ -139,5 +139,37 @@
     ],
     "followups": [],
     "last_activity": "2026-09-22T04:14:12+09:00"
+  },
+  "73461b3e97af0d93": {
+    "page_id": "3e450b64-1268-812a-903c-cf1f4230047e",
+    "title": "OpenAI, GPT-6 Sol·Luna 출시하며 가격 인하 경쟁 촉발",
+    "title_en": "Introducing GPT-6 Sol and Luna",
+    "score": 82.3,
+    "published_by": "점수",
+    "published_at": "2026-09-23T09:13:06+09:00",
+    "tldr": "OpenAI가 기존 대비 반값인 GPT-6 Sol과 Luna를 출시하며 AI 업계에 본격적인 가격 인하 전쟁이 시작되었습니다.",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-6-sol-and-luna",
+      "https://simonwillison.net/2026/Sep/22/opus-and-sol-and-luna"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-23T09:13:06+09:00"
+  },
+  "70dd77e15b4f7f3a": {
+    "page_id": "3e450b64-1268-81ae-ac38-efc4a80be422",
+    "title": "Anthropic, 성능 높이고 가격 낮춘 `Claude Opus 5.5` 출시",
+    "title_en": "Claude Opus 5.5",
+    "score": 72.4,
+    "published_by": "점수",
+    "published_at": "2026-09-23T09:17:45+09:00",
+    "tldr": "Anthropic이 안전성을 강화하고 비용을 40% 줄인 `Claude Opus 5.5`를 출시했습니다.",
+    "urls": [
+      "https://anthropic.com/claude-opus-5-5",
+      "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "https://simonwillison.net/2026/Sep/22/llm-anthropic",
+      "https://theverge.com/ai-artificial-intelligence/998868/anthropic-claude-opus-5-5-cybersecurity"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-23T09:17:45+09:00"
   }
 }
