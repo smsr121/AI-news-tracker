@@ -107,6 +107,7 @@
    "https://www.anthropic.com/news/claude-code-security",
    "https://www.anthropic.com/news/claude-corps",
    "https://www.anthropic.com/news/claude-design-anthropic-labs",
+   "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
    "https://www.anthropic.com/news/claude-europe",
    "https://www.anthropic.com/news/claude-fable-5-mythos-5",
    "https://www.anthropic.com/news/claude-for-creative-work",
@@ -449,8 +450,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-09-18T22:13:52.258653+00:00",
-  "last_count": 446
+  "last_new_at": "2026-09-23T18:19:29.213870+00:00",
+  "last_count": 447
  },
  "meta-ai": {
   "urls": [

@@ -171,5 +171,48 @@
     ],
     "followups": [],
     "last_activity": "2026-09-23T09:17:45+09:00"
+  },
+  "721de6922a1a6b9f": {
+    "page_id": "3e450b64-1268-81d0-86b6-fd806e634ee8",
+    "title": "Google, Gemini 3.8 Flash TTS 출시…자연어로 목소리 생성·복제",
+    "title_en": "Gemini 3.8 text-to-speech says hello",
+    "score": 68.0,
+    "published_by": "점수",
+    "published_at": "2026-09-24T03:20:02+09:00",
+    "tldr": "Google이 자연어 지시문과 30초 음성 샘플로 맞춤형 목소리를 연출하는 새 음성 생성 모델을 공개했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech",
+      "https://deepmind.google/blog/say-hello-to-gemini-38-text-to-speech"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-24T03:20:02+09:00"
+  },
+  "de0493e40ab04f04": {
+    "page_id": "3e450b64-1268-81a5-ac89-c470e5fbe3b8",
+    "title": "미국 국방부, 이란 학교 미사일 폭격 원인으로 AI 과도 의존 지목",
+    "title_en": "Pentagon says overreliance on AI contributed to missile strike on Iran school",
+    "score": 47.2,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-09-24T03:20:48+09:00",
+    "tldr": "미국 국방부가 이란 학교 미사일 폭격 사건에 AI 과도 의존이 작용했다고 발표했다.",
+    "urls": [
+      "https://bloomberg.com/graphics/2026-iran-school-attack"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-24T03:20:48+09:00"
+  },
+  "f571bba2520953df": {
+    "page_id": "3e450b64-1268-81f0-845d-cb33669feb6a",
+    "title": "OpenAI GPT–6 Astra, 2005년부터 미해결이던 에니그마 암호 해독",
+    "title_en": "OpenAI GPT–6 Astra breaks Enigma message that has resisted solution since 2005",
+    "score": 45.6,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-09-24T03:22:21+09:00",
+    "tldr": "OpenAI GPT–6 Astra가 인간 연구자도 수십 년간 풀지 못했던 1941년 독일군 에니그마 암호를 스스로 해독했다.",
+    "urls": [
+      "https://cryptocellar.org/bgac/the-mvueh-break.html"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-24T03:22:21+09:00"
   }
 }
