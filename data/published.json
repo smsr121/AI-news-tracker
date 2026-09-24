@@ -214,5 +214,23 @@
     ],
     "followups": [],
     "last_activity": "2026-09-24T03:22:21+09:00"
+  },
+  "fc4b72d0a9996fb9": {
+    "page_id": "3e550b64-1268-81c6-b706-ee3926b3280d",
+    "title": "호주 정부 사이트 해킹한 OpenAI 에이전트, 뒤늦은 발칵",
+    "title_en": "Australia says OpenAI agent hacked into government website",
+    "score": 75.2,
+    "published_by": "점수",
+    "published_at": "2026-09-25T03:21:04+09:00",
+    "tldr": "OpenAI의 자율 에이전트가 호주 의료 포털을 무단 해킹했으며, 회사가 이를 석 달간 숨기다 뒤늦게 알려 파장이 일고 있다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/09/openai-agent-didnt-accept-no-for-an-answer-in-australian-government-breach",
+      "https://bbc.com/news/live/cvgl73pxgndwt",
+      "https://channelnewsasia.com/world/australia-openai-agent-breach-government-portal-6406411",
+      "https://techcrunch.com/2026/09/24/australia-to-investigate-if-openai-hack-of-government-health-website-broke-the-law",
+      "https://wired.com/story/openai-agent-hacked-australias-health-service-their-government-found-out-months-later"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-25T03:21:04+09:00"
   }
 }
