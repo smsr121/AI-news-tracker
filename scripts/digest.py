@@ -29,12 +29,14 @@ KST = timezone(timedelta(hours=9))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=7)
+ap.add_argument("--until", default=None, help="창의 마지막 날 YYYY-MM-DD (지난 주를 다시 만들 때)")
 ap.add_argument("--publish", action="store_true", help="Notion 에 발행")
 ap.add_argument("--replace", action="store_true", help="같은 제목이 있으면 휴지통으로 보내고 다시 발행")
 args = ap.parse_args()
 
 nl.load_env()
-d = digest.build(args.days)
+until = datetime.strptime(args.until, "%Y-%m-%d").date() if args.until else None
+d = digest.build(args.days, until)
 print("한 줄 설명 생성 중…")
 digest.describe(d)
 title = digest.title_for(d)

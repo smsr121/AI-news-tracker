@@ -43,16 +43,21 @@ def _published_ids():
         return set()
 
 
-def load_history(days=7):
-    """{cluster_id: [(date, row), ...]} — 날짜별 이력. 최신 행만 남기지 않는다."""
+def load_history(days=7, until=None):
+    """{cluster_id: [(date, row), ...]} — 날짜별 이력. 최신 행만 남기지 않는다.
+
+    until 은 창의 마지막 날(date). 지나간 주를 다시 만들 때 쓴다.
+    """
     log_dir = _log_dir()
     if not log_dir.exists():
         return {}
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+    end = until or datetime.now(timezone.utc).date()
+    cutoff = (end - timedelta(days=days - 1)).strftime("%Y-%m-%d")
+    last = end.strftime("%Y-%m-%d")
     hist = {}
     for path in sorted(log_dir.glob("*.jsonl")):
         day = path.stem
-        if day < cutoff:
+        if day < cutoff or day > last:
             continue
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -64,7 +69,7 @@ def load_history(days=7):
     return hist
 
 
-def build(days=7):
+def build(days=7, until=None):
     """다이제스트 항목을 고른다.
 
     돌려주는 것: {"window": (시작, 끝), "sections": [(제목, [항목...]), ...]}
@@ -75,7 +80,7 @@ def build(days=7):
     min_vratio = cfg.get("min_v_ratio", 5)
     max_items = cfg.get("max_items", 15)
 
-    hist = load_history(days)
+    hist = load_history(days, until)
     published = _published_ids()
 
     launch, talk, near, spread = [], [], [], []
@@ -137,20 +142,27 @@ def build(days=7):
     ]
     out = [(n, items) for n, items in sections if items]
 
-    end = datetime.now(KST).date()
+    end = until or datetime.now(KST).date()
     start = end - timedelta(days=days - 1)
     return {"window": (start, end), "sections": out,
             "counts": {"launch": len(launch), "talk": len(talk),
                        "spread": len(spread), "near": len(near)}}
 
 
+# LLM 분류(describe 의 kind)가 주 경로이고 이 목록은 **폴백**이다.
+# 2026-09-25: "agent" 때문에 "AI critics as foreign agents" 가 출시로 갔다.
+# "model" "api" "flash" 도 같은 위험이 있어 뺐다 — 문맥 없이 걸리는 단어는
+# 출시 신호가 아니다. 남긴 것은 출시문에서만 쓰는 표현들이다.
 _LAUNCH_WORDS = ("show hn", "introducing", "launch", "release", "announc",
                  "open source", "open-sources", "open-source", "now available",
-                 " v1", " v2", " v3", "beta", "preview", "sdk", "api", "agent",
-                 "model", "benchmark", "a language", "a tool", "a library",
-                 "framework", "compiler", "runtime", "ultrafast", "flash")
+                 " v1", " v2", " v3", "beta", "preview", "sdk",
+                 "benchmark", "a language", "a tool", "a library",
+                 "framework", "compiler", "runtime")
+# 사건·논란·주장 신호. 이쪽이 먼저 걸리면 출시로 보지 않는다.
 _TALK_WORDS = ("i think", "why ", "should", "is mostly", "opinion", "thoughts",
-               "the case for", "against", "?")
+               "the case for", "against", "?", "says", "labels", "accus",
+               "sues", "lawsuit", "ban ", "bans ", "critic", "warns",
+               "scandal", "probe", "investigat", "blocks", "hacked")
 
 
 def _is_launch(item):
@@ -171,12 +183,29 @@ def _is_launch(item):
 
 # ── 한 줄 설명 ────────────────────────────────────────────────
 
+# 본문 추출이 실패했을 때 모델이 내놓는 "설명 아닌 설명"을 걸러낸다.
+# 2026-09-25 실측: "관련 본문 내용이 존재하지 않아 구체적인 설명이나 세부
+# 정보를 확인할 수 없다." — 한 줄을 차지하면서 아무것도 알려주지 않는다.
+_EMPTY_DESC = ("본문", "자료가", "자료에", "확인할 수 없", "알 수 없",
+               "정보가 없", "내용이 없", "제공되지 않")
+
+
+def _useless(desc):
+    return any(w in desc for w in _EMPTY_DESC)
+
+
 def describe(digest):
-    """항목마다 "무엇에 관한 것인지" 한국어 한 줄을 붙인다 (item["desc"]).
+    """항목마다 한국어 제목(title_ko)·한 줄 설명(desc)·성격(kind)을 붙인다.
 
     제목이 영어라 훑기만으로는 뭔지 모른다 (사용자 요청, 2026-09-20).
     항목당 본문 앞부분을 조금 가져와 LLM 한 번에 전부 묻는다. 실패하면
-    desc 없이 그대로 발행한다 — 다이제스트가 LLM 때문에 빠지면 안 된다.
+    그대로 발행한다 — 다이제스트가 LLM 때문에 빠지면 안 된다.
+
+    kind 를 같이 받는 이유 (2026-09-25): 키워드 휴리스틱(_is_launch)이
+    "AI critics as foreign agents" 를 `agent` 때문에 출시로 분류했다.
+    `model` `api` `flash` 같은 단어도 같은 문제를 안고 있다. 이미 LLM 을
+    부르는 자리라서 필드 하나를 더 받는 것이 계속 단어를 덧대는 것보다 낫다.
+    휴리스틱은 LLM 실패 시 폴백으로 남는다.
     """
     from .. import llm
     from . import extract
@@ -195,14 +224,19 @@ def describe(digest):
         if it.get("url"):
             text, _note = extract.extract(it["url"], timeout=12)
             snippet = " ".join((text or "")[:700].split())
+        it["_had_body"] = bool(snippet)
         lines.append("{}. {}\n   {}".format(i, it["title"], snippet or "(본문 없음)"))
 
-    system = ("아래 항목 각각에 한국어 제목(title)과 한 문장 설명(desc)을 단다. "
+    system = ("아래 항목 각각에 한국어 제목(title), 한 문장 설명(desc), 성격(kind)을 단다. "
               "title: 30자 이내, 무엇을 했는지 드러나게, 낚시 금지. "
               "desc: {}자 이내, 평서형, 번역투 금지, 제목을 그대로 옮기지 않는다. "
               "제품명·회사명·모델명은 음차하지 않고 원문 그대로 쓴다 (Qwen, Astra). "
-              "본문이 없으면 제목만으로 최선을 다하되 확실하지 않으면 짧게. "
-              'JSON 으로만 답한다: {{"1": {{"title": "...", "desc": "..."}}, "2": ...}}'.format(max_chars))
+              "kind: 도구·모델·제품·서비스가 새로 나온 소식이면 \"출시\", "
+              "주장·의견·사건·논란·정책이면 \"논의\". 둘 중 하나만 쓴다. "
+              "본문이 \"(본문 없음)\" 인 항목은 desc 를 빈 문자열로 두고 title 과 kind 만 낸다. "
+              "본문이 없다는 말 자체를 desc 에 쓰지 않는다. "
+              'JSON 으로만 답한다: {{"1": {{"title": "...", "desc": "...", "kind": "출시"}}, "2": ...}}'
+              .format(max_chars))
     try:
         data = llm.generate_json(system, "\n\n".join(lines))
     except llm.LLMError as e:
@@ -210,17 +244,52 @@ def describe(digest):
         return
     if not isinstance(data, dict):
         return
+
     for i, it in enumerate(items, 1):
         got = data.get(str(i))
-        if isinstance(got, dict):
-            d = (got.get("desc") or "").strip()
-            k = (got.get("title") or "").strip()
-            if d:
-                it["desc"] = d[:max_chars + 20]
-            if k:
-                it["title_ko"] = k[:60]
-        elif isinstance(got, str) and got.strip():
-            it["desc"] = got.strip()[:max_chars + 20]
+        if isinstance(got, str):                       # 옛 형식 대비
+            got = {"desc": got}
+        if not isinstance(got, dict):
+            continue
+        desc = (got.get("desc") or "").strip()
+        title = (got.get("title") or "").strip()
+        kind = (got.get("kind") or "").strip()
+        if desc and not _useless(desc):
+            it["desc"] = desc[:max_chars + 20]
+        if title:
+            it["title_ko"] = title[:60]
+        if kind in ("출시", "논의"):
+            it["kind"] = kind
+
+    _resort(digest)
+
+
+def _resort(digest):
+    """LLM 이 매긴 kind 로 「출시·도구」와 「논의·의견」 사이를 다시 나눈다.
+
+    두 섹션의 항목만 맞바꾸므로 총 건수는 변하지 않는다 — 칸 수(section_caps)를
+    다시 적용할 필요가 없고, 칸에 잘려 빠진 항목이 되살아나지도 않는다.
+    """
+    names = {"출시·도구": [], "논의·의견": []}
+    others, moved = [], 0
+    for name, items in digest["sections"]:
+        if name in names:
+            for it in items:
+                kind = it.get("kind")
+                target = "출시·도구" if kind == "출시" else "논의·의견" if kind == "논의" else name
+                if target != name:
+                    moved += 1
+                names[target].append(it)
+        else:
+            others.append((name, items))
+
+    for key in names:
+        names[key].sort(key=lambda it: -(it.get("hn") or 0))
+    rebuilt = [(n, names[n]) for n in ("출시·도구", "논의·의견") if names[n]] + others
+    digest["sections"] = rebuilt
+    if moved:
+        print("  성격 재분류 {}건 (출시 {} · 논의 {})".format(
+            moved, len(names["출시·도구"]), len(names["논의·의견"])))
 
 
 def render_blocks(digest):

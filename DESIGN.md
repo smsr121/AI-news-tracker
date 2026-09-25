@@ -291,7 +291,14 @@ PRD의 전체 용어집 중 **디자인에 관련된 것만** 추린다.
 · **제목(링크)**  무엇에 관한 것인지 한국어 한 문장  — 왜 실렸나 · 출처   ← 뒤 두 개는 회색
 ```
 한 줄 설명은 `digest.describe()` — 항목 전체를 LLM 한 번에 묻는다. `report.yaml`
-`weekly_digest.describe: false` 로 끌 수 있다.
+`weekly_digest.describe: false` 로 끌 수 있다. 같은 호출에서 한국어 제목(title)과
+성격(kind: 출시/논의)도 받는다. kind 로 「출시·도구」와 「논의·의견」을 다시 나누되
+두 섹션 사이만 맞바꾸므로 총 건수는 변하지 않는다.
+
+본문 추출이 실패한 항목은 설명을 붙이지 않고 제목만 남긴다 — 모델이 "본문이 없어
+설명할 수 없다" 류의 문장을 내놓으면 한 줄을 차지하면서 아무것도 알려주지 않는다.
+
+지난 주를 다시 만들 때는 `scripts/digest.py --until YYYY-MM-DD --publish --replace`.
 
 **DB 정리**: `월`(`YYYY-MM`) · `주차`(`YYYY-Www`, ISO) 선택 속성. 파이프라인이 발행할 때
 값을 넣고(`publish.period_props`), 발행 뒤 선택지를 최신순으로 정렬한다(그룹 순서가 선택지
