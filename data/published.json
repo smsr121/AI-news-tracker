@@ -182,10 +182,19 @@
     "tldr": "Google이 자연어 지시문과 30초 음성 샘플로 맞춤형 목소리를 연출하는 새 음성 생성 모델을 공개했다.",
     "urls": [
       "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech",
-      "https://deepmind.google/blog/say-hello-to-gemini-38-text-to-speech"
+      "https://deepmind.google/blog/introducing-gemini-38-live-with-live-avatar",
+      "https://deepmind.google/blog/say-hello-to-gemini-38-text-to-speech",
+      "https://simonwillison.net/2026/Sep/23/gemini-tts-playground",
+      "https://theverge.com/tech/1000328/google-gemini-ai-live-avatar-face"
     ],
-    "followups": [],
-    "last_activity": "2026-09-24T03:20:02+09:00"
+    "followups": [
+      {
+        "page_id": "3e650b64-1268-818c-a9e0-f1e3e13c8ae3",
+        "label": "9/25",
+        "at": "2026-09-25T23:57:25+09:00"
+      }
+    ],
+    "last_activity": "2026-09-25T23:57:25+09:00"
   },
   "de0493e40ab04f04": {
     "page_id": "3e450b64-1268-81a5-ac89-c470e5fbe3b8",

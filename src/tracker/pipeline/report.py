@@ -130,9 +130,19 @@ def followup(scored, bodies=None, original_summary=""):
     cfg = config.report().get("followup") or {}
     if bodies is None:
         bodies = extract.extract_cluster(scored.cluster, limit=3)
+    lo, hi = cfg.get("length_chars", [200, 500])
+    # 프롬프트에 JSON 예시가 들어가므로 .format 을 쓰지 않는다.
+    # 2026-09-25: 인접 문자열 리터럴이 컴파일 타임에 합쳐져 .format 이 예시의
+    # '}' 를 만났고, ValueError 로 후속 발행이 3회 연속 실패했다.
     system = ("너는 AI 산업 동향 보고서의 후속 소식 작성자다. JSON 으로만 답한다.\n"
-              '{"whats_new": "새로 밝혀진 것만. ' + cfg.get("guide", "") + '"}\n'
-              "분량 {}~{}자. 한국어 평서형.".format(*cfg.get("length_chars", [200, 500])))
+              '{"whats_new": "새로 밝혀진 것만. ' + (cfg.get("guide") or "") + '"}\n'
+              "분량 " + str(lo) + "~" + str(hi) + "자. 한국어 평서형.")
+    # 문체 규칙은 원본과 공유한다 — 2026-09-25 첫 후속이 "제미나이 3.8 라이브" 로
+    # 제품명을 음차했다. 원본 프롬프트에만 있던 규칙이라서다.
+    style = (config.report().get("issue_report") or {}).get("style") or []
+    if style:
+        system += "\n\n## 문체 규칙\n" + "\n".join("- " + s for s in style)
+
     user = _user_prompt(scored, bodies)
     if original_summary:
         user = "# 원본 보고서에 이미 있는 내용 (반복 금지)\n{}\n\n".format(original_summary) + user

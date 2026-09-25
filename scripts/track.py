@@ -23,7 +23,7 @@ for _s in (sys.stdout, sys.stderr):
 
 from tracker import engagement as eng_store                          # noqa: E402
 from tracker.collectors import community, index_poller, papers, rss  # noqa: E402
-from tracker import notion as nl                                     # noqa: E402
+from tracker import config, notion as nl                                     # noqa: E402
 from tracker.pipeline import cluster, dispatch, normalize, score  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -32,6 +32,7 @@ ap.add_argument("--papers", type=int, default=200, help="arXiv 최대 건수")
 ap.add_argument("--log", action="store_true", help="채점 결과를 로그에 남긴다")
 ap.add_argument("--publish", action="store_true", help="판정 통과 건을 보고서로 만들어 Notion 에 발행")
 ap.add_argument("--dry", action="store_true", help="--publish 와 함께: 발행 대상만 보여주고 발행하지 않는다")
+ap.add_argument("--force", action="store_true", help="발행 이력이 원격보다 뒤처져도 발행한다 (중복 위험)")
 args = ap.parse_args()
 
 BAR = "=" * 64
@@ -111,6 +112,26 @@ if args.publish:
     print("\n" + BAR)
     print("발행" + ("  (dry — 실제로 만들지 않음)" if args.dry else ""))
     print(BAR)
+    # 발행 이력이 원격보다 뒤처졌으면 멈춘다. 2026-09-25 에 이 확인이 없어서
+    # Actions 가 이미 발행한 사건을 로컬에서 또 발행했다 (같은 사건 페이지 2장).
+    # 이력은 저장소에 있으므로, 뒤처진 이력으로 발행하면 중복이 난다.
+    if not args.dry and not args.force:
+        import subprocess
+        try:
+            subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=str(config.ROOT),
+                           timeout=60, check=False)
+            behind = subprocess.run(["git", "rev-list", "--count", "HEAD..origin/main"],
+                                    cwd=str(config.ROOT), capture_output=True, timeout=30)
+            n_behind = int((behind.stdout or b"0").decode().strip() or 0)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            n_behind = 0            # git 을 못 쓰는 환경이면 막지 않는다
+        if n_behind:
+            print("\n  중단 — 원격보다 커밋 {}개 뒤처져 있다.".format(n_behind))
+            print("  발행 이력(data/published.json)이 낡았으면 같은 사건을 또 발행한다.")
+            print("  먼저:  git pull --rebase origin main")
+            print("  그래도 발행하려면:  --force\n")
+            sys.exit(3)
+
     nl.load_env()
     n_orig, n_fu, n_fail = dispatch.run(results, dry=args.dry)
     print("\n  원본 {}건 · 후속 {}건 · 실패 {}건".format(n_orig, n_fu, n_fail))
