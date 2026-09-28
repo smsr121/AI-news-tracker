@@ -37,6 +37,11 @@ args = ap.parse_args()
 
 BAR = "=" * 64
 
+# 주제 판정(T)이 채점 단계에서 LLM 을 쓴다 — 키를 여기서 읽어야 한다.
+# 2026-09-28: load_env 가 발행 블록 안에만 있어서 T 가 전부 키워드 폴백으로
+# 떨어졌다. 발행하지 않는 실행(로그만)에서도 T 는 계산되어야 한다.
+nl.load_env()
+
 # ── 수집 ──────────────────────────────────────────────────────
 print("\n" + BAR)
 print("수집 (최근 {}일)".format(args.days))
@@ -88,7 +93,7 @@ for n, cnt in sorted(Counter(c.n_sources_raw for c in clusters).items()):
 print("\n" + BAR)
 print("채점")
 print(BAR)
-results = score.score_all(clusters, eng)
+results = score.score_all(clusters, eng, verbose=True)
 published = [r for r in results if r.published]
 print("  클러스터 {}개 → 발행 {}건\n".format(len(results), len(published)))
 print("  {:>6}  {:14} {:12} 제목".format("점수", "사유", "근거"))
@@ -132,7 +137,6 @@ if args.publish:
             print("  그래도 발행하려면:  --force\n")
             sys.exit(3)
 
-    nl.load_env()
     n_orig, n_fu, n_fail = dispatch.run(results, dry=args.dry)
     print("\n  원본 {}건 · 후속 {}건 · 실패 {}건".format(n_orig, n_fu, n_fail))
     if n_fail:

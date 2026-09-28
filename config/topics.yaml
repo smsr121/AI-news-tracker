@@ -1,0 +1,101 @@
+# ------------------------------------------------------------
+#  주제 판정 (T 변수) — "무엇에 관한 것인가"
+#
+#  왜 필요한가 (2026-09-28)
+#  기존 변수 D/P/V 는 전부 "얼마나 퍼졌나"를 잰다. 그래서 소스가 1곳이면
+#  내용이 무엇이든 44점 근처에 갇힌다. 실측으로 이 셋이 **정확히 같은
+#  43.7점**이었다:
+#      Sam Altman 의 UN 안보리 연설
+#      GPT-6 Astra 차세대 모델 발표
+#      "1Password 생산성 21% 향상" (고객 사례)
+#  앞의 둘은 필요하고 뒤는 아닌데 점수가 같다. 빠진 질문이 "무엇에 관한
+#  것인가"이고, 그것이 T 다.
+#
+#  T 는 방정식에 들어가지 않는다. **단독 돌파 규칙에서만** 쓴다
+#  (config/scoring.yaml 의 bypass_rules). 방정식을 건드리면 지금까지
+#  쌓은 점수 분포와 로그의 의미가 달라지기 때문이다.
+#
+#  판정은 LLM 이 하고, 실패하면 아래 키워드로 폴백한다. 판정 결과는
+#  data/topics.json 에 캐시되므로 같은 항목을 다시 묻지 않는다.
+# ------------------------------------------------------------
+
+enabled: true
+use_llm: true              # false 면 키워드만 쓴다 (무료·빠름·부정확)
+
+# 판정 대상을 좁히는 조건. 하루 400 클러스터를 전부 묻지 않는다.
+# 이 중 하나라도 맞으면 후보다.
+candidate_when:
+  - "P >= 1.0"                          # 공식 발표
+  - "V >= 0.7"                          # 커뮤니티가 반응했다
+  - "n_sources_raw >= 2"                # 두 곳 이상이 다뤘다
+
+# 값의 뜻. LLM 에게 이 설명을 그대로 준다.
+levels:
+  product_change: 1.0      # 내가 쓰는 대표 도구의 기능·가격·정책이 바뀜
+  new_release: 0.8         # 새 도구·모델·서비스가 나옴
+  leader_voice: 0.7        # 업계 리더가 공개적으로 말함 (연설·인터뷰·에세이)
+  other: 0.3               # 그 외 (사건·논란·연구 등) — 기존 규칙이 담당
+  promo: 0.0               # 고객 사례·파트너십·채용·교육·홍보 → 발행하지 않음
+
+# "대표 도구" 목록. product_change(1.0) 판정의 기준이다.
+# 내가 실제로 쓰는 것만 둔다 — 여기 없는 제품의 기능 변화는 new_release 로 간다.
+my_tools:
+  - ChatGPT
+  - GPT
+  - Claude
+  - Gemini
+  - Copilot
+  - Cursor
+  - Codex
+  - Notion AI
+
+# 리더 목록. leader_voice(0.7) 판정의 기준이다.
+leaders:
+  us:
+    - Sam Altman
+    - Dario Amodei
+    - Demis Hassabis
+    - Jensen Huang
+    - Elon Musk
+    - Yann LeCun
+    - Ilya Sutskever
+    - Sundar Pichai
+    - Satya Nadella
+    - Mark Zuckerberg
+  cn:
+    - Liang Wenfeng        # DeepSeek
+    - Robin Li             # Baidu
+    - Kai-Fu Lee
+    - Eric Xu              # Huawei
+    - Daniel Zhang
+
+# ── 키워드 폴백 ───────────────────────────────────────────────
+# LLM 이 실패했을 때만 쓴다. 정규식이며 소문자로 비교한다.
+# 순서가 중요하다: promo 를 먼저 걸러야 한다.
+fallback:
+  promo:
+    - "how [\\w\\s’'&.-]+ (uses?|built|turns?|gives?|improves?|helps?|cut|boosts?|resolves?|ships?|widens?|is \\w+ing)"
+    - "partner(s|ing|ship)"
+    - "increases? \\w+ productivity"
+    - "saves? \\d"
+    - "joins? \\w+ board"
+    - "academy|grants?|initiativ|blueprint|verification program"
+    - "expands? (access|initiatives)"
+    - "two years of|trusts? |put data to work|within reach"
+    - "supporting |principles for|third part|standards for"
+
+  # 기능·가격 변화 신호
+  product_change:
+    - "introducing|now available|adds? |support for"
+    - "improve|faster|cheaper|pricing|price|prompt caching"
+    - "api\\b|sdk\\b|new (model|feature|version)|next generation"
+    - "upgrade|available (in|to|now)"
+
+  new_release:
+    - "show hn|open-sourc|open sourc|release[sd]?|launch|announc"
+    - ": (a|an) \\w+"          # "Jev Ultrafast: A browser agent ..." 꼴
+    - "\\bv\\d|\\d\\.\\d"
+
+  leader_voice:
+    - "remarks|speech|keynote|interview|essay|op-ed|testimony"
+    - "says|calls for|warns|told |writes"

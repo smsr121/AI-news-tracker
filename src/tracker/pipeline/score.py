@@ -13,7 +13,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .. import config, engagement as eng_store
+from .. import config, topics, engagement as eng_store
 from ..expr import ExprError, evaluate
 
 TIER_P = {"tier1_lab": 1.0, "tier2_company": 0.6, "none": 0.0}
@@ -147,8 +147,14 @@ def _dominant(variables, formula):
     return labels.get(best, best or "?")
 
 
-def score_all(clusters, engagement):
-    """모든 클러스터를 채점한다. Scored 목록을 돌려준다."""
+def score_all(clusters, engagement, verbose=False):
+    """모든 클러스터를 채점한다. Scored 목록을 돌려준다.
+
+    두 번 돈다: 먼저 D/P/V 를 계산하고, 그 값으로 주제 판정 후보를 고른 뒤
+    (topics.classify_all 이 LLM 한 번), T 를 넣어 점수와 돌파를 확정한다.
+    T 는 방정식에 들어가지 않고 돌파 규칙에서만 쓰이지만, 변수 묶음에
+    들어가 있어야 규칙이 평가할 수 있고 로그에도 남는다.
+    """
     cfg = config.scoring()
     profiles = cfg.get("profiles") or {}
     active = cfg.get("active_profile", "a")
@@ -158,9 +164,24 @@ def score_all(clusters, engagement):
     series = eng_store.load(30)
     dist = eng_store.stats(series) if series else None
 
-    results = []
+    # ── 1차: D/P/V ──
+    rows = []
     for cluster in clusters:
-        variables = variables_for(cluster, engagement, pool, series, dist)
+        rows.append((cluster, variables_for(cluster, engagement, pool, series, dist)))
+
+    # ── 주제 판정 (T) ──
+    try:
+        keys = [(topics.key_for(c.title), c.title, v) for c, v in rows]
+        tmap = topics.classify_all(keys, verbose=verbose)
+    except Exception as e:                       # noqa: BLE001 — 채점을 멈추지 않는다
+        if verbose:
+            print("  주제 판정 건너뜀: {}".format(str(e)[:80]))
+        tmap = {}
+
+    # ── 2차: 점수·돌파 ──
+    results = []
+    for cluster, variables in rows:
+        variables["T"] = tmap.get(topics.key_for(cluster.title), 0.3)
 
         scores = {}
         for name, profile in profiles.items():
