@@ -288,5 +288,51 @@
     ],
     "followups": [],
     "last_activity": "2026-09-29T21:32:44+09:00"
+  },
+  "6071f63e21f64254": {
+    "page_id": "3ea50b64-1268-811b-8548-e2f1e0ac78d1",
+    "title": "OpenAI DevDay 2026 개최: 개인용 AI 에이전트 Dots 및 GPT-6.1 Sol 공개",
+    "title_en": "DevDay 2026 Recap",
+    "score": 68.6,
+    "published_by": "점수",
+    "published_at": "2026-09-30T04:13:57+09:00",
+    "tldr": "OpenAI가 연례행사 DevDay 2026에서 개인용 AI 에이전트 Dots와 보급형 모델 GPT-6.1 Sol을 전격 공개했다.",
+    "urls": [
+      "https://openai.com/index/devday-2026-recap",
+      "https://simonwillison.net/2026/Sep/29/openai-devday-2026-live-blog",
+      "https://theverge.com/ai-artificial-intelligence/1001681/openai-devday-2026-biggest-news-announcements"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-30T04:13:57+09:00"
+  },
+  "d6b9f5e651b1891e": {
+    "page_id": "3ea50b64-1268-81ff-bc04-e7401330f66b",
+    "title": "OpenAI, Astra급 성능에 가격을 낮춘 GPT-6.1 Sol 출시",
+    "title_en": "Introducing GPT-6.1 Sol",
+    "score": 66.6,
+    "published_by": "점수",
+    "published_at": "2026-09-30T04:16:21+09:00",
+    "tldr": "OpenAI가 Astra급 지능을 갖추고 가격은 5분의 1로 낮춘 업무용 모델 GPT-6.1 Sol을 출시했습니다.",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-6-1-sol"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-30T04:16:21+09:00"
+  },
+  "d6b210b8990a9dc0": {
+    "page_id": "3ea50b64-1268-8111-b4e2-d3eada62083e",
+    "title": "OpenAI, 상시 작동하는 AI 에이전트 Dots 출시",
+    "title_en": "OpenAI launches Dots, its Muse competitor",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-09-30T04:17:17+09:00",
+    "tldr": "OpenAI가 Meta의 Muse에 맞서 백그라운드에서 스스로 업무를 수행하는 AI 에이전트 Dots를 출시했다.",
+    "urls": [
+      "https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar",
+      "https://theverge.com/ai-artificial-intelligence/1002033/openai-dots-launch-muse-competitor",
+      "https://wired.com/story/openai-dots-always-on-ai-agents-that-proactively-help"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-30T04:17:17+09:00"
   }
 }

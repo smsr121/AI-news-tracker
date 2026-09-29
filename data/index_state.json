@@ -368,6 +368,7 @@
    "https://www.anthropic.com/research/forecasting-rare-behaviors",
    "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
    "https://www.anthropic.com/research/glasswing-initial-update",
+   "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
    "https://www.anthropic.com/research/global-workspace",
    "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
    "https://www.anthropic.com/research/how-australia-uses-claude",
@@ -449,11 +450,12 @@
    "https://www.anthropic.com/research/values-wild",
    "https://www.anthropic.com/research/vibe-physics",
    "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
+   "https://www.anthropic.com/research/your-thoughts-on-ai",
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-09-25T18:21:24.851450+00:00",
-  "last_count": 449
+  "last_new_at": "2026-09-29T19:13:01.642518+00:00",
+  "last_count": 451
  },
  "meta-ai": {
   "urls": [
