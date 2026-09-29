@@ -257,5 +257,36 @@
     ],
     "followups": [],
     "last_activity": "2026-09-29T05:28:08+09:00"
+  },
+  "264dae8ef56c37c9": {
+    "page_id": "3ea50b64-1268-819c-95b8-c5cd19571c7b",
+    "title": "Anthropic, 성능 높이고 비용 낮춘 Claude Sonnet 5.5 출시",
+    "title_en": "Sonnet 5.5",
+    "score": 61.2,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-09-29T21:31:40+09:00",
+    "tldr": "Anthropic이 성능은 플래그십급으로 높이고 비용은 30% 낮춘 Claude Sonnet 5.5를 출시했습니다.",
+    "urls": [
+      "https://anthropic.com/claude-sonnet-5-5",
+      "https://simonwillison.net/2026/Sep/28/claude-sonnet-5-5"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-29T21:31:40+09:00"
+  },
+  "97a055038b0de18e": {
+    "page_id": "3ea50b64-1268-8110-96f3-d178ffe16a81",
+    "title": "OpenAI, 안전성 우려로 신형 AI 모델 'Astra 6.1' 출시 전격 취소",
+    "title_en": "OpenAI reportedly ditches model over safety concerns",
+    "score": 49.6,
+    "published_by": "전면 보도",
+    "published_at": "2026-09-29T21:32:44+09:00",
+    "tldr": "OpenAI가 안전성 검증 실패로 신형 모델 출시를 취소하고 훈련을 일시 중단했다.",
+    "urls": [
+      "https://nytimes.com/2026/09/28/technology/openai-astra-safety.html",
+      "https://techcrunch.com/2026/09/28/openai-reportedly-ditches-model-over-safety-concerns",
+      "https://wired.com/story/openai-delays-release-of-latest-model-over-safety-concerns"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-29T21:32:44+09:00"
   }
 }
