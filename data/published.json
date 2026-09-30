@@ -334,5 +334,19 @@
     ],
     "followups": [],
     "last_activity": "2026-09-30T04:17:17+09:00"
+  },
+  "dec620cb7225d243": {
+    "page_id": "3eb50b64-1268-81c6-88f8-f859f713f912",
+    "title": "OpenAI, 상시 작동형 AI 에이전트 dots 공개",
+    "title_en": "Introducing dots",
+    "score": 68.2,
+    "published_by": "점수",
+    "published_at": "2026-09-30T10:11:58+09:00",
+    "tldr": "사용자가 지시하지 않아도 클라우드 컴퓨터로 24시간 자율 작업하는 AI 에이전트가 출시됐다.",
+    "urls": [
+      "https://openai.com/index/introducing-dots"
+    ],
+    "followups": [],
+    "last_activity": "2026-09-30T10:11:58+09:00"
   }
 }
