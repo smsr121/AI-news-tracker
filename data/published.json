@@ -348,5 +348,19 @@
     ],
     "followups": [],
     "last_activity": "2026-09-30T10:11:58+09:00"
+  },
+  "d2b5b29b4c815525": {
+    "page_id": "3f150b64-1268-81f7-bfd1-daf60a073f23",
+    "title": "OpenAI, EU 규제 대응해 텍스트 워터마크 도입 계획 발표",
+    "title_en": "Our approach to EU text provenance rules",
+    "score": 65.2,
+    "published_by": "점수",
+    "published_at": "2026-10-06T22:04:34+09:00",
+    "tldr": "OpenAI가 EU 규제에 맞춰 AI 생성 글에 워터마크를 적용하고 탐지하는 방안을 발표했습니다.",
+    "urls": [
+      "https://openai.com/index/eu-text-provenance"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-06T22:04:34+09:00"
   }
 }
