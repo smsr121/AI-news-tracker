@@ -362,5 +362,20 @@
     ],
     "followups": [],
     "last_activity": "2026-10-06T22:04:34+09:00"
+  },
+  "6f131bbed5e7925d": {
+    "page_id": "3f150b64-1268-81f8-a5dd-c5486e038d34",
+    "title": "Mistral, 공개 가중치 모델 Mistral Large 4 프리뷰 공개",
+    "title_en": "Introducing Mistral Large 4",
+    "score": 82.1,
+    "published_by": "점수",
+    "published_at": "2026-10-07T04:22:57+09:00",
+    "tldr": "Mistral이 1조 파라미터의 멀티모달 모델 Mistral Large 4 프리뷰를 공개했으며, 유럽 AI 주권과 강력한 보안 성능을 강조했다.",
+    "urls": [
+      "https://mistral.ai/news/mistral-large-4",
+      "https://mistral.ai/news/mistral-large-4/\\"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-07T04:22:57+09:00"
   }
 }

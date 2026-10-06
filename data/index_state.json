@@ -146,6 +146,7 @@
    "https://www.anthropic.com/news/contextual-retrieval",
    "https://www.anthropic.com/news/core-views-on-ai-safety",
    "https://www.anthropic.com/news/covering-electricity-price-increases",
+   "https://www.anthropic.com/news/cyber-verification-program",
    "https://www.anthropic.com/news/deloitte-anthropic-partnership",
    "https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025",
    "https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks",
@@ -458,8 +459,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-02T19:04:04.013117+00:00",
-  "last_count": 455
+  "last_new_at": "2026-10-06T19:21:26.922584+00:00",
+  "last_count": 456
  },
  "meta-ai": {
   "urls": [
