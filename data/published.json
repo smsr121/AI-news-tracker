@@ -409,5 +409,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-07T10:22:44+09:00"
+  },
+  "00427e47df5ef306": {
+    "page_id": "3f250b64-1268-814f-be5e-d8712ba4663a",
+    "title": "OpenAI, 수학 미해결 문제 해결 및 Lean 코드 공개",
+    "title_en": "Sharing AI progress in mathematics",
+    "score": 68.7,
+    "published_by": "점수",
+    "published_at": "2026-10-07T21:58:50+09:00",
+    "tldr": "OpenAI가 프론티어 모델로 수학 미해결 문제를 풀고 증명 코드를 공개해 AI의 수학적 추론 가능성을 입증했습니다.",
+    "urls": [
+      "https://openai.com/index/sharing-ai-progress-in-mathematics"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-07T21:58:50+09:00"
   }
 }
