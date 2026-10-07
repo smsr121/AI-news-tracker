@@ -423,5 +423,36 @@
     ],
     "followups": [],
     "last_activity": "2026-10-07T21:58:50+09:00"
+  },
+  "661f64ddb5f472a2": {
+    "page_id": "3f250b64-1268-8166-9399-fd7712b44e31",
+    "title": "OpenAI, 청소년용 ChatGPT에 대학 진학 계획 도구 추가",
+    "title_en": "Helping teens learn, plan, and shape the future of AI",
+    "score": 57.5,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-10-08T04:50:11+09:00",
+    "tldr": "OpenAI가 청소년용 ChatGPT에 대학 진학 및 학습 도구를 추가하며 안전성 논란 속에서 교육 시장 공략을 강화한다.",
+    "urls": [
+      "https://openai.com/index/teens-learn-and-plan",
+      "https://theverge.com/ai-artificial-intelligence/1005194/openai-chatgpt-teens-college-planner-notecards"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-08T04:50:11+09:00"
+  },
+  "1989937c213e109a": {
+    "page_id": "3f250b64-1268-8179-b053-d82941f57964",
+    "title": "미스트랄, 오픈 웨이트 AI 모델 ‘Le Chonk’ 공개",
+    "title_en": "Mistral Says Its New AI Model ‘Le Chonk’ Is the Best Open-Weight Offering Outside of China",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-08T04:52:17+09:00",
+    "tldr": "프랑스 미스트랄이 1조 파라미터 규모의 신형 AI 모델 레 촌크를 공개하며 미국·중국 빅테크 주도의 판도에 도전장을 냈다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/10/mistral-says-le-chonk-can-challenge-the-best-ai-models",
+      "https://simonwillison.net/2026/Oct/6/le-chonk",
+      "https://wired.com/story/mistral-new-model-le-chonk-open-source-china-us-frontier"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-08T04:52:17+09:00"
   }
 }
