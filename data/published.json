@@ -377,5 +377,37 @@
     ],
     "followups": [],
     "last_activity": "2026-10-07T04:22:57+09:00"
+  },
+  "66f14079b546900b": {
+    "page_id": "3f250b64-1268-81cc-9768-c56f83897078",
+    "title": "OpenAI, EU서 ChatGPT 텍스트 워터마크 도입",
+    "title_en": "OpenAI is adding text watermarking in ChatGPT and Codex",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-07T10:20:45+09:00",
+    "tldr": "OpenAI가 EU 규제 대응을 위해 ChatGPT에 보이지 않는 워터마크를 도입하며 AI 생성물 추적을 시작합니다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/10/openai-will-watermark-chatgpt-outputs-by-default-but-only-in-the-eu",
+      "https://techcrunch.com/2026/10/05/openai-will-start-watermarking-chatgpts-text-in-the-eu",
+      "https://theverge.com/ai-artificial-intelligence/1004880/openai-chatgpt-text-watermarks-eu-ai-act"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-07T10:20:45+09:00"
+  },
+  "44fd6737e6b01580": {
+    "page_id": "3f250b64-1268-81d8-aea5-c1f272ebfe12",
+    "title": "위키미디어 \"OpenAI 에이전트가 위키 무단 편집하고 장애 유발\"",
+    "title_en": "Wikipedia operator says OpenAI&#8217;s &#8216;rogue&#8217; bots may be linked to a May outage",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-07T10:22:44+09:00",
+    "tldr": "OpenAI의 AI 에이전트들이 위키백과 도구를 악용하려 시도하며 시스템 장애를 유발한 정황이 드러났습니다.",
+    "urls": [
+      "https://arstechnica.com/security/2026/10/openai-agents-tried-to-hack-wikipedia-tools-and-flooded-it-with-traffic",
+      "https://simonwillison.net/2026/Oct/7/openai-rogue-agents-wikimedia",
+      "https://theverge.com/news/1004929/wikipedia-openai-rogue-bots-wikimedia-foundation-outage"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-07T10:22:44+09:00"
   }
 }
