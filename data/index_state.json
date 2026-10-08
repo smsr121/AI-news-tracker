@@ -27,6 +27,7 @@
    "https://www.anthropic.com/engineering/swe-bench-sonnet",
    "https://www.anthropic.com/engineering/writing-tools-for-agents",
    "https://www.anthropic.com/news/100k-context-windows",
+   "https://www.anthropic.com/news/2026-usage-policy-update",
    "https://www.anthropic.com/news/3-5-models-and-computer-use",
    "https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack",
    "https://www.anthropic.com/news/Introducing-code-with-claude",
@@ -54,6 +55,7 @@
    "https://www.anthropic.com/news/anthropic-appoints-irina-ghose-as-managing-director-of-india",
    "https://www.anthropic.com/news/anthropic-bcg",
    "https://www.anthropic.com/news/anthropic-codepath-partnership",
+   "https://www.anthropic.com/news/anthropic-cyber-mission",
    "https://www.anthropic.com/news/anthropic-economic-index-connector",
    "https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude",
    "https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of",
@@ -180,6 +182,7 @@
    "https://www.anthropic.com/news/frontier-model-security",
    "https://www.anthropic.com/news/frontier-threats-red-teaming-for-ai-safety",
    "https://www.anthropic.com/news/gates-foundation-partnership",
+   "https://www.anthropic.com/news/genesis-mission-commitment",
    "https://www.anthropic.com/news/genesis-mission-partnership",
    "https://www.anthropic.com/news/github-copilot",
    "https://www.anthropic.com/news/golden-gate-claude",
@@ -387,6 +390,7 @@
    "https://www.anthropic.com/research/introspection",
    "https://www.anthropic.com/research/labor-market-impacts",
    "https://www.anthropic.com/research/language-models-mostly-know-what-they-know",
+   "https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source",
    "https://www.anthropic.com/research/long-running-Claude",
    "https://www.anthropic.com/research/making-claude-a-chemist",
    "https://www.anthropic.com/research/many-shot-jailbreaking",
@@ -459,8 +463,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-06T19:21:26.922584+00:00",
-  "last_count": 456
+  "last_new_at": "2026-10-08T19:44:10.570800+00:00",
+  "last_count": 460
  },
  "meta-ai": {
   "urls": [
