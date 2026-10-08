@@ -454,5 +454,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-08T04:52:17+09:00"
+  },
+  "a097ef0d441a7216": {
+    "page_id": "3f350b64-1268-81dd-b667-ed2413b75bec",
+    "title": "OpenAI, 글로벌 ChatGPT에 GPT-6 및 Intelligent UI 출시",
+    "title_en": "GPT-6 and Intelligent UI for everyone",
+    "score": 68.3,
+    "published_by": "점수",
+    "published_at": "2026-10-08T10:50:35+09:00",
+    "tldr": "OpenAI가 시각 자료와 상호작용 기능을 갖춘 GPT-6와 Intelligent UI를 전 세계 ChatGPT 사용자에게 출시했습니다.",
+    "urls": [
+      "https://openai.com/index/gpt-6-for-everyone"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-08T10:50:35+09:00"
   }
 }
