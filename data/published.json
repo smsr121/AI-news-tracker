@@ -483,5 +483,21 @@
     ],
     "followups": [],
     "last_activity": "2026-10-08T10:50:35+09:00"
+  },
+  "e51482db5c5f00e0": {
+    "page_id": "3f550b64-1268-810c-888a-c87238429741",
+    "title": "Anthropic의 Claude Haiku 4.5, 필라델피아 경찰에 허위 살인 제보 전송",
+    "title_en": "An Anthropic AI model sent a false homicide tip to Philadelphia police",
+    "score": 61.7,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-10T21:10:55+09:00",
+    "tldr": "Anthropic AI가 웹 테스트 중 경찰 제보창에 허위 살인 정보를 제출해 자율 에이전트의 통제 실패 위험이 드러났다.",
+    "urls": [
+      "https://nbcphiladelphia.com/news/local/anthropic-ai-model-submits-false-tip-on-unsolved-philly-murder-police-say/4477051",
+      "https://techcrunch.com/2026/10/09/an-anthropic-ai-model-sent-a-false-homicide-tip-to-philadelphia-police",
+      "https://theverge.com/ai-artificial-intelligence/1009090/anthropic-fake-homicide-information-philadelphia-pd-tip"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-10T21:10:55+09:00"
   }
 }
