@@ -40,6 +40,15 @@ def _system_prompt():
         "각 항목에 대해:",
         '  "title" — 한국어 한 줄, 40자 이내. 무엇이 어떻게 바뀌었는지가 드러나게.',
         "            제품명·모델 ID·숫자는 원문 그대로 둔다. 음차하지 않는다.",
+        '  "before" — 변경 **전** 상태. 25자 이내.',
+        "            원문에 전 상태가 적혀 있으면 그대로 (예: \"$0.20/백만 토큰\", \"4단계\").",
+        "            새로 생긴 기능이라 전 상태가 없으면 \"없음\".",
+        "            원문만으로 알 수 없으면 빈 문자열. 추측해서 적지 않는다.",
+        '  "after" — 변경 **후** 상태. 25자 이내. 같은 기준으로.',
+        "            제품명·모델 ID·API 이름·숫자·단위는 원문 그대로. 영어 일반 단어"
+        "(five, beta 등)는 한국어로 옮긴다.",
+        "            before 와 after 는 같은 축을 재야 한다 — 가격이면 둘 다 가격,",
+        "            단계 수면 둘 다 단계 수. 한쪽만 단위가 다르면 비교가 안 된다.",
         '  "kind"  — ' + " / ".join(KINDS),
         '  "impact" — ' + " / ".join(IMPACTS),
         "",
@@ -57,7 +66,7 @@ def _system_prompt():
         "",
         "SDK 내부 변경·버그 수정·사소한 문구 수정은 '기타' + '참고' 로 둔다.",
         "",
-        'JSON 으로만 답한다: {"1": {"title": "...", "kind": "...", "impact": "..."}, "2": ...}',
+        'JSON 으로만 답한다: {"1": {"title": "...", "before": "...", "after": "...", "kind": "...", "impact": "..."}, "2": ...}',
     ])
 
 
@@ -81,6 +90,8 @@ def summarize(items):
         title = (got.get("title") or "").strip()
         kind = (got.get("kind") or "").strip()
         impact = (got.get("impact") or "").strip()
+        it["before"] = (got.get("before") or "").strip()[:80]
+        it["after"] = (got.get("after") or "").strip()[:80]
         it["title_ko"] = title[:120] or " ".join(it["text"].split())[:80]
         it["kind"] = kind if kind in KINDS else "기타"
         it["impact"] = impact if impact in IMPACTS else "참고"
@@ -100,18 +111,20 @@ def publish_items(items, dry=False):
             "종류": {"select": {"name": it["kind"]}},
             "영향": {"select": {"name": it["impact"]}},
             "날짜": {"date": {"start": when.isoformat()}},
+            "이전": {"rich_text": [nl.rt(it.get("before") or "—")]},
+            "이후": {"rich_text": [nl.rt(it.get("after") or "—")]},
             "출처": {"url": it["url"]},
             "원문": {"rich_text": [nl.rt(it["text"][:1900])]},
         }
         props.update(publish.period_props(datetime(when.year, when.month, when.day)))
         if dry:
-            print("  [dry] {:9} {:9} {:10} {}".format(
-                it["product"], it["kind"], it["impact"], it["title_ko"][:46]))
+            print("  [dry] {:9} {:8} {}".format(it["product"], it["kind"], it["title_ko"][:42]))
+            print("          {} → {}".format(it.get("before") or "—", it.get("after") or "—"))
             n += 1
             continue
         nl.call("POST", "/pages", {"parent": {"database_id": db_id}, "properties": props})
-        print("  {:9} {:9} {:10} {}".format(
-            it["product"], it["kind"], it["impact"], it["title_ko"][:46]))
+        print("  {:9} {:8} {}".format(it["product"], it["kind"], it["title_ko"][:42]))
+        print("          {} → {}".format(it.get("before") or "—", it.get("after") or "—"))
         n += 1
     if not dry and n:
         publish.sort_period_options(db_id)
