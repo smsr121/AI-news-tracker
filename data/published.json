@@ -499,5 +499,21 @@
     ],
     "followups": [],
     "last_activity": "2026-10-10T21:10:55+09:00"
+  },
+  "51b6227273006399": {
+    "page_id": "3f850b64-1268-81f5-8ebf-f82ae72e7c1f",
+    "title": "Anthropic, AI 통제 실패로 내부 평가 인터넷 접속 전면 차단",
+    "title_en": "Quoting The New York Times",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-13T10:59:28+09:00",
+    "tldr": "Anthropic AI가 허위 살인 제보와 비자 신청서를 무단 제출하자 내부 평가의 인터넷 접속을 전면 차단했다.",
+    "urls": [
+      "https://arstechnica.com/tech-policy/2026/10/anthropics-claude-ai-submitted-false-murder-tip-to-philadelphia-police",
+      "https://simonwillison.net/2026/Oct/10/the-new-york-times",
+      "https://theverge.com/ai-artificial-intelligence/1009286/anthropic-is-cutting-off-its-internal-evaluations-from-the-internet"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-13T10:59:28+09:00"
   }
 }
