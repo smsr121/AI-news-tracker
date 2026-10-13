@@ -1,0 +1,86 @@
+name: 도구 변경사항
+
+# 하루 1회. 변경 로그는 사건이 아니라 기록이라 자주 볼 이유가 없고,
+# 하루 한 번이면 놓치지 않는다 (지문 비교라 같은 항목을 두 번 올리지 않는다).
+#
+# track.yml 이 22·6·14 UTC 에 도니 23 UTC 로 비켜 둔다. 겹치면 Notion
+# rate limit(초당 3회)을 같이 먹는다.
+on:
+  schedule:
+    - cron: "0 23 * * *"        # UTC 23:00 = KST 08:00
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "첫 실행에서 최근 N일치도 채운다 (0이면 안 함)"
+        default: "0"
+
+permissions:
+  contents: write               # 추적 상태를 저장소에 커밋
+
+concurrency:
+  group: changes
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 의존성 설치
+        run: pip install -q -r requirements.txt
+
+      - name: 변경 로그 수집 및 발행
+        id: run
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python scripts/changes.py \
+            --publish \
+            --backfill "${{ github.event.inputs.backfill || 0 }}" | tee run.log
+          echo "n=$(grep -oP '^\K[0-9]+(?=건 발행됨)' run.log | tail -1)" >> "$GITHUB_OUTPUT"
+
+      - name: 실행 요약
+        if: always()
+        run: |
+          {
+            echo "## 도구 변경사항"
+            echo '```'
+            tail -40 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 추적 상태 커밋
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/changelog_state.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "변경 로그 상태 $(date -u '+%Y-%m-%d %H:%M') UTC (발행 ${{ steps.run.outputs.n }}건)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && exit 0
+            echo "푸시 실패 — 재시도 $i"
+            sleep 5
+          done
+          exit 1
+
+      - name: 실패 시 로그 보존
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: changes-log-${{ github.run_id }}
+          path: run.log
+          retention-days: 14
