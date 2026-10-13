@@ -47,7 +47,8 @@ jobs:
           python scripts/changes.py \
             --publish \
             --backfill "${{ github.event.inputs.backfill || 0 }}" | tee run.log
-          echo "n=$(grep -oP '^\K[0-9]+(?=건 발행됨)' run.log | tail -1)" >> "$GITHUB_OUTPUT"
+          n=$(grep -oP '^\K[0-9]+(?=건 발행됨)' run.log | tail -1)
+          echo "n=${n:-0}" >> "$GITHUB_OUTPUT"
 
       - name: 실행 요약
         if: always()
