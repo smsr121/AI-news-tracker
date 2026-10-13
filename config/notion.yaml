@@ -39,6 +39,13 @@ database:
   name: "AI 이슈 보고서"
 
 # 호출 제약 (DESIGN.md 3.4절)
+# 「내 도구 변경사항」 DB — 공식 변경 로그에서 모은 항목이 한 행씩 쌓인다.
+# 보고서 DB 와 분리한 이유는 scripts/create_changes_db.py 머리말에 있다.
+changes_database:
+  id: "3f850b64-1268-8180-9297-dd70c9b2da8b"
+  name: "내 도구 변경사항"
+  url: "https://www.notion.so/3f850b64126881809297dd70c9b2da8b"
+
 limits:
   blocks_per_append: 100
   rich_text_max_chars: 2000
