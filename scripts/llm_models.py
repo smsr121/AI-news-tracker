@@ -29,6 +29,9 @@ print("\n사용 가능한 Gemini 모델 ({}개)\n".format(len(models)))
 for mid, name in sorted(models):
     mark = "  ◀ 설정 {}순위".format(current_list.index(mid)+1) if mid in current else ""
     print("  {:36} {}{}".format(mid, name, mark))
-if current and current not in {m for m, _ in models}:
-    print("\n  !! 설정된 모델 '{}' 이 목록에 없다. config/report.yaml 을 고칠 것.".format(current))
+# 집합을 원소처럼 비교하던 버그 — 설정이 멀쩡해도 항상 경고가 떴다 (2026-10-13).
+missing = [m for m in current_list if m not in {mid for mid, _ in models}]
+if missing:
+    print("\n  !! 설정된 모델이 목록에 없다: {}".format(", ".join(missing)))
+    print("     config/report.yaml 의 llm.models 를 고칠 것.")
 print()
