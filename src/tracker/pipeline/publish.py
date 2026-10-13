@@ -62,12 +62,13 @@ def period_props(when):
             "주차": {"select": {"name": "{}-W{:02d}".format(iso[0], iso[1])}}}
 
 
-def sort_period_options():
-    """월·주차 선택지를 최신순으로 정렬한다. 그룹화된 뷰의 그룹 순서가 선택지
+def sort_period_options(db_id=None):
+    """월·주차 선택지를 최신순으로 정렬한다. db_id 를 주면 그 DB 를. 그룹화된 뷰의 그룹 순서가 선택지
     순서를 따르는데, 새 선택지는 맨 뒤에 붙는다 → 새 주가 맨 아래로 간다.
     발행 뒤 한 번 부른다. 실패해도 발행은 이미 끝났으니 조용히 넘어간다."""
     try:
-        db = nl.call("GET", "/databases/{}".format(_database_id()))
+        target = db_id or _database_id()
+        db = nl.call("GET", "/databases/{}".format(target))
         props = {}
         for name in ("월", "주차"):
             opts = (db["properties"].get(name) or {}).get("select", {}).get("options") or []
@@ -76,7 +77,7 @@ def sort_period_options():
                 props[name] = {"select": {"options": [{"name": o["name"], "color": o.get("color", "default")}
                                                       for o in ordered]}}
         if props:
-            nl.call("PATCH", "/databases/{}".format(_database_id()), {"properties": props})
+            nl.call("PATCH", "/databases/{}".format(target), {"properties": props})
     except nl.NotionError:
         pass
 

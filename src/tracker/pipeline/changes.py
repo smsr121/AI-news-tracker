@@ -1,0 +1,118 @@
+"""변경 로그 항목을 한글로 정리해 「내 도구 변경사항」 DB 에 올린다.
+
+    n, skipped = changes.publish(items)
+
+보고서 파이프라인과 다른 점:
+  - 심층 서술이 없다. 항목 하나 = DB 한 행이고 페이지 본문은 비어 있다.
+  - 채점이 없다. 내가 쓰는 도구의 변경 로그에 올랐으면 그것으로 충분하다.
+  - LLM 은 번역·분류만 한다 (제목 한 줄, 종류, 영향). 한 번에 전부 묻는다.
+
+원문(영어)을 속성에 함께 저장한다. 한 줄 요약이 틀렸을 때 대조할 수 있어야
+하고, 요약은 LLM 이 만든 것이라 항상 의심 가능해야 한다.
+"""
+
+import re
+from datetime import datetime, timedelta, timezone
+
+from .. import config, llm, notion as nl
+from ..collectors import changelog
+from . import publish
+
+KST = timezone(timedelta(hours=9))
+
+KINDS = ["모델 교체", "폐기 예고", "가격", "신기능", "UI 변경", "한도", "기타"]
+IMPACTS = ["바로 영향", "알아둘 것", "참고"]
+
+
+def _database_id():
+    text = (config.ROOT / "config" / "notion.yaml").read_text(encoding="utf-8")
+    m = re.search(r'changes_database:\s*\n\s*id:\s*"([^"]+)"', text)
+    if not m:
+        raise RuntimeError("config/notion.yaml 에 changes_database.id 가 없다. "
+                           "scripts/create_changes_db.py 를 먼저 돌릴 것.")
+    return m.group(1)
+
+
+def _system_prompt():
+    return "\n".join([
+        "너는 AI 도구를 쓰는 사람의 비서다. 공식 변경 로그 항목을 한국어로 정리한다.",
+        "",
+        "각 항목에 대해:",
+        '  "title" — 한국어 한 줄, 40자 이내. 무엇이 어떻게 바뀌었는지가 드러나게.',
+        "            제품명·모델 ID·숫자는 원문 그대로 둔다. 음차하지 않는다.",
+        '  "kind"  — ' + " / ".join(KINDS),
+        '  "impact" — ' + " / ".join(IMPACTS),
+        "",
+        "kind 고르는 법:",
+        "- 모델이 다른 모델로 바뀌거나 기본값이 교체되면 '모델 교체'",
+        "- 폐기(deprecated)·종료 예정·마이그레이션 권고는 '폐기 예고'",
+        "- 가격·토큰 비용·무료 한도 변화는 '가격'",
+        "- 쓸 수 있는 기능이 늘면 '신기능', 화면·조작이 바뀌면 'UI 변경'",
+        "- 요청 한도·컨텍스트 길이·동시 실행 수는 '한도'",
+        "",
+        "impact 고르는 법:",
+        "- 지금 쓰는 설정이나 코드를 고쳐야 하면 '바로 영향'",
+        "- 곧 그래야 하거나 알고 있어야 하면 '알아둘 것'",
+        "- 내가 안 쓰는 기능이거나 참고용이면 '참고'",
+        "",
+        "SDK 내부 변경·버그 수정·사소한 문구 수정은 '기타' + '참고' 로 둔다.",
+        "",
+        'JSON 으로만 답한다: {"1": {"title": "...", "kind": "...", "impact": "..."}, "2": ...}',
+    ])
+
+
+def summarize(items):
+    """items 에 title_ko / kind / impact 를 채운다. 실패하면 원문 기반으로 채운다."""
+    if not items:
+        return
+    lines = []
+    for i, it in enumerate(items, 1):
+        lines.append("{}. [{} · {}] {}\n   {}".format(
+            i, it["product"], it["source_name"], it["label"], it["text"][:700]))
+    try:
+        data = llm.generate_json(_system_prompt(), "\n\n".join(lines))
+    except llm.LLMError as e:
+        print("  요약 실패 ({}) — 원문 앞부분을 제목으로 쓴다".format(str(e)[:60]))
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    for i, it in enumerate(items, 1):
+        got = data.get(str(i)) if isinstance(data.get(str(i)), dict) else {}
+        title = (got.get("title") or "").strip()
+        kind = (got.get("kind") or "").strip()
+        impact = (got.get("impact") or "").strip()
+        it["title_ko"] = title[:120] or " ".join(it["text"].split())[:80]
+        it["kind"] = kind if kind in KINDS else "기타"
+        it["impact"] = impact if impact in IMPACTS else "참고"
+
+
+def publish_items(items, dry=False):
+    """DB 에 행을 추가한다. 발행한 건수를 돌려준다."""
+    if not items:
+        return 0
+    db_id = _database_id()
+    n = 0
+    for it in items:
+        when = changelog.parse_label(it["label"]) or datetime.now(KST).date()
+        props = {
+            "제목": {"title": [nl.rt(it["title_ko"])]},
+            "제품": {"select": {"name": it["product"]}},
+            "종류": {"select": {"name": it["kind"]}},
+            "영향": {"select": {"name": it["impact"]}},
+            "날짜": {"date": {"start": when.isoformat()}},
+            "출처": {"url": it["url"]},
+            "원문": {"rich_text": [nl.rt(it["text"][:1900])]},
+        }
+        props.update(publish.period_props(datetime(when.year, when.month, when.day)))
+        if dry:
+            print("  [dry] {:9} {:9} {:10} {}".format(
+                it["product"], it["kind"], it["impact"], it["title_ko"][:46]))
+            n += 1
+            continue
+        nl.call("POST", "/pages", {"parent": {"database_id": db_id}, "properties": props})
+        print("  {:9} {:9} {:10} {}".format(
+            it["product"], it["kind"], it["impact"], it["title_ko"][:46]))
+        n += 1
+    if not dry and n:
+        publish.sort_period_options(db_id)
+    return n

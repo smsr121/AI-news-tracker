@@ -63,8 +63,13 @@ def _clean(text):
     return text.strip()
 
 
-def extract(url, timeout=25):
-    """(본문 텍스트, 비고). 실패하면 ("", 이유)."""
+def extract(url, timeout=25, max_chars=None):
+    """(본문 텍스트, 비고). 실패하면 ("", 이유).
+
+    max_chars 로 상한을 바꿀 수 있다 — 변경 로그는 한 페이지에 여러 항목이
+    쌓이므로 보고서용 상한(9,000자)보다 길게 읽어야 한다.
+    """
+    limit = max_chars or MAX_CHARS
     try:
         raw = fetch.get(url, timeout=timeout)
     except fetch.FetchError as e:
@@ -83,8 +88,8 @@ def extract(url, timeout=25):
     if len(text) < 200:
         return "", "본문 너무 짧음 ({}자)".format(len(text))
     note = "article" if text is article else "body"
-    if len(text) > MAX_CHARS:
-        text = text[:MAX_CHARS] + "…"
+    if len(text) > limit:
+        text = text[:limit] + "…"
         note += ", 잘림"
     return text, note
 
