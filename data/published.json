@@ -557,5 +557,51 @@
     ],
     "followups": [],
     "last_activity": "2026-10-13T22:59:06+09:00"
+  },
+  "7dd077d3d3e2a4f2": {
+    "page_id": "3f850b64-1268-819b-ac48-eeb6955be1f4",
+    "title": "Google, 로봇 제어와 복잡한 추론에 특화된 Gemini 4 Argon 공개",
+    "title_en": "Gemini 4 Argon for Robotics",
+    "score": 98.7,
+    "published_by": "점수",
+    "published_at": "2026-10-14T05:13:28+09:00",
+    "tldr": "Google이 로봇 제어 및 복잡한 문제 해결 능력을 대폭 강화한 차세대 모델 Gemini 4 Argon을 출시했습니다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/10/gemini-4-argon-begins-rolling-out-in-gemini-app-and-antigravity-but-only-if-you-pay",
+      "https://deepmind.google/blog/developing-gemini-4-argon-responsibly-and-safely",
+      "https://deepmind.google/blog/gemini-4-argon-for-robotics",
+      "https://deepmind.google/models/gemini",
+      "https://theverge.com/ai-artificial-intelligence/1009862/google-releases-gemini-4-argon"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-14T05:13:28+09:00"
+  },
+  "d055b625ae405aa6": {
+    "page_id": "3f850b64-1268-81e8-9e56-e4e766057e09",
+    "title": "PDF TO MP3, AI 구독 연동해 오디오북 제작 기능 공개",
+    "title_en": "Show HN: Use your OpenAI subscription to create audiobooks",
+    "score": 48.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-14T05:14:14+09:00",
+    "tldr": "PDF TO MP3가 AI 구독을 활용해 문서를 오디오북으로 변환하는 기능을 출시했으나, 음성 변환은 별도 API 키가 필요해 논란이 있습니다.",
+    "urls": [
+      "https://pdftomp3.com/connect-ai"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-14T05:14:14+09:00"
+  },
+  "dadbbc0cd411c3ca": {
+    "page_id": "3f850b64-1268-81bf-8670-ffb4540923e1",
+    "title": "OpenAI가 공개한 '더 빠른 FFT' 알고리즘, 실효성 논란",
+    "title_en": "A look at the math that OpenAI claims computes faster Fourier transforms",
+    "score": 47.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-14T05:15:14+09:00",
+    "tldr": "OpenAI가 이론적으로는 더 빠른 FFT 알고리즘을 발표했으나, 실제 컴퓨터에서는 구현 불가능한 '은하계 알고리즘'이라는 비판이 제기되었습니다.",
+    "urls": [
+      "https://argmin.net/p/faster-fourier-transforms"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-14T05:15:14+09:00"
   }
 }

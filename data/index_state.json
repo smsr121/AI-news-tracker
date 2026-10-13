@@ -24,6 +24,7 @@
    "https://www.anthropic.com/engineering/infrastructure-noise",
    "https://www.anthropic.com/engineering/managed-agents",
    "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "https://www.anthropic.com/engineering/redesigning-source-control",
    "https://www.anthropic.com/engineering/swe-bench-sonnet",
    "https://www.anthropic.com/engineering/writing-tools-for-agents",
    "https://www.anthropic.com/news/100k-context-windows",
@@ -467,8 +468,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-13T02:55:06.008898+00:00",
-  "last_count": 464
+  "last_new_at": "2026-10-13T20:08:26.157896+00:00",
+  "last_count": 465
  },
  "meta-ai": {
   "urls": [
