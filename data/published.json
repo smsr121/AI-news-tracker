@@ -515,5 +515,47 @@
     ],
     "followups": [],
     "last_activity": "2026-10-13T10:59:28+09:00"
+  },
+  "99e810c974b3b034": {
+    "page_id": "3f850b64-1268-81f8-9fcb-d2fad0ce3ec8",
+    "title": "OpenAI Codex CLI, 백그라운드 데몬 상주 및 자동 갱신 기본 적용 논란",
+    "title_en": "Codex CLI installs a persistent, self-updating background daemon by default",
+    "score": 48.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-13T22:55:01+09:00",
+    "tldr": "Codex CLI가 백그라운드 데몬 상주와 강제 갱신을 기본 탑재해 개발자 통제권을 침해한다는 비판을 받았다.",
+    "urls": [
+      "https://github.com/openai/codex/issues/48195"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-13T22:55:01+09:00"
+  },
+  "1c3c21f1e840680f": {
+    "page_id": "3f850b64-1268-815f-a369-e60b49cb599b",
+    "title": "Intel, 480GB 메모리 탑재 데이터센터 GPU D270 공개",
+    "title_en": "Intel D270 GPU AI Accelerator–Up to 480 GB LPDDR5X",
+    "score": 46.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-13T22:55:57+09:00",
+    "tldr": "Intel이 고대역폭 메모리 대신 저전력 메모리를 최대 480GB 탑재한 공랭식 추론용 가속기를 선보였다.",
+    "urls": [
+      "https://intel.com/content/www/us/en/products/details/discrete-gpus/data-center-gpu/d-series.html"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-13T22:55:57+09:00"
+  },
+  "93481ec2e3a9d5b0": {
+    "page_id": "3f850b64-1268-81b7-837b-edef97764f04",
+    "title": "Agent37, AI 에이전트 구동용 저비용 샌드박스 서비스 출시",
+    "title_en": "Launch HN: Agent37 (YC F26) – Low-cost agent sandboxes for running agents",
+    "score": 44.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-13T22:59:06+09:00",
+    "tldr": "AI 에이전트 실행 비용을 기존 대비 90% 이상 낮춘 클라우드 샌드박스 서비스가 등장했습니다.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=50059096"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-13T22:59:06+09:00"
   }
 }
