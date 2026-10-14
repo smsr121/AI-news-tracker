@@ -603,5 +603,33 @@
     ],
     "followups": [],
     "last_activity": "2026-10-14T05:15:14+09:00"
+  },
+  "49ea926c111e41bb": {
+    "page_id": "3f950b64-1268-8154-8285-cfd4ed6f415a",
+    "title": "Apple 연구진, 유휴 Mac GPU를 묶는 'Minions' 공개",
+    "title_en": "A Dynamic and Distributed Virtual GPU Cloud Built on Idle Apple Silicon Devices",
+    "score": 47.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-14T10:01:46+09:00",
+    "tldr": "Apple이 유휴 Mac GPU를 모아 AI 추론을 돌리는 가상 클라우드 Minions를 공개해 추가 장비 구매 부담을 덜었다.",
+    "urls": [
+      "https://machinelearning.apple.com/research/distributed-gpu-cloud"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-14T10:01:46+09:00"
+  },
+  "4e31b829ae688591": {
+    "page_id": "3f950b64-1268-81ac-80c6-c9bab27b8c22",
+    "title": "Google DeepMind, 고난도 실무용 'Gemini 4 Argon' 공개",
+    "title_en": "Gemini 4 Argon: Built to solve your hardest problems",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-10-14T10:02:25+09:00",
+    "tldr": "구글이 복잡한 코딩과 전문직 다단계 업무를 처리하는 Gemini 4 Argon을 출시했다.",
+    "urls": [
+      "https://deepmind.google/blog/introducing-gemini-4-argon"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-14T10:02:25+09:00"
   }
 }
