@@ -261,6 +261,7 @@
    "https://www.anthropic.com/news/series-h",
    "https://www.anthropic.com/news/servicenow-anthropic-claude",
    "https://www.anthropic.com/news/services-track-partner-hub",
+   "https://www.anthropic.com/news/singapore-office-opening",
    "https://www.anthropic.com/news/skills",
    "https://www.anthropic.com/news/skt-partnership-announcement",
    "https://www.anthropic.com/news/snowflake-anthropic-expanded-partnership",
@@ -468,8 +469,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-13T20:08:26.157896+00:00",
-  "last_count": 465
+  "last_new_at": "2026-10-14T11:29:56.732369+00:00",
+  "last_count": 466
  },
  "meta-ai": {
   "urls": [
