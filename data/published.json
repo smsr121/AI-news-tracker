@@ -631,5 +631,48 @@
     ],
     "followups": [],
     "last_activity": "2026-10-14T10:02:25+09:00"
+  },
+  "56c0690ddc7dfaf4": {
+    "page_id": "3f950b64-1268-81f0-b742-f25b5951e7a2",
+    "title": "AI 리더들의 발언과 생각 변화를 추적하는 도구 'Blumify' 등장",
+    "title_en": "Show HN: I built a tool to track what AI leaders say and how their views change",
+    "score": 46.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-15T03:26:35+09:00",
+    "tldr": "주요 AI 리더들의 공개 발언을 기록하고 시간 경과에 따른 견해 변화를 추적하는 서비스가 공개되었습니다.",
+    "urls": [
+      "https://blumify.io/people"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-15T03:26:35+09:00"
+  },
+  "33b960f5d23aee12": {
+    "page_id": "3f950b64-1268-8190-90ad-c32e4f7e8082",
+    "title": "개인용 가계부 앱 Pulse Local, 모든 AI 추론을 기기 내부에서 처리",
+    "title_en": "Show HN: Pulse Local, a Mac budgeting app whose AI models run on your machine",
+    "score": 46.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-15T03:27:05+09:00",
+    "tldr": "사용자의 금융 데이터를 외부 서버로 보내지 않고 기기 내에서 AI와 대화하며 관리하는 가계부 앱이 출시되었습니다.",
+    "urls": [
+      "https://pulseos.finance/"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-15T03:27:05+09:00"
+  },
+  "ea9491c23d8daf1c": {
+    "page_id": "3f950b64-1268-81e5-a9ee-f95b2026a21f",
+    "title": "Anthropic, 소형 AI 모델이 IoT 기기에서 스스로 복제하는 'AI 웜' 위험 경고",
+    "title_en": "Anthropic warns small AI models could self-replicate through IoT devices",
+    "score": 37.5,
+    "published_by": "리더 발언",
+    "published_at": "2026-10-15T03:27:54+09:00",
+    "tldr": "소형 AI 모델이 가전 등 IoT 기기에 침투해 스스로 복제하고 확산하는 'AI 웜'으로 진화할 가능성이 제기되었습니다.",
+    "urls": [
+      "https://arstechnica.com/security/2026/10/anthropic-warns-small-ai-models-could-self-replicate-through-iot-devices",
+      "https://theverge.com/ai-artificial-intelligence/1011108/anthropic-self-replicating-ai-smart-devices-risk"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-15T03:27:54+09:00"
   }
 }
