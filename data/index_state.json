@@ -44,6 +44,7 @@
    "https://www.anthropic.com/news/ai-for-science-program",
    "https://www.anthropic.com/news/alberta-government-claude-cybersecurity",
    "https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist",
+   "https://www.anthropic.com/news/an-update-on-independent-evaluators",
    "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
    "https://www.anthropic.com/news/anthropic-accenture-partnership",
    "https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai",
@@ -470,8 +471,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-15T00:21:19.342150+00:00",
-  "last_count": 467
+  "last_new_at": "2026-10-15T18:06:39.045651+00:00",
+  "last_count": 468
  },
  "meta-ai": {
   "urls": [
