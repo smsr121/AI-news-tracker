@@ -28,6 +28,7 @@
    "https://www.anthropic.com/engineering/swe-bench-sonnet",
    "https://www.anthropic.com/engineering/writing-tools-for-agents",
    "https://www.anthropic.com/news/100k-context-windows",
+   "https://www.anthropic.com/news/2026-us-midterms",
    "https://www.anthropic.com/news/2026-usage-policy-update",
    "https://www.anthropic.com/news/3-5-models-and-computer-use",
    "https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack",
@@ -469,8 +470,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-14T11:29:56.732369+00:00",
-  "last_count": 466
+  "last_new_at": "2026-10-15T00:21:19.342150+00:00",
+  "last_count": 467
  },
  "meta-ai": {
   "urls": [
