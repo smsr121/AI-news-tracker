@@ -674,5 +674,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-15T03:27:54+09:00"
+  },
+  "d12e09342932b4be": {
+    "page_id": "3fa50b64-1268-81f5-8b7a-ddb153a8b251",
+    "title": "bealesh, AI 에이전트용 DevOps 플러그인 Neckbeard 공개",
+    "title_en": "Neckbeard – A DevOps/platform/SRE plugin for your agent",
+    "score": 47.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-15T20:17:35+09:00",
+    "tldr": "AI 에이전트의 무분별한 클라우드 인프라 생성을 막고 비용을 사전 추정하는 Neckbeard 플러그인이 공개됐다.",
+    "urls": [
+      "https://github.com/bealesh/neckbeard"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-15T20:17:35+09:00"
   }
 }
