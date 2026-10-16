@@ -703,5 +703,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-16T09:10:09+09:00"
+  },
+  "370d8453b070a7bf": {
+    "page_id": "3fb50b64-1268-814f-a32c-cd851c408a72",
+    "title": "Mistral, 시계열 데이터 예측 모델 Timestral 공개",
+    "title_en": "Introducing Timestral",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-10-17T02:55:39+09:00",
+    "tldr": "Mistral이 시계열 데이터 예측에 특화된 경량 모델 Timestral을 출시하여 효율적인 고성능 예측을 지원합니다.",
+    "urls": [
+      "https://mistral.ai/news/timestral"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-17T02:55:39+09:00"
   }
 }
