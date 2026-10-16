@@ -688,5 +688,20 @@
     ],
     "followups": [],
     "last_activity": "2026-10-15T20:17:35+09:00"
+  },
+  "53911f98c21c784f": {
+    "page_id": "3fb50b64-1268-8155-a527-e7e88ca2070c",
+    "title": "Liquid AI, 기기 내 구동용 추론 모델 LFM2.5-24B-A2B 공개",
+    "title_en": "Run fast, private agents on-device with LFM2.5-24B-A2B",
+    "score": 72.4,
+    "published_by": "점수",
+    "published_at": "2026-10-16T09:10:09+09:00",
+    "tldr": "Liquid AI가 20억 활성 매개변수만으로 기기에서 초당 184토큰을 내는 에이전트용 추론 모델을 공개했다.",
+    "urls": [
+      "https://huggingface.co/blog/LiquidAI/lfm25-24b-a2b",
+      "https://liquid.ai/blog/lfm2-5-24b-a2b"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-16T09:10:09+09:00"
   }
 }
