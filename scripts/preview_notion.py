@@ -21,7 +21,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from tracker import config, notion as nl  # noqa: E402
-from tracker import chart  # noqa: E402  (scripts/chart.py — 커버 PNG)
 
 THRESHOLD = ((config.scoring().get("profiles") or {})
              .get(config.scoring().get("active_profile", "a"), {})
@@ -539,20 +538,12 @@ def body_v2(sample):
     return blocks
 
 
-def upload_cover(sample):
-    """점수 온도 띠 PNG 를 만들어 올리고 file_upload id 를 돌려준다."""
-    tmp = nl.ROOT / "data" / "_cover.png"
-    chart.render_cover(str(tmp), sample["score"], THRESHOLD)
-    return nl.upload_file(str(tmp))
-
-
 def create_page_v2(db_id, sample, now, style="emoji"):
     name, color = TRIGGER_ICON.get(sample["trigger"], ("chart", "gray"))
     children = [head_v2(sample, style=style), nl.divider()] + body_v2(sample)
     page = nl.call("POST", "/pages", {
         "parent": {"database_id": db_id},
         "icon": nl.icon(name, color),
-        "cover": {"type": "file_upload", "file_upload": {"id": upload_cover(sample)}},
         "properties": {
             "제목": {"title": [nl.rt(f"{MARK} {sample['title']}")]},
             "발행일": {"date": {"start": now.isoformat()}},

@@ -82,51 +82,6 @@ def render(path, values, width=480, height=300, bar_w=64, gap=56, pad_bottom=8):
     return write_png(path, width, height, px)
 
 
-# ── 페이지 커버 ───────────────────────────────────────────────
-#
-# 점수를 온도 띠로 그린다. 갤러리 뷰에서 카드마다 이 띠가 보이므로
-# 목록 전체가 열지도가 된다. 커버는 페이지 배너라 다크모드에서도
-# 흰 사각형 문제가 없다 (본문 이미지와 다른 점).
-#
-# 어두운 바탕을 쓰는 이유: 밝은 회색은 다크모드에서 튀지만
-# 짙은 바탕은 양쪽 테마에서 다 자연스럽다 (사진 커버가 대개 그렇다).
-
-# 밝은 회색 바탕 — 라이트 모드 기준 (2026-09-21, 사용자 요청).
-# 짙은 바탕(#1F2124)은 다크 모드에선 자연스러웠지만 라이트 모드 갤러리 카드에서
-# 검은 사각형으로 튀었다. 눈금은 바탕과 대비되도록 진한 회색.
-COVER_BG = (0xF1, 0xF1, 0xEF)
-COVER_TICK = (0x55, 0x55, 0x55)
-
-
-def render_cover(path, score, threshold, width=1500, height=360,
-                 band_top=0.30, band_bottom=0.70):
-    """score/100 만큼 램프 색으로 채운 가로 띠. threshold 자리에 흰 눈금.
-
-    띠는 세로 중앙 40% 만 차지한다 — Notion 이 커버를 위아래로 잘라
-    보여주므로 중앙에 두어야 어디서 잘려도 보인다.
-    """
-    frac = max(0.0, min(1.0, score / 100.0))
-    fill_w = int(round(frac * width))
-    tick_x = int(round(max(0.0, min(1.0, threshold / 100.0)) * width))
-    y0, y1 = int(height * band_top), int(height * band_bottom)
-
-    px = [COVER_BG] * (width * height)
-    # 열은 위치에 따라 색이 정해지므로 한 번만 계산한다
-    col = [lerp_color(x / width) for x in range(fill_w)]
-    for y in range(y0, y1):
-        row = y * width
-        for x in range(fill_w):
-            px[row + x] = col[x]
-    # 임계값 눈금 — 띠보다 조금 길게, 2px
-    ty0, ty1 = max(0, y0 - height // 12), min(height, y1 + height // 12)
-    for y in range(ty0, ty1):
-        row = y * width
-        for x in (tick_x - 1, tick_x):
-            if 0 <= x < width:
-                px[row + x] = COVER_TICK
-    return write_png(path, width, height, px)
-
-
 if __name__ == "__main__":
     import sys
     import time

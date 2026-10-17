@@ -3,13 +3,12 @@
 허브 페이지(2026-09-11 디자인 세션)는 보고서 DB 위에 얹은 한 장이고,
 다섯 섹션이 각각 DB 뷰를 끼워 쓴다. 파이프라인이 채워야 할 것은 둘이다:
 
-  진행 중  갤러리 · 카드 미리보기 = **페이지 커버**  →  커버 이미지가 있어야 카드가 보인다
+  진행 중  갤러리 · 카드 미리보기 없음 — 제목·근거·점수만 보여주는 텍스트 카드다
   관찰 중  리스트 · 제목 contains 「다이제스트」   →  다이제스트 제목 규칙 (digest.py)
 
 나머지(발행순 표, 근거별 차트)는 기존 속성(점수·발행 근거·발행일)으로 된다.
 
 레이아웃은 디자인 세션의 v2 안(scripts/preview_notion.py)을 그대로 옮겼다:
-  - 커버: 점수만큼 램프 색으로 채운 가로 띠 + 임계값 눈금 (chart.render_cover)
   - 아이콘: 발행 근거별 Notion 내장 아이콘
   - 상단: 세로 막대 3개(컬럼) + 상태 callout + TL;DR + 출처 메타
   - 본문: 무슨 일/왜 중요 펼침 · 반론은 ⇄ callout · 세부·출처는 토글
@@ -27,11 +26,10 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from .. import chart, config, notion as nl
+from .. import config, notion as nl
 
 KST = timezone(timedelta(hours=9))
 LEDGER = config.ROOT / "data" / "published.json"
-COVER_TMP = config.ROOT / "data" / "_cover.png"
 
 # 발행 근거 → (Notion 내장 아이콘, 색). 페이지 아이콘과 상태 callout 에 쓴다.
 TRIGGER_ICON = {
@@ -319,31 +317,6 @@ def sources(cluster):
     return [nl.divider(), nl.heading("출처", 2)] + blocks
 
 
-
-# ── 커버 ──────────────────────────────────────────────────────
-
-def upload_cover(score):
-    """점수 온도 띠 PNG 를 만들어 올리고 file_upload id 를 돌려준다."""
-    COVER_TMP.parent.mkdir(parents=True, exist_ok=True)
-    chart.render_cover(str(COVER_TMP), score, _threshold())
-    return nl.upload_file(str(COVER_TMP))
-
-
-def cover_props(score):
-    """페이지 커버 + `커버` 파일 속성. 같은 그림을 두 번 올린다.
-
-    갤러리 뷰의 카드 미리보기는 페이지 커버를 API 로 지정할 수 없고 **파일 속성**만
-    받는다 (Notion MCP view DSL 의 COVER 도 속성 전용). 그래서 허브의 "진행 중"
-    갤러리는 `커버` 속성을 보고, 페이지를 열면 페이지 커버가 보인다.
-    file_upload id 는 한 번만 붙일 수 있어 업로드를 두 번 한다 (7KB, 1초).
-    """
-    page_cover = upload_cover(score)
-    prop_cover = upload_cover(score)
-    return ({"type": "file_upload", "file_upload": {"id": page_cover}},
-            {"files": [{"type": "file_upload", "name": "cover.png",
-                        "file_upload": {"id": prop_cover}}]})
-
-
 # ── 발행 ──────────────────────────────────────────────────────
 
 def _database_id():
@@ -371,14 +344,11 @@ def publish_original(scored, report, title_prefix=""):
     name, color = TRIGGER_ICON.get(_trigger_name(scored), ("chart", "gray"))
 
     children = [head(scored, tldr), nl.divider()] + body(sections) + sources(c)
-    page_cover, cover_prop = cover_props(scored.score)
 
     page = nl.call("POST", "/pages", {
         "parent": {"database_id": _database_id()},
         "icon": nl.icon(name, color),
-        "cover": page_cover,
         "properties": {
-            "커버": cover_prop,
             "제목": {"title": [nl.rt(title_prefix + title[:190])]},
             "발행일": {"date": {"start": now.isoformat()}},
             "최종 활동일": {"date": {"start": now.isoformat()}},

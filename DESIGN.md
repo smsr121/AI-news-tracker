@@ -198,10 +198,11 @@ PRD의 전체 용어집 중 **디자인에 관련된 것만** 추린다.
 
 ### 4.1 원본 보고서 — v2 (2026-09-20, 허브 페이지 대응)
 
-허브(랜딩) 페이지의 "진행 중" 섹션은 **갤러리 뷰**라 카드 미리보기가 페이지 **커버**다. 그래서 커버가 필수가 됐고, 상단은 컬럼으로 바뀌었다. 구현은 `src/tracker/pipeline/publish.py`.
+허브(랜딩) 페이지의 "진행 중" 섹션은 **갤러리 뷰**이고, 카드는 커버 없이 제목·근거·점수만 보여준다. 상단은 컬럼으로 바뀌었다. 구현은 `src/tracker/pipeline/publish.py`.
+
+**커버를 쓰지 않는다 (2026-10-17 폐기)**: 한때 점수를 가로 띠로 그린 PNG 를 페이지 커버와 `커버` 파일 속성 양쪽에 넣었다. 폐기한 이유는 미감이 아니라 **중복**이다 — 카드에 `발행 근거`·`점수`·`발행일`·`출처 수`가 이미 글자로 있어서 띠가 더하는 정보가 없었다. 데이터인 척하는 장식이었다. 발행마다 PNG 를 두 번 올리던 비용도 함께 사라졌다.
 
 ```
-[커버]  점수 온도 띠 PNG 1500×360 (chart.render_cover) — 파일 업로드 API
 [아이콘] 발행 근거별 Notion 내장 아이콘: 확산 globe/blue · 1차 출처 megaphone/purple
         · 반응 속도 fire/orange · 단독 돌파 flash/red
 
@@ -521,9 +522,8 @@ def render_score_table(breakdown, total, threshold, bypass_rule=None) -> dict:
 | 소스 | Multi-select | official / news / blogs / community / papers |
 | 태그 | Multi-select | 모델 / 연구 / 산업 / 정책 (`[미결 D-6]`) |
 | 출처 수 | Number | `n_sources_raw` |
-| 커버 | Files | 점수 띠 PNG (페이지 커버와 같은 그림). **갤러리 카드 미리보기용** — 2026-09-21 추가 |
 
-**`커버` 속성이 따로 있는 이유**: 갤러리 뷰의 카드 미리보기를 "페이지 커버"로 두는 건 UI 에서만 되고, API(REST·MCP 모두)로는 **파일 속성**만 지정할 수 있다. 그래서 `publish.cover_props()` 가 같은 PNG 를 두 번 올려 페이지 커버와 속성 양쪽에 넣는다.
+**갤러리 카드 미리보기에 대해 알아둘 것**: 미리보기를 "페이지 커버"로 두는 건 UI 에서만 되고 API(REST·MCP 모두)로는 **파일 속성**만 지정할 수 있다. 지금은 미리보기를 쓰지 않으므로 무관하지만, 다시 넣게 되면 이 제약이 먼저 걸린다 (4.1절 폐기 기록 참조).
 
 ### 6.2 뷰
 
@@ -536,7 +536,7 @@ def render_score_table(breakdown, total, threshold, bypass_rule=None) -> dict:
 | 전체 타임라인 | 없음 | 발행일 ↓ | 원본·후속 섞어서 |
 | 근거별 | 없음 | 발행 근거 그룹 | 튜닝용 |
 
-**D-4 해소 (2026-09-21)**: 공개 REST API 로는 뷰를 못 만들지만, **Claude 의 Notion 커넥터(MCP)** 로는 된다 — `notion-create-view` 가 페이지 위에 linked view 를 만들고 DSL(`FILTER` / `SORT BY` / `GROUP BY` / `COVER` / `CHART`)로 설정한다. 뷰 **타입**은 나중에 못 바꾸므로 처음부터 맞게 만든다. 허브 페이지의 뷰 4개는 이 길로 완성했다 (진행 중 = 갤러리, 커버 속성 `커버`, 카드 소).
+**D-4 해소 (2026-09-21)**: 공개 REST API 로는 뷰를 못 만들지만, **Claude 의 Notion 커넥터(MCP)** 로는 된다 — `notion-create-view` 가 페이지 위에 linked view 를 만들고 DSL(`FILTER` / `SORT BY` / `GROUP BY` / `COVER` / `CHART`)로 설정한다. 뷰 **타입**은 나중에 못 바꾸므로 처음부터 맞게 만든다. 허브 페이지의 뷰 4개는 이 길로 완성했다. 단 **차트 뷰는 커넥터로 만들면 렌더링되지 않는다** — 2026-10-13 실측, UI 에서 만들 것.
 
 ---
 
