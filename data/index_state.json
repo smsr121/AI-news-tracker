@@ -245,6 +245,7 @@
    "https://www.anthropic.com/news/prompt-engineering-for-business-performance",
    "https://www.anthropic.com/news/prompting-long-context",
    "https://www.anthropic.com/news/protecting-well-being-of-users",
+   "https://www.anthropic.com/news/public-benefit-fund",
    "https://www.anthropic.com/news/pwc-expanded-partnership",
    "https://www.anthropic.com/news/rahul-patil-joins-anthropic",
    "https://www.anthropic.com/news/rare-disease-research-grants",
@@ -476,8 +477,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-17T00:13:31.420751+00:00",
-  "last_count": 473
+  "last_new_at": "2026-10-19T00:00:14.647595+00:00",
+  "last_count": 474
  },
  "meta-ai": {
   "urls": [
