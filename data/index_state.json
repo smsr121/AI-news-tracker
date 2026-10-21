@@ -103,6 +103,7 @@
    "https://www.anthropic.com/news/child-safety-principles",
    "https://www.anthropic.com/news/chris-liddell-appointed-anthropic-board",
    "https://www.anthropic.com/news/chris-olah-pope-leo-encyclical",
+   "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust",
    "https://www.anthropic.com/news/claude-2",
    "https://www.anthropic.com/news/claude-2-1",
    "https://www.anthropic.com/news/claude-3-5-sonnet",
@@ -526,8 +527,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-21T00:27:47.899562+00:00",
-  "last_count": 476
+  "last_new_at": "2026-10-21T18:30:13.863164+00:00",
+  "last_count": 477
  },
  "meta-ai": {
   "urls": [
