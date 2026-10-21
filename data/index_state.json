@@ -339,6 +339,7 @@
    "https://www.anthropic.com/research/april-23-postmortem",
    "https://www.anthropic.com/research/assistant-axis",
    "https://www.anthropic.com/research/attack-navigator",
+   "https://www.anthropic.com/research/attack-surface-reduction",
    "https://www.anthropic.com/research/auditing-hidden-objectives",
    "https://www.anthropic.com/research/automated-alignment-researchers",
    "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
@@ -525,8 +526,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-20T18:24:07.481964+00:00",
-  "last_count": 480
+  "last_new_at": "2026-10-21T00:27:47.899562+00:00",
+  "last_count": 476
  },
  "meta-ai": {
   "urls": [
