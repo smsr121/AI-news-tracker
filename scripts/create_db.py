@@ -54,6 +54,16 @@ PROPERTIES = {
         {"name": "정책", "color": "red"},
     ]}},
     "출처 수": {"number": {"format": "number"}},
+    # 분류 — publish.period_props() 가 네 칸을 함께 채운다 (2026-10-24).
+    #   주는 "2026-10 4주" 꼴. ISO 목요일 기준이라 한 주가 한 달에만 속한다.
+    "연": {"select": {"options": []}},
+    "월": {"select": {"options": []}},
+    "주차": {"select": {"options": []}},
+    "주": {"select": {"options": []}},
+    # 스크랩 — **사용자 영역.** 파이프라인은 이 두 칸을 절대 쓰지 않는다.
+    # 자동 경로가 손대면 재발행·재정리 한 번에 사용자가 담은 것이 날아간다.
+    "스크랩": {"checkbox": {}},
+    "스크랩 메모": {"rich_text": {}},
 }
 
 

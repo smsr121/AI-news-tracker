@@ -43,7 +43,8 @@ CONF = Path(__file__).resolve().parent.parent / "config" / "notion.yaml"
 #           원문만으로 알 수 없으면 비워 둔다 — 추측해서 채우지 않는다.
 #   출처    원문 링크. 한 줄 요약을 믿을 수 없을 때 돌아갈 곳.
 #   원문    영어 원문 발췌. 요약이 틀렸는지 대조할 수 있어야 한다.
-#   월/주차 기존 DB 와 같은 그룹화 방식 (뷰의 Group by 가 수식 속성을 못 쓴다)
+#   연/월/주차/주  분류. publish.period_props() 가 네 칸을 함께 만든다.
+#           주는 "2026-10 4주" 꼴 — ISO 목요일 기준이라 한 주가 한 달에만 속한다.
 PROPERTIES = {
     "제목": {"title": {}},
     "제품": {"select": {"options": [
@@ -73,8 +74,10 @@ PROPERTIES = {
     "이전": {"rich_text": {}},
     "이후": {"rich_text": {}},
     "원문": {"rich_text": {}},
+    "연": {"select": {"options": []}},
     "월": {"select": {"options": []}},
     "주차": {"select": {"options": []}},
+    "주": {"select": {"options": []}},
 }
 
 

@@ -52,12 +52,44 @@ BAR_COL = 0.16          # 막대 컬럼 하나의 폭 비율. 셋이면 0.48
 _INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`)")
 
 
+def month_week(when):
+    """(연, 월, 월 안에서 몇째 주) — ISO 규칙: **그 주의 목요일이 속한 달**이 기준.
+
+    월 경계에서 한 주가 두 달에 걸칠 때 어느 쪽으로 보낼지가 문제다.
+    목요일 기준이면 한 주가 정확히 한 달에만 속하고 주가 쪼개지지 않는다
+    (ISO 8601 이 연도를 정하는 방식과 같다). 대신 11/1(일)에 발행된 글이
+    "10월 5주"에 들어갈 수 있다 — 그 주의 목요일이 10/29 이기 때문이다.
+    "이 주에 무슨 일이 있었나"를 묶어 보는 것이 목적이라 이쪽을 택했다
+    (사용자 결정, 2026-10-24).
+    """
+    d = when.date() if hasattr(when, "date") else when
+    thursday = d + timedelta(days=3 - d.weekday())      # 월=0 … 목=3
+    first = thursday.replace(day=1)
+    first_thursday = first + timedelta(days=(3 - first.weekday()) % 7)
+    return thursday.year, thursday.month, (thursday - first_thursday).days // 7 + 1
+
+
 def period_props(when):
-    """월·주차 속성. 수식이 아니라 값으로 넣는다 — Notion 뷰 DSL 이 수식 속성으로는
-    그룹화를 못 한다 (2026-09-21 실측). ISO 주차 (월요일 시작)."""
+    """연·월·주차·주 속성. 수식이 아니라 값으로 넣는다 — Notion 뷰 DSL 이 수식
+    속성으로는 그룹화를 못 한다 (2026-09-21 실측).
+
+    네 칸을 두는 이유:
+      연    2026년          연 단위로 접기
+      월    2026-10         월 단위
+      주차   2026-W43        ISO 주차. 외부 도구와 맞출 때 쓴다
+      주    2026-10 4주      사람이 읽는 n째주. 앞에 연-월을 두어 사전순 = 시간순
+    이 함수 하나가 원본·후속·다이제스트·변경사항 전 경로의 분류를 만든다.
+    """
     iso = when.isocalendar()
-    return {"월": {"select": {"name": when.strftime("%Y-%m")}},
-            "주차": {"select": {"name": "{}-W{:02d}".format(iso[0], iso[1])}}}
+    y, m, w = month_week(when)
+    # 연·월도 주와 같은 목요일 기준으로 맞춘다. 발행일 기준으로 두면 계층이
+    # 어긋난다 — 2027-01-01 이 "연 2027년 · 주 2026-12 5주" 가 되어 연을 펴도
+    # 그 주가 없다. 분류의 목적이 "연 > 월 > 주 로 접었다 펴며 위치 찾기"라서
+    # 세 칸이 같은 기준을 써야 한다. 실제 날짜는 `발행일` 에 그대로 있다.
+    return {"연": {"select": {"name": "{}년".format(y)}},
+            "월": {"select": {"name": "{}-{:02d}".format(y, m)}},
+            "주차": {"select": {"name": "{}-W{:02d}".format(iso[0], iso[1])}},
+            "주": {"select": {"name": "{}-{:02d} {}주".format(y, m, w)}}}
 
 
 def sort_period_options(db_id=None):
