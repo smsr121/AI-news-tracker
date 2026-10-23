@@ -777,5 +777,49 @@
     ],
     "followups": [],
     "last_activity": "2026-10-24T01:52:26+09:00"
+  },
+  "5d7a67d656479c2a": {
+    "page_id": "40250b64-1268-81d2-97f0-f80fe0db415c",
+    "title": "Meta, AI 에이전트 Muse의 공유 링크 보안 결함 수정",
+    "title_en": "Meta Muse exposes users' personal and business secrets when they share conversations",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-24T01:52:57+09:00",
+    "tldr": "Meta의 AI 에이전트 Muse가 대화 내용을 공유하는 링크를 통해 민감한 개인·기업 정보를 노출해 공유 기능을 일시 중단하고 수정했다.",
+    "urls": [
+      "https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations",
+      "https://theverge.com/tech/1017066/meta-muse-sharing-back-on-artifiacts",
+      "https://wired.com/story/a-design-flaw-in-share-links-exposes-users-personal-conversations-with-meta-muse"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T01:52:57+09:00"
+  },
+  "ea92da5c121ecb45": {
+    "page_id": "40250b64-1268-8102-8f2a-eb63bc008b34",
+    "title": "OpenAI, ChatGPT 내 광고 시스템 구축 및 사용자 신뢰 확보 방안 발표",
+    "title_en": "How we built ChatGPT’s novel ad stack for user trust and relevance",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-10-24T01:54:58+09:00",
+    "tldr": "OpenAI가 대화 의도를 분석해 관련 광고를 제공하는 광고 스택을 구축하여 사용자 신뢰와 수익성을 동시에 도모합니다.",
+    "urls": [
+      "https://openai.com/index/building-chatgpt-ad-stack"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T01:54:58+09:00"
+  },
+  "b1215e1aefc04c61": {
+    "page_id": "40250b64-1268-8188-bfde-e80c6fbcda51",
+    "title": "OpenAI, ChatGPT Ads 서비스 대상 국가 26개국으로 확대",
+    "title_en": "ChatGPT Ads expands to 26 new countries as over 100,000 advertisers have used the platform",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-10-24T01:55:25+09:00",
+    "tldr": "OpenAI가 ChatGPT 광고 플랫폼을 26개국으로 확장하며 광고 생태계 본격화에 나섰습니다.",
+    "urls": [
+      "https://openai.com/index/chatgpt-ads-expands-26-new-countries"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T01:55:25+09:00"
   }
 }

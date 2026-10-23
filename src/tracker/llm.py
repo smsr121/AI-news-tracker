@@ -44,7 +44,13 @@ def _post(url, payload, headers, timeout=120, retries=3):
                 msg = json.loads(raw).get("error", {}).get("message", "")
             except Exception:
                 msg = raw[:200].decode("utf-8", "replace")
-            if e.code in (429, 500, 502, 503) and attempt < retries - 1:
+            # 503/502/500 은 "이 모델이 지금 과부하"라는 뜻이다. 2초 뒤에 같은
+            # 모델을 다시 찔러도 대개 또 503 이고, 폴백 체인에 모델이 네 개 있으니
+            # 다음 모델로 넘기는 것이 더 나은 재시도다. 즉시 올린다.
+            # 재시도로 풀리는 것은 429(한도)뿐이다.
+            # 2026-10-24 전까지는 모델마다 3회씩 찔러 한 번 생성에 최대 12회
+            # 요청 · 24초 대기가 나갔다. 발행 7건이 전부 503 이면 84회였다.
+            if e.code == 429 and attempt < retries - 1:
                 time.sleep(delay)
                 delay *= 2
                 continue
