@@ -739,5 +739,43 @@
     ],
     "followups": [],
     "last_activity": "2026-10-17T09:14:20+09:00"
+  },
+  "8860c6bfedf82404": {
+    "page_id": "40250b64-1268-8181-b6cb-c2402a173b69",
+    "title": "Mistral과 NVIDIA, 엔지니어링 시뮬레이션 가속화 위한 기술 협력 발표",
+    "title_en": "Mistral Advances AI for Engineering with NVIDIA",
+    "score": 57.5,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-10-24T01:43:34+09:00",
+    "tldr": "Mistral의 AI 모델과 NVIDIA의 가속 컴퓨팅을 결합해 복잡한 공학 설계와 시뮬레이션 속도를 획기적으로 높입니다.",
+    "urls": [
+      "https://blogs.nvidia.com/blog/cloud-partners-europe-sovereign-safety-open-agents",
+      "https://blogs.nvidia.com/blog/cosmos-open-train-evaluate-deploy-world-models",
+      "https://blogs.nvidia.com/blog/cudss-generally-available-engineering-scientific-simulation",
+      "https://blogs.nvidia.com/blog/europe-earth-2-open-models-weather-climate-prediction",
+      "https://blogs.nvidia.com/blog/europe-industrial-leaders-engineering-manufacturing",
+      "https://blogs.nvidia.com/blog/european-financial-services-organizations-open-models-proprietary-intelligence",
+      "https://blogs.nvidia.com/blog/european-public-sector-open-models",
+      "https://blogs.nvidia.com/blog/european-retail-open-models-robotics",
+      "https://blogs.nvidia.com/blog/google-cloud-vera-rubin-infrastructure",
+      "https://blogs.nvidia.com/blog/minerva-platform-infrastructure",
+      "https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T01:43:34+09:00"
+  },
+  "6eb73169f84ce43f": {
+    "page_id": "40250b64-1268-81a6-87ac-e2dd3fca1375",
+    "title": "NVIDIA, 자율형 AI 에이전트 전용 보안 런타임 OpenShell 공개",
+    "title_en": "OpenShell – A safe, private runtime for fleets of autonomous AI agents",
+    "score": 47.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-24T01:52:26+09:00",
+    "tldr": "NVIDIA가 AI 에이전트의 권한을 통제하고 보안을 강화하는 런타임인 OpenShell을 공개했습니다.",
+    "urls": [
+      "https://github.com/NVIDIA/OpenShell"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T01:52:26+09:00"
   }
 }

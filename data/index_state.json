@@ -330,6 +330,7 @@
    "https://www.anthropic.com/research/agents-in-biology",
    "https://www.anthropic.com/research/ai-expectations-gap",
    "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+   "https://www.anthropic.com/research/alignment-assessment-ukaisi",
    "https://www.anthropic.com/research/alignment-faking",
    "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7",
    "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
@@ -530,8 +531,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-23T00:28:16.999038+00:00",
-  "last_count": 480
+  "last_new_at": "2026-10-23T16:36:49.236637+00:00",
+  "last_count": 481
  },
  "meta-ai": {
   "urls": [
