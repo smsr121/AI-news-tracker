@@ -821,5 +821,50 @@
     ],
     "followups": [],
     "last_activity": "2026-10-24T01:55:25+09:00"
+  },
+  "95dedf578de78f3e": {
+    "page_id": "40250b64-1268-8144-811b-d77a46de14e8",
+    "title": "OpenAI, Google Cloud에 최신 GPT 모델 공급... 3대 closed LLM 모두 확보",
+    "title_en": "OpenAI models are coming to Google Cloud",
+    "score": 64.3,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-10-24T03:12:15+09:00",
+    "tldr": "OpenAI가 Google Cloud에 최신 GPT 모델을 제공함에 따라 Google은 3대 주요 폐쇄형 AI 모델을 모두 서비스하는 클라우드 플랫폼이 됐다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/10/openais-latest-ai-models-are-coming-to-google-cloud-and-antigravity",
+      "https://openai.com/index/openai-models-google-cloud"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T03:12:15+09:00"
+  },
+  "eda525050cea8fce": {
+    "page_id": "40250b64-1268-817e-8af3-dff8b96eae1b",
+    "title": "Uber, 전 세계 임직원 3만 명에 OpenAI ChatGPT Work 전면 도입",
+    "title_en": "Uber brings ChatGPT Work to all employees with OpenAI",
+    "score": 57.5,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-10-24T03:14:46+09:00",
+    "tldr": "Uber가 1천 명 대상 시범 도입을 마치고 전 임직원 3만 명에게 ChatGPT Work를 전면 배포한다.",
+    "urls": [
+      "https://openai.com/index/uber-chatgpt-work-rollout",
+      "https://techcrunch.com/2026/10/22/uber-puts-all-30000-employees-on-chatgpt-work"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T03:14:46+09:00"
+  },
+  "be38b11f937cd76c": {
+    "page_id": "40250b64-1268-8178-9fe6-e7af921c6493",
+    "title": "DeepSeek, 자사 핵심 추론 프레임워크 DeepInfer 오픈소스 공개",
+    "title_en": "DeepInfer: High-performance inference framework for DeepSeek models",
+    "score": 55.0,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-10-24T03:15:17+09:00",
+    "tldr": "DeepSeek가 자사 서비스용 추론 프레임워크 DeepInfer를 공개해 AI 추론 비용 감소와 효율성 향상이 기대된다.",
+    "urls": [
+      "https://github.com/deepseek-ai/DeepInfer",
+      "https://interconnects.ai/p/latest-open-artifacts-25-deepseek"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T03:15:17+09:00"
   }
 }
