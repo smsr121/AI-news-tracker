@@ -880,5 +880,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-24T19:38:00+09:00"
+  },
+  "0c52706d1cc52b2e": {
+    "page_id": "40350b64-1268-819a-a3aa-f28f25f08e6f",
+    "title": "개발자가 AI 에이전트와 터미널 관리를 통합하는 멀티플렉서 Corgi를 공개했다",
+    "title_en": "Show HN: Corgi, a helpful {agent, terminal} multiplexer",
+    "score": 48.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-25T02:20:10+09:00",
+    "tldr": "여러 AI 에이전트의 실행 상태와 토큰 사용량을 한눈에 관리·추적하는 터미널 멀티플렉서 Corgi가 공개됐다.",
+    "urls": [
+      "https://corgi.computer/"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-25T02:20:10+09:00"
   }
 }

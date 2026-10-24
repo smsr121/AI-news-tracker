@@ -664,5 +664,23 @@
   "kind": "new_release",
   "title": "Show HN: We had AI write a wiki from 45k Enron emails, every fact cited",
   "at": "2026-10-24T10:37:45.551911+00:00"
+ },
+ "a practical guide to ai image generation, from diffusion to agents": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "A practical guide to AI image generation, from diffusion to agents",
+  "at": "2026-10-24T17:18:17.654101+00:00"
+ },
+ "new ai is more than twice as good at diagnosing diseases as doctors": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "New AI Is More Than Twice as Good at Diagnosing Diseases as Doctors",
+  "at": "2026-10-24T17:18:17.654101+00:00"
+ },
+ "show hn: corgi, a helpful {agent, terminal} multiplexer": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Corgi, a helpful {agent, terminal} multiplexer",
+  "at": "2026-10-24T17:18:17.654101+00:00"
  }
 }
