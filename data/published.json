@@ -866,5 +866,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-24T03:15:17+09:00"
+  },
+  "f8c156dba7886826": {
+    "page_id": "40350b64-1268-813e-a6f6-f18851e75923",
+    "title": "OpenAI, 프론티어 모델 학습 환경의 보안 격리 조치 강화",
+    "title_en": "Securing our frontier model training environment",
+    "score": 68.7,
+    "published_by": "점수",
+    "published_at": "2026-10-24T19:38:00+09:00",
+    "tldr": "OpenAI가 오프라인 환경과 고성능 레드티밍을 도입해 프론티어 모델 학습 보안을 강화했다.",
+    "urls": [
+      "https://openai.com/index/securing-our-frontier-model-training-environment"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-24T19:38:00+09:00"
   }
 }

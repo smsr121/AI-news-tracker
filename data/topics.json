@@ -652,5 +652,17 @@
   "kind": "other",
   "title": "Now Google says it might use your Gmail and Google Photos data to target ads",
   "at": "2026-10-24T00:24:08.369896+00:00"
+ },
+ "ai compute is the new oil–and needs a new market": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI compute is the new oil–and needs a new market",
+  "at": "2026-10-24T10:37:45.551911+00:00"
+ },
+ "show hn: we had ai write a wiki from 45k enron emails, every fact cited": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: We had AI write a wiki from 45k Enron emails, every fact cited",
+  "at": "2026-10-24T10:37:45.551911+00:00"
  }
 }
