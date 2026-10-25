@@ -682,5 +682,17 @@
   "kind": "new_release",
   "title": "Show HN: Corgi, a helpful {agent, terminal} multiplexer",
   "at": "2026-10-24T17:18:17.654101+00:00"
+ },
+ "gpu-unlock: fp/bf16 instruction issue rate on nvidia 3000's cards": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "GPU-unlock: FP/BF16 instruction issue rate on Nvidia 3000's cards",
+  "at": "2026-10-25T00:07:16.346092+00:00"
+ },
+ "no signs of ai payoff outside the tech sector": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "No signs of AI payoff outside the tech sector",
+  "at": "2026-10-25T00:07:16.346092+00:00"
  }
 }
