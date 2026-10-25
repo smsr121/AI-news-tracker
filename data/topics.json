@@ -706,5 +706,23 @@
   "kind": "other",
   "title": "America has lost 200k of jobs in media, film and the arts. How much is AI?",
   "at": "2026-10-25T11:02:46.558563+00:00"
+ },
+ "tiling noise – procedural gpu patterns": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Tiling Noise – Procedural GPU Patterns",
+  "at": "2026-10-25T17:30:56.520690+00:00"
+ },
+ "introducing kimi k3.1 pro": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Introducing Kimi K3.1 Pro",
+  "at": "2026-10-25T17:30:56.520690+00:00"
+ },
+ "cerebras deploys trillion-parameter ai models": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Cerebras Deploys Trillion-Parameter AI Models",
+  "at": "2026-10-25T17:30:56.520690+00:00"
  }
 }
