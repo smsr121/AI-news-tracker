@@ -271,6 +271,7 @@
    "https://www.anthropic.com/news/releasing-claude-instant-1-2",
    "https://www.anthropic.com/news/responsible-scaling-policy-v3",
    "https://www.anthropic.com/news/rwandan-government-partnership-ai-education",
+   "https://www.anthropic.com/news/s1-sec",
    "https://www.anthropic.com/news/safeguards",
    "https://www.anthropic.com/news/salesforce-anthropic-expanded-partnership",
    "https://www.anthropic.com/news/salesforce-partnership",
@@ -531,8 +532,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-23T16:36:49.236637+00:00",
-  "last_count": 486
+  "last_new_at": "2026-10-26T19:47:59.382527+00:00",
+  "last_count": 487
  },
  "meta-ai": {
   "urls": [

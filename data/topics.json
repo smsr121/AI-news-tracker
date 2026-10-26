@@ -772,5 +772,83 @@
   "kind": "product_change",
   "title": "OpenAI and Anthropic cut their LLM prices by up to 80% within a few months. Why?",
   "at": "2026-10-26T12:35:32.844820+00:00"
+ },
+ "show hn: adrs for ai – deliberation records for human–ai work, versioned in git": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: ADRs for AI – Deliberation records for human–AI work, versioned in Git",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "show hn: hurston-1 open source tts that speak southern american and afro-english": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Hurston-1 open source TTS that speak Southern American and Afro-English",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "a mathematician reads the ai future": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "A mathematician reads the AI future",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "ai didn't cause the tech jobs bust, but it explains why there's no recovery": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI didn't cause the tech jobs bust, but it explains why there's no recovery",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "introducing gpt-6.1 terra": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Introducing GPT-6.1 Terra",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "microsoft decision-1: 9b qwen model launch explained": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Microsoft Decision-1: 9B Qwen Model Launch Explained",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "cognitive mercantilism: ai panic resembles fears of early capitalism": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Cognitive Mercantilism: AI panic resembles fears of early capitalism",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "how fanatics and openai streamline the fan experience": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How Fanatics and OpenAI streamline the fan experience",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "how ultrafast cut incident investigation from hours to minutes at openai": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How Ultrafast cut incident investigation from hours to minutes at OpenAI",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "chatgpt’s expanding world of work": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "ChatGPT’s expanding world of work",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "anthropic s-1": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic S-1",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "anthropic files s-1 with the sec for proposed initial public offering": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic files S-1 with the SEC for proposed initial public offering",
+  "at": "2026-10-26T19:48:14.572240+00:00"
+ },
+ "five weird details from anthropic’s ipo filing": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Five weird details from Anthropic’s IPO filing",
+  "at": "2026-10-26T19:48:14.572240+00:00"
  }
 }

@@ -894,5 +894,20 @@
     ],
     "followups": [],
     "last_activity": "2026-10-25T02:20:10+09:00"
+  },
+  "fcee7fe2ae9bec9b": {
+    "page_id": "40550b64-1268-8112-a52b-ed9343e36f87",
+    "title": "Anthropic, 미국 증권거래위원회에 기업공개 위한 S-1 신고서 제출",
+    "title_en": "Anthropic files S-1 with the SEC for proposed initial public offering",
+    "score": 57.5,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-10-27T04:55:29+09:00",
+    "tldr": "Anthropic이 나스닥 상장을 신청하며 163억 달러 매출과 창업자 중심의 지배구조를 공개했다.",
+    "urls": [
+      "https://anthropic.com/news/s1-sec",
+      "https://techcrunch.com/2026/10/26/anthropic-officially-files-for-its-public-debut"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-27T04:55:29+09:00"
   }
 }
