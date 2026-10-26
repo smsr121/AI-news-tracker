@@ -748,5 +748,29 @@
   "kind": "other",
   "title": "A 10-year-old CNN outperforms frontier LLMs for skin cancer diagnosis",
   "at": "2026-10-25T23:57:51.969627+00:00"
+ },
+ "oai-math-revised: a community hub for revising openai's math write-ups": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Oai-math-revised: a community hub for revising OpenAI's math write-ups",
+  "at": "2026-10-26T12:35:32.844820+00:00"
+ },
+ "ai use leads uc berkeley math professor to see 'no point' in grading homework": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI use leads UC Berkeley math professor to see 'no point' in grading homework",
+  "at": "2026-10-26T12:35:32.844820+00:00"
+ },
+ "ai delivers ‘zero financial payoff’ to most companies, apollo economist says": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI delivers ‘zero financial payoff’ to most companies, Apollo economist says",
+  "at": "2026-10-26T12:35:32.844820+00:00"
+ },
+ "openai and anthropic cut their llm prices by up to 80% within a few months. why?": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "OpenAI and Anthropic cut their LLM prices by up to 80% within a few months. Why?",
+  "at": "2026-10-26T12:35:32.844820+00:00"
  }
 }
