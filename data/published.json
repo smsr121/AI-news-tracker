@@ -939,5 +939,34 @@
     ],
     "followups": [],
     "last_activity": "2026-10-27T10:19:57+09:00"
+  },
+  "89893d5f73c77515": {
+    "page_id": "40650b64-1268-81f6-96cf-cb8572c22913",
+    "title": "Cloudflare, Workers AI의 GLM-5.3 모델 데이터 유출 버그 해결",
+    "title_en": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model (155 responses)",
+    "score": 46.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-27T20:52:03+09:00",
+    "tldr": "Cloudflare가 추론 엔진 버그와 설정 오류로 발생한 Workers AI GLM-5.3 모델의 타인 데이터 노출 사고를 조치했다.",
+    "urls": [
+      "https://blog.cloudflare.com/kv-cache-exposure-remediation"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-27T20:52:03+09:00"
+  },
+  "a1ee33a52509d445": {
+    "page_id": "40650b64-1268-81b4-b09d-c2cac620223a",
+    "title": "Omnara, Claude Managed Agents 대체하는 오픈소스 플랫폼 공개",
+    "title_en": "Show HN: Omnara – Open-source alternative to Claude Managed Agents",
+    "score": 45.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-27T20:53:54+09:00",
+    "tldr": "Omnara가 Claude와 OpenAI 에이전트 API를 대체할 내구성 기반 오픈소스 매니지드 에이전트 플랫폼을 공개했다.",
+    "urls": [
+      "https://github.com/FrigadeHQ/hob",
+      "https://github.com/omnara-ai/omnara"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-27T20:53:54+09:00"
   }
 }
