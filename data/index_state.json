@@ -329,6 +329,7 @@
    "https://www.anthropic.com/research/advanced-tool-use",
    "https://www.anthropic.com/research/agentic-misalignment",
    "https://www.anthropic.com/research/agents-in-biology",
+   "https://www.anthropic.com/research/agents-judgment-calls",
    "https://www.anthropic.com/research/ai-expectations-gap",
    "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
    "https://www.anthropic.com/research/alignment-assessment-ukaisi",
@@ -395,6 +396,7 @@
    "https://www.anthropic.com/research/diff-tool",
    "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
    "https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations",
+   "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude",
    "https://www.anthropic.com/research/disempowerment-patterns",
    "https://www.anthropic.com/research/distillation-defenses",
    "https://www.anthropic.com/research/distributed-representations-composition-superposition",
@@ -532,8 +534,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-26T19:47:59.382527+00:00",
-  "last_count": 487
+  "last_new_at": "2026-10-27T19:17:23.911165+00:00",
+  "last_count": 489
  },
  "meta-ai": {
   "urls": [

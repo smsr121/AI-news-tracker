@@ -892,5 +892,59 @@
   "kind": "(키워드)",
   "title": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model (155 responses)",
   "at": "2026-10-27T11:51:29.199528+00:00"
+ },
+ "anima helps clinics cut call waits by 75% with gpt-6 and gpt-live": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Anima helps clinics cut call waits by 75% with GPT-6 and GPT-Live",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "proton to 're-interview' staff about ai to see who gets to keep their job": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Proton to 'Re-Interview' Staff About AI to See Who Gets to Keep Their Job",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "there are now 5 inference providers for abliterated deepseek": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "There are now 5 inference providers for abliterated DeepSeek",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "the mythical man-month in the age of ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The Mythical Man-Month in the Age of AI",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "openai expands partnership with oracle to bring its apps to chatgpt": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "OpenAI expands partnership with Oracle to bring its apps to ChatGPT",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "ai promised less work. i've never worked more": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI promised less work. I've never worked more",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "genie 4: a new generation of world simulation": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Genie 4: A new generation of world simulation",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "how ai agents shape experts’ judgment calls": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How AI agents shape experts’ judgment calls",
+  "at": "2026-10-27T19:17:43.632439+00:00"
+ },
+ "discovering and exploiting vulnerabilities in critical, real-world software with claude": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Discovering and exploiting vulnerabilities in critical, real-world software with Claude",
+  "at": "2026-10-27T19:17:43.632439+00:00"
  }
 }
