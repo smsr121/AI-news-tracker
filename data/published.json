@@ -909,5 +909,35 @@
     ],
     "followups": [],
     "last_activity": "2026-10-27T04:55:29+09:00"
+  },
+  "35e334c198740f74": {
+    "page_id": "40650b64-1268-81d8-afc8-f520620f7a34",
+    "title": "OpenAI, 시각 추론과 컴퓨터 제어 속도 높인 GPT-6.1 Terra 공개",
+    "title_en": "Introducing GPT-6.1 Terra",
+    "score": 82.2,
+    "published_by": "점수",
+    "published_at": "2026-10-27T10:19:34+09:00",
+    "tldr": "OpenAI가 가격을 반으로 줄이고 컴퓨터 제어와 시각 추론 속도를 높인 GPT-6.1 Terra를 발표했다.",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-6-1-terra",
+      "https://simonwillison.net/2026/Oct/26/gpt-61-terra"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-27T10:19:34+09:00"
+  },
+  "aaef23617908e375": {
+    "page_id": "40650b64-1268-8122-98b2-e8741a081493",
+    "title": "Anthropic, 미국 증시에 상장신청서 S-1 제출",
+    "title_en": "Anthropic S-1",
+    "score": 62.5,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-10-27T10:19:57+09:00",
+    "tldr": "Anthropic이 증시 상장을 신청하며 재귀적 자기개선의 인류 멸망 위험성을 공식 인정했다.",
+    "urls": [
+      "https://sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+      "https://wired.com/story/the-anthropic-ipo-is-also-a-doomsday-primer"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-27T10:19:57+09:00"
   }
 }
