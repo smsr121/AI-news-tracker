@@ -1006,5 +1006,29 @@
   "kind": "new_release",
   "title": "Legora is building the agentic operating system for legal work",
   "at": "2026-10-28T12:26:04.070670+00:00"
+ },
+ "show hn: hob - open-source, on device alternative to claude cowork and chatgpt": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Hob - Open-source, on device alternative to Claude Cowork and ChatGPT",
+  "at": "2026-10-28T19:26:46.115417+00:00"
+ },
+ "the future of the firm": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The future of the firm",
+  "at": "2026-10-28T19:26:46.115417+00:00"
+ },
+ "chrome’s ai-powered autofill can now dig through your gmail to fill out forms": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Chrome’s AI-powered Autofill can now dig through your Gmail to fill out forms",
+  "at": "2026-10-28T19:26:46.115417+00:00"
+ },
+ "gemini 4 carbon: our next frontier model": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Gemini 4 Carbon: Our next frontier model",
+  "at": "2026-10-28T19:26:46.115417+00:00"
  }
 }
