@@ -988,5 +988,23 @@
   "kind": "promo",
   "title": "Early progress on accelerating drug development with Claude",
   "at": "2026-10-28T01:04:12.993084+00:00"
+ },
+ "amazon is gutting its ai division after sustained failure": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Amazon Is Gutting Its AI Division After Sustained Failure",
+  "at": "2026-10-28T12:26:04.070670+00:00"
+ },
+ "survival llm: ai assistant and emergency library that runs on your own computer": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Survival LLM: AI assistant and emergency library that runs on your own computer",
+  "at": "2026-10-28T12:26:04.070670+00:00"
+ },
+ "legora is building the agentic operating system for legal work": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Legora is building the agentic operating system for legal work",
+  "at": "2026-10-28T12:26:04.070670+00:00"
  }
 }
