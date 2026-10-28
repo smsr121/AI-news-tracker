@@ -183,6 +183,7 @@
    "https://www.anthropic.com/news/expanding-access-to-claude-for-government",
    "https://www.anthropic.com/news/expanding-global-operations-to-india",
    "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+   "https://www.anthropic.com/news/expanding-partnership-gsa",
    "https://www.anthropic.com/news/expanding-project-glasswing",
    "https://www.anthropic.com/news/expanding-support-for-scientists",
    "https://www.anthropic.com/news/fable-mythos-access",
@@ -401,6 +402,7 @@
    "https://www.anthropic.com/research/distillation-defenses",
    "https://www.anthropic.com/research/distributed-representations-composition-superposition",
    "https://www.anthropic.com/research/donating-open-source-petri",
+   "https://www.anthropic.com/research/early-progress-drug-development",
    "https://www.anthropic.com/research/ecdsa-curve-origins",
    "https://www.anthropic.com/research/economic-index-geography",
    "https://www.anthropic.com/research/economic-index-june-2026-report",
@@ -534,8 +536,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-27T19:17:23.911165+00:00",
-  "last_count": 489
+  "last_new_at": "2026-10-28T01:03:06.799204+00:00",
+  "last_count": 491
  },
  "meta-ai": {
   "urls": [

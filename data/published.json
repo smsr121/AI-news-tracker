@@ -985,5 +985,35 @@
     ],
     "followups": [],
     "last_activity": "2026-10-28T04:18:18+09:00"
+  },
+  "8eb6001a836a6e50": {
+    "page_id": "40750b64-1268-81be-95dd-e7b26c96f828",
+    "title": "OpenAI, 카케야 추측 등 난제 연구 결과 공개 및 학계 검증 요청",
+    "title_en": "Working with academic communities to build scientific understanding",
+    "score": 66.5,
+    "published_by": "점수",
+    "published_at": "2026-10-28T10:08:54+09:00",
+    "tldr": "OpenAI가 주요 수학·물리학 난제에 대한 모델 연구 결과를 공개하고 학계의 검증을 요청했다.",
+    "urls": [
+      "https://openai.com/index/building-scientific-understanding-with-academic-communities"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-28T10:08:54+09:00"
+  },
+  "c521ada96e496a73": {
+    "page_id": "40750b64-1268-8179-959e-d40a350dec7e",
+    "title": "Anthropic, 상장신고서 제출하며 IPO 착수…인공지능 자의식·인류 멸망 위험 경고",
+    "title_en": "Will the real Anthropic please stand up",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-10-28T10:11:08+09:00",
+    "tldr": "Anthropic이 IPO 상장신고서에서 모델의 자의식 형성 및 인류 멸망 가능성 등 파격적인 위험 요소를 공식 명시했다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/10/anthropic-ipo-warns-its-ai-could-blackmail-people-become-sentient-end-humanity",
+      "https://technologyreview.com/2026/10/26/1147672/will-the-real-anthropic-please-stand-up",
+      "https://theverge.com/ai-artificial-intelligence/1018994/anthropic-ipo-ai-data-center-energy-climate-risk"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-28T10:11:08+09:00"
   }
 }
