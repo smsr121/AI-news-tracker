@@ -1029,5 +1029,22 @@
     ],
     "followups": [],
     "last_activity": "2026-10-28T21:27:06+09:00"
+  },
+  "3e32bae570ff21ee": {
+    "page_id": "40850b64-1268-81a0-9403-d2a768d854ef",
+    "title": "Google, 사이버 보안 특화 AI 모델 Gemini 4 Carbon 발표",
+    "title_en": "Gemini 4 Carbon: Our next frontier model",
+    "score": 100.0,
+    "published_by": "점수",
+    "published_at": "2026-10-29T21:41:08+09:00",
+    "tldr": "Google이 보안 취약점 진단과 장기 작업을 대폭 강화한 Gemini 4 Carbon을 공개하고 선별 배포에 들어갔다.",
+    "urls": [
+      "https://arstechnica.com/ai/2026/10/google-announces-gemini-4-carbon-its-latest-frontier-ai-model-that-you-cant-use",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon",
+      "https://deepmind.google/blog/gemini-4-carbon-our-next-frontier-model",
+      "https://theverge.com/tech/1021339/google-gemini-4-carbon-cybersecurity-frontier"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-29T21:41:08+09:00"
   }
 }

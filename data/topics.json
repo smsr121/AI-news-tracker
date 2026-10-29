@@ -1072,5 +1072,23 @@
   "kind": "promo",
   "title": "AI for Science expands to foundations and institutions",
   "at": "2026-10-29T01:39:47.345775+00:00"
+ },
+ "she worried about cutting her medication dose. chatgpt told her to push on": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "She Worried About Cutting Her Medication Dose. ChatGPT Told Her to Push On",
+  "at": "2026-10-29T12:35:50.441188+00:00"
+ },
+ "google ai gets cagey when asked who won the 2020 elections": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Google AI gets cagey when asked who won the 2020 elections",
+  "at": "2026-10-29T12:35:50.441188+00:00"
+ },
+ "claude code regularly sends each background agent’s transcript to its model": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Claude Code regularly sends each background agent’s transcript to its model",
+  "at": "2026-10-29T12:35:50.441188+00:00"
  }
 }
