@@ -1046,5 +1046,33 @@
     ],
     "followups": [],
     "last_activity": "2026-10-29T21:41:08+09:00"
+  },
+  "5a25565ab71a8d06": {
+    "page_id": "40850b64-1268-81ee-8ca8-ed7435165f23",
+    "title": "Mistral, 1조 파라미터 'Mistral Large 4' 가중치 완전 공개",
+    "title_en": "Le Chonk: Built for Coders, Trusted by Defenders.",
+    "score": 67.5,
+    "published_by": "점수",
+    "published_at": "2026-10-30T04:28:45+09:00",
+    "tldr": "Mistral이 1조 파라미터 AI 'Mistral Large 4' 가중치를 공개하고 코딩·보안 성능을 향상했다.",
+    "urls": [
+      "https://mistral.ai/news/mistral-large-4-oss"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-30T04:28:45+09:00"
+  },
+  "c2a9a7959c433b9f": {
+    "page_id": "40850b64-1268-8149-9e8c-d79f84ac6b2a",
+    "title": "New York Times, Cooking 앱에 AI 식재료 대체 기능 추가",
+    "title_en": "New York Times adds more AI features to its Cooking app. Users aren't thrilled",
+    "score": 46.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-30T04:31:28+09:00",
+    "tldr": "New York Times가 Cooking 앱에 AI 재료 대체 기능을 도입했으나 구독자 77%가 부정적인 반응을 보였다.",
+    "urls": [
+      "https://niemanlab.org/2026/10/the-new-york-times-is-adding-more-ai-features-to-its-cooking-app-and-users-arent-thrilled"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-30T04:31:28+09:00"
   }
 }

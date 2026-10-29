@@ -1090,5 +1090,59 @@
   "kind": "product_change",
   "title": "Claude Code regularly sends each background agent’s transcript to its model",
   "at": "2026-10-29T12:35:50.441188+00:00"
+ },
+ "openai's agents talked to each other through the cpu cache": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "OpenAI's agents talked to each other through the CPU Cache",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "the sleep framework: a new way for llms to retain knowledge in continual learning": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "The sleep framework: A new way for LLMs to retain knowledge in continual learning",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "artificial analysis v5 and the benchmarker's dilemma": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Artificial Analysis v5 and the benchmarker's dilemma",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "ai execs may be too out of touch to build for the general public": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "AI execs may be too out of touch to build for the general public",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "new york times adds more ai features to its cooking app. users aren't thrilled": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "New York Times adds more AI features to its Cooking app. Users aren't thrilled",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "how ropes & gray is developing ai for transactional diligence": {
+  "T": 0.0,
+  "kind": "(키워드)",
+  "title": "How Ropes & Gray is developing AI for transactional diligence",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "how we detect frontier model misalignment": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "How we detect frontier model misalignment",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "le chonk: built for coders, trusted by defenders.": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Le Chonk: Built for Coders, Trusted by Defenders.",
+  "at": "2026-10-29T19:28:17.020966+00:00"
+ },
+ "an updated model spec for more capable and beneficial ai": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "An updated Model Spec for more capable and beneficial AI",
+  "at": "2026-10-29T19:28:17.020966+00:00"
  }
 }
