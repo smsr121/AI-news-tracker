@@ -42,6 +42,7 @@
    "https://www.anthropic.com/news/activating-asl3-protections",
    "https://www.anthropic.com/news/advancing-claude-for-education",
    "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+   "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
    "https://www.anthropic.com/news/ai-for-science-program",
    "https://www.anthropic.com/news/alberta-government-claude-cybersecurity",
    "https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist",
@@ -536,8 +537,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-28T01:03:06.799204+00:00",
-  "last_count": 491
+  "last_new_at": "2026-10-29T01:38:51.587456+00:00",
+  "last_count": 492
  },
  "meta-ai": {
   "urls": [
