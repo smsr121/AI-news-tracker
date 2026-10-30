@@ -1074,5 +1074,20 @@
     ],
     "followups": [],
     "last_activity": "2026-10-30T04:31:28+09:00"
+  },
+  "b3879531c686967a": {
+    "page_id": "40950b64-1268-8129-b9a2-d4da5bbbd339",
+    "title": "Google Gemini 4 Carbon, 인공지능 종합 지표 1위 등극",
+    "title_en": "Artificial Analysis v5 and the benchmarker's dilemma",
+    "score": 62.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-30T10:48:51+09:00",
+    "tldr": "Google 새 모델이 지표 1위에 올랐으나, 미공개 상태라 벤치마크 신뢰성 논란이 일고 있다.",
+    "urls": [
+      "https://artificialanalysis.ai/articles/gemini-4-carbon-new-number-1",
+      "https://interconnects.ai/p/artificial-analysis-v5-and-the-benchmarkers"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-30T10:48:51+09:00"
   }
 }
