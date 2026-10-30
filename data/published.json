@@ -1089,5 +1089,33 @@
     ],
     "followups": [],
     "last_activity": "2026-10-30T10:48:51+09:00"
+  },
+  "cfee38c25797a9a1": {
+    "page_id": "40950b64-1268-815d-949b-faa3a336a0ae",
+    "title": "DOOM 맵 메커니즘으로 신경망을 구현한 'doomformer' 공개",
+    "title_en": "Show HN: I Turned DOOM into a Transformer",
+    "score": 46.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-31T04:08:11+09:00",
+    "tldr": "고전 게임 DOOM 내부 메커니즘을 컴파일러로 연결해 오차 없는 신경망 연산을 구현했다.",
+    "urls": [
+      "https://github.com/mottopanikeiku/doomformer"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-31T04:08:11+09:00"
+  },
+  "84abd1857de5dfd9": {
+    "page_id": "40950b64-1268-8199-b56d-fba2185c87ff",
+    "title": "OpenAI, 웹사이트 AI 학습 제어용 공유 robots.txt 신호 수용",
+    "title_en": "Making it easier for websites to express AI training preferences",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-10-31T04:10:27+09:00",
+    "tldr": "OpenAI가 공통 robots.txt 신호를 수용해 웹사이트 운영자가 AI 학습 거부 의사를 쉽게 전달할 수 있게 됐다.",
+    "urls": [
+      "https://openai.com/index/helping-websites-express-ai-training-preferences"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-31T04:10:27+09:00"
   }
 }
