@@ -1132,5 +1132,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-31T10:32:26+09:00"
+  },
+  "e97319d8730a2e80": {
+    "page_id": "40a50b64-1268-81af-9302-d43bc45ad530",
+    "title": "Google Research, LLM의 파괴적 망각 막는 수면 프레임워크 발표",
+    "title_en": "The sleep framework: A new way for LLMs to retain knowledge in continual learning",
+    "score": 58.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-31T20:56:54+09:00",
+    "tldr": "Google Research가 LLM의 파괴적 망각을 방지하고 1,000만 토큰의 지식을 파라미터에 지속 축적하는 수면 프레임워크를 공개했다.",
+    "urls": [
+      "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-31T20:56:54+09:00"
   }
 }
