@@ -1117,5 +1117,20 @@
     ],
     "followups": [],
     "last_activity": "2026-10-31T04:10:27+09:00"
+  },
+  "44da56d320b41406": {
+    "page_id": "40a50b64-1268-8149-af8d-c65470dc4e26",
+    "title": "Drew Breunig, Qwen 가중치로 NES CPU 에뮬레이터 nesformer 구현",
+    "title_en": "Show HN: A working Nintendo in ~1GB of Qwen weights",
+    "score": 61.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-10-31T10:32:26+09:00",
+    "tldr": "학습 없이 신경망 가중치만 계산해 올린 NES CPU로 슈퍼 마리오 브라더스를 실제 구동했다.",
+    "urls": [
+      "https://github.com/dbreunig/nesformer",
+      "https://simonwillison.net/2026/Oct/30/nesformer"
+    ],
+    "followups": [],
+    "last_activity": "2026-10-31T10:32:26+09:00"
   }
 }
