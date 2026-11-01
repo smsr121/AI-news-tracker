@@ -1294,5 +1294,29 @@
   "kind": "other",
   "title": "OpenAI raises less than half of $30B target",
   "at": "2026-10-31T18:22:50.185785+00:00"
+ },
+ "some thing is happening a note from the ai companies": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Some Thing is Happening A note from the AI companies",
+  "at": "2026-11-01T00:51:26.674488+00:00"
+ },
+ "do the math: how we took over chatgpt accounts": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Do the math: How we took over ChatGPT accounts",
+  "at": "2026-11-01T00:51:26.674488+00:00"
+ },
+ "ai startup hacks anthropic, gains access to employee details, internal messages": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI startup hacks Anthropic, gains access to employee details, internal messages",
+  "at": "2026-11-01T00:51:26.674488+00:00"
+ },
+ "malware uses llms to rank victims by how much they're worth": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Malware uses LLMs to rank victims by how much they're worth",
+  "at": "2026-11-01T00:51:26.674488+00:00"
  }
 }
