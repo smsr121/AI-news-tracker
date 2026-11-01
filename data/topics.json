@@ -1336,5 +1336,35 @@
   "kind": "other",
   "title": "Anthropic blocks users for anything touching training larger models",
   "at": "2026-11-01T12:56:44.479485+00:00"
+ },
+ "why anthropic's filing crushed tech stocks": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Why Anthropic's filing crushed tech stocks",
+  "at": "2026-11-01T18:54:08.264911+00:00"
+ },
+ "chatgpt and codex usage limits merging": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "ChatGPT and Codex usage limits merging",
+  "at": "2026-11-01T18:54:08.264911+00:00"
+ },
+ "ai text watermarking and quality loss": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "AI text watermarking and quality loss",
+  "at": "2026-11-01T18:54:08.264911+00:00"
+ },
+ "leaking secrets from air-gap computers by spelling radio signals from ram (2024)": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Leaking Secrets from Air-Gap Computers by Spelling Radio Signals from RAM (2024)",
+  "at": "2026-11-01T18:54:08.264911+00:00"
+ },
+ "the ai cost of javascript frameworks": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "The AI cost of JavaScript frameworks",
+  "at": "2026-11-01T18:54:08.264911+00:00"
  }
 }
