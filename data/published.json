@@ -1146,5 +1146,19 @@
     ],
     "followups": [],
     "last_activity": "2026-10-31T20:56:54+09:00"
+  },
+  "778916995661ca3b": {
+    "page_id": "40b50b64-1268-8128-ab45-cf05c52793f1",
+    "title": "kerlenton, 부트 섹터서 작동하는 초소형 AI 모델 bootgpt 공개",
+    "title_en": "Show HN: A language model that lives in a boot sector",
+    "score": 45.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-01T21:59:19+09:00",
+    "tldr": "개발자가 운영체제 없이 PC 부트 섹터에서 리눅스 부팅 로그를 생성하는 초소형 AI 모델 bootgpt를 공개했다.",
+    "urls": [
+      "https://github.com/kerlenton/bootgpt"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-01T21:59:19+09:00"
   }
 }
