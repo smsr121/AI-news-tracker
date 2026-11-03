@@ -490,6 +490,7 @@
    "https://www.anthropic.com/research/project-vend-2",
    "https://www.anthropic.com/research/prompt-injection-defenses",
    "https://www.anthropic.com/research/property-based-testing",
+   "https://www.anthropic.com/research/provable-inference",
    "https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
    "https://www.anthropic.com/research/reasoning-models-dont-say-think",
    "https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned",
@@ -537,8 +538,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-10-29T01:38:51.587456+00:00",
-  "last_count": 492
+  "last_new_at": "2026-11-03T13:53:34.839739+00:00",
+  "last_count": 493
  },
  "meta-ai": {
   "urls": [
