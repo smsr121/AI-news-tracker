@@ -1402,5 +1402,95 @@
   "kind": "promo",
   "title": "Introducing the Grid Protectors Program",
   "at": "2026-11-02T15:12:30.254560+00:00"
+ },
+ "i am the reason openai is killing unlimited chats": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "I Am the Reason OpenAI Is Killing Unlimited Chats",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "muse ai agent is a commercial surveillance network disguised as an ai assistant": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Muse AI agent is a commercial surveillance network disguised as an AI assistant",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "qodo builds context into ai code review with codex": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Qodo builds context into AI code review with Codex",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "openai appoints dan driscoll as senior counselor for national security modernization": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "ai fan wikis riddled with errors are muddying the waters of games culture": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI fan wikis riddled with errors are muddying the waters of games culture",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "china's first frontier ai export controls: mofcom announcement no. 48": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "China's First Frontier AI Export Controls: Mofcom Announcement No. 48",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "lifeval": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "LifeVal",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "last night an ai agent performed brain surgery on a mouse": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Last night an AI agent performed brain surgery on a mouse",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "scaling git at openai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Scaling Git at OpenAI",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "anthropic's internal ai use, at retail prices, now exceeds its employee pay": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic's internal AI use, at retail prices, now exceeds its employee pay",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "the new york times sues brave web browser for ai scraping and bypassing paywalls": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The New York Times sues Brave web browser for AI scraping and bypassing paywalls",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "rewarding defenders with bigger bug bounties": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Rewarding defenders with bigger bug bounties",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "preparing our next security sprint to harden openai": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Preparing our next security sprint to harden OpenAI",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "claude’s new rules against game cloning won’t stop the ai copying boom": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Claude’s new rules against game cloning won’t stop the AI copying boom",
+  "at": "2026-11-03T03:25:14.236169+00:00"
+ },
+ "astra can read and write weights to improve qwen": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Astra can read and write weights to improve Qwen",
+  "at": "2026-11-03T03:25:14.236169+00:00"
  }
 }
