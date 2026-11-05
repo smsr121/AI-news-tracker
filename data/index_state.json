@@ -453,6 +453,7 @@
    "https://www.anthropic.com/research/introducing-anthropic-science",
    "https://www.anthropic.com/research/introspection",
    "https://www.anthropic.com/research/investigating-unintended-model-actions",
+   "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
    "https://www.anthropic.com/research/labor-market-impacts",
    "https://www.anthropic.com/research/language-models-mostly-know-what-they-know",
    "https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source",
@@ -538,8 +539,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-03T13:53:34.839739+00:00",
-  "last_count": 493
+  "last_new_at": "2026-11-05T02:04:05.044680+00:00",
+  "last_count": 494
  },
  "meta-ai": {
   "urls": [
