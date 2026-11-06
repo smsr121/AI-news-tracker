@@ -1960,5 +1960,59 @@
   "kind": "other",
   "title": "Cuban: Facebook knowingly runs AI deepfake scam ads; docs say $16B fraud revenue",
   "at": "2026-11-06T14:00:56.580866+00:00"
+ },
+ "perplexity launches its own take on ai agents for work": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Perplexity launches its own take on AI agents for work",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "measuring how ai agents handle everyday wet-lab science": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Measuring how AI agents handle everyday wet-lab science",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "major investors are skeptical anthropic ipo can achieve $1.5t valuation": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Major Investors Are Skeptical Anthropic IPO Can Achieve $1.5T Valuation",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "closed ai models dominate the price-performance frontier": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Closed AI models dominate the price-performance frontier",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "nvidia kubernetes engine (nvke)": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Nvidia Kubernetes Engine (NVKE)",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "i struggle to believe that ai r&d is ingenious": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "I struggle to believe that AI R&D is ingenious",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "app store 2026 in numbers: ai, pricing, abandoned apps": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "App Store 2026 in numbers: AI, pricing, abandoned apps",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "partnering with hacktron to find vulnerabilities in openai’s systems": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Partnering with Hacktron to find vulnerabilities in OpenAI’s systems",
+  "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "project eve: claude plays mmorpgs": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Project EVE: Claude plays MMORPGs",
+  "at": "2026-11-06T20:23:34.692175+00:00"
  }
 }

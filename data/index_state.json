@@ -484,6 +484,7 @@
    "https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models",
    "https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream",
    "https://www.anthropic.com/research/probes-catch-sleeper-agents",
+   "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
    "https://www.anthropic.com/research/project-fetch-phase-two",
    "https://www.anthropic.com/research/project-fetch-robot-dog",
    "https://www.anthropic.com/research/project-pilot",
@@ -540,8 +541,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-06T02:06:01.136338+00:00",
-  "last_count": 495
+  "last_new_at": "2026-11-06T20:23:14.121269+00:00",
+  "last_count": 493
  },
  "meta-ai": {
   "urls": [

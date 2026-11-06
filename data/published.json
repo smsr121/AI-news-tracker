@@ -1293,5 +1293,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-06T23:02:09+09:00"
+  },
+  "e2e23a0367960f2a": {
+    "page_id": "41050b64-1268-81af-a2b8-f98a8ea13895",
+    "title": "NVIDIA, 베어메탈 GPU용 'NVIDIA Kubernetes Engine(NVKE)' 프리뷰 공개",
+    "title_en": "Nvidia Kubernetes Engine (NVKE)",
+    "score": 46.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-07T05:32:12+09:00",
+    "tldr": "NVIDIA가 베어메탈 GPU 환경에서 테넌트별 독립 쿠버네티스 클러스터를 생성·관리하는 NVKE 프리뷰를 공개했다.",
+    "urls": [
+      "https://github.com/dsx-ai-factory/nvke"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-07T05:32:12+09:00"
   }
 }
