@@ -1930,5 +1930,35 @@
   "kind": "promo",
   "title": "How scientists use Claude",
   "at": "2026-11-06T02:08:29.228820+00:00"
+ },
+ "show hn: stroq – a local audit of what your coding agent did and why": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Stroq – a local audit of what your coding agent did and why",
+  "at": "2026-11-06T14:00:56.580866+00:00"
+ },
+ "australian universities are creating ai-native graduates": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Australian universities are creating AI-native graduates",
+  "at": "2026-11-06T14:00:56.580866+00:00"
+ },
+ "launch hn: rivet (yc w23) – scale and orchestrate agents on s3": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Launch HN: Rivet (YC W23) – Scale and Orchestrate Agents on S3",
+  "at": "2026-11-06T14:00:56.580866+00:00"
+ },
+ "nasdaq sinks 5% as investors retreat from ai trade after election": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Nasdaq Sinks 5% as Investors Retreat from AI Trade After Election",
+  "at": "2026-11-06T14:00:56.580866+00:00"
+ },
+ "cuban: facebook knowingly runs ai deepfake scam ads; docs say $16b fraud revenue": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Cuban: Facebook knowingly runs AI deepfake scam ads; docs say $16B fraud revenue",
+  "at": "2026-11-06T14:00:56.580866+00:00"
  }
 }

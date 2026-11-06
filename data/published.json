@@ -1279,5 +1279,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-06T11:09:29+09:00"
+  },
+  "24e1aea537d2f659": {
+    "page_id": "41050b64-1268-8147-bfd4-c52248420689",
+    "title": "개발자 agybay_07, AI 에이전트 보안 도구 Stroq 공개",
+    "title_en": "Show HN: Stroq – a local audit of what your coding agent did and why",
+    "score": 45.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-06T23:02:09+09:00",
+    "tldr": "AI 코딩 에이전트의 비밀키 유출과 위험한 명령 실행을 로컬에서 감사하고 차단하는 Stroq이 공개되었다.",
+    "urls": [
+      "https://github.com/AGGIB/Stroq"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-06T23:02:09+09:00"
   }
 }
