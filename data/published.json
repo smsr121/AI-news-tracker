@@ -1251,5 +1251,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-05T23:35:45+09:00"
+  },
+  "1be4fdd8e6ca80f0": {
+    "page_id": "41050b64-1268-81d4-8210-f6d7dd6e5b6d",
+    "title": "OpenAI, Pierre Computer Company 인수 발표",
+    "title_en": "OpenAI to acquire Pierre Computer Company, Inc.",
+    "score": 66.3,
+    "published_by": "점수",
+    "published_at": "2026-11-06T11:08:54+09:00",
+    "tldr": "OpenAI가 Pierre Computer Company를 인수해 Codex의 코드 생성·검토 기능을 확장한다.",
+    "urls": [
+      "https://openai.com/index/openai-to-acquire-pierre"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-06T11:08:54+09:00"
+  },
+  "1750855042e8ceec": {
+    "page_id": "41050b64-1268-81e3-ae5e-f062efec96cc",
+    "title": "Google DeepMind, 영상 AI 'Gemini Omni 1.2 Flash' 정식 출시",
+    "title_en": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-11-06T11:09:29+09:00",
+    "tldr": "구글이 영상 길이를 15초로 늘리고 가격을 30% 낮춘 AI 모델 Gemini Omni 1.2 Flash를 출시했다.",
+    "urls": [
+      "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-06T11:09:29+09:00"
   }
 }

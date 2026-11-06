@@ -442,6 +442,7 @@
    "https://www.anthropic.com/research/how-australia-uses-claude",
    "https://www.anthropic.com/research/how-canada-uses-claude",
    "https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship",
+   "https://www.anthropic.com/research/how-researchers-use-claude",
    "https://www.anthropic.com/research/how-we-contain-claude",
    "https://www.anthropic.com/research/impact-software-development",
    "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
@@ -539,8 +540,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-05T02:04:05.044680+00:00",
-  "last_count": 494
+  "last_new_at": "2026-11-06T02:06:01.136338+00:00",
+  "last_count": 495
  },
  "meta-ai": {
   "urls": [
