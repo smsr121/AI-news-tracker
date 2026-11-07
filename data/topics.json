@@ -2056,5 +2056,23 @@
   "kind": "other",
   "title": "Teaching AI to build scientific models",
   "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "memorilla: latent semantic memory for llms": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Memorilla: Latent Semantic Memory for LLMs",
+  "at": "2026-11-07T12:43:16.920082+00:00"
+ },
+ "ai is dramatically accelerating ai research": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI is dramatically accelerating AI research",
+  "at": "2026-11-07T12:43:16.920082+00:00"
+ },
+ "chatgpt silently passes data between connectors and the bounty wants an id card": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "ChatGPT silently passes data between connectors and the bounty wants an ID card",
+  "at": "2026-11-07T12:43:16.920082+00:00"
  }
 }
