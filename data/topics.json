@@ -2014,5 +2014,47 @@
   "kind": "other",
   "title": "Project EVE: Claude plays MMORPGs",
   "at": "2026-11-06T20:23:34.692175+00:00"
+ },
+ "ai for scientific discovery: how researchers use claude": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "AI for scientific discovery: How researchers use Claude",
+  "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "university libraries are being swarmed by ai bots, putting public access at risk": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "University libraries are being swarmed by AI bots, putting public access at risk",
+  "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "anthropic ipo buyers see valuation as low as $1.1t": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic IPO buyers see valuation as low as $1.1T",
+  "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "perplexity launches ai agents for work": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Perplexity launches AI agents for work",
+  "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "microsoft is winding down oracle deal to rent ai cloud capacity": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Microsoft is winding down Oracle deal to rent AI cloud capacity",
+  "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "the components of agent memory": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The components of agent memory",
+  "at": "2026-11-07T01:46:01.449136+00:00"
+ },
+ "teaching ai to build scientific models": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Teaching AI to build scientific models",
+  "at": "2026-11-07T01:46:01.449136+00:00"
  }
 }
