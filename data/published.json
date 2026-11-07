@@ -1321,5 +1321,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-07T10:46:21+09:00"
+  },
+  "6c7a92be9a6ef007": {
+    "page_id": "41150b64-1268-8186-936e-f8a1eef76fcf",
+    "title": "OpenAI, 모든 기업에 Live API 기반 발신 SIP 전화 기능 공개",
+    "title_en": "Outbound SIP calling is now available to all organizations",
+    "score": 46.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-08T03:39:28+09:00",
+    "tldr": "OpenAI가 모든 조직을 대상으로 Live API를 통한 아웃바운드 SIP 전화 발신 기능을 정식 출시했다.",
+    "urls": [
+      "https://developers.openai.com/api/docs/guides/voice-sip"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-08T03:39:28+09:00"
   }
 }

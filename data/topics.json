@@ -2074,5 +2074,17 @@
   "kind": "other",
   "title": "ChatGPT silently passes data between connectors and the bounty wants an ID card",
   "at": "2026-11-07T12:43:16.920082+00:00"
+ },
+ "outbound sip calling is now available to all organizations": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Outbound SIP calling is now available to all organizations",
+  "at": "2026-11-07T18:36:51.310762+00:00"
+ },
+ "the ai sell-off compared to well-known stock market crashes": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The AI sell-off compared to well-known stock market crashes",
+  "at": "2026-11-07T18:36:51.310762+00:00"
  }
 }
