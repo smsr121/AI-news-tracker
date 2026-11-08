@@ -1335,5 +1335,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-08T03:39:28+09:00"
+  },
+  "b228101c3e9d88f9": {
+    "page_id": "41250b64-1268-81b7-89bc-d9762a157b41",
+    "title": "Video-Rebirth, 14B 경량 AI HyperFlow H3 Flash 공개",
+    "title_en": "Show HN: We compressed a 31B video+audio diffusion model to 14B, 6 steps, INT8",
+    "score": 46.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-08T22:06:32+09:00",
+    "tldr": "31B 동영상 생성 AI를 14B와 6단계로 압축해 일반 GPU에서 실행 가능해졌다.",
+    "urls": [
+      "https://github.com/Video-Rebirth/hyperflow-h3-flash"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-08T22:06:32+09:00"
   }
 }
