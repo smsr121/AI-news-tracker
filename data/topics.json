@@ -2110,5 +2110,29 @@
   "kind": "(키워드)",
   "title": "Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files",
   "at": "2026-11-08T13:05:56.451511+00:00"
+ },
+ "llama-modchip: 284b deepseek on 64gb ram, no gpu": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Llama-modchip: 284B DeepSeek on 64GB RAM, no GPU",
+  "at": "2026-11-09T01:32:29.177523+00:00"
+ },
+ "why i will not be using llms in my coding": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Why I will not be using LLMs in my coding",
+  "at": "2026-11-09T01:32:29.177523+00:00"
+ },
+ "openai raises $11b at a $1.25t valuation": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI raises $11B at a $1.25T valuation",
+  "at": "2026-11-09T01:32:29.177523+00:00"
+ },
+ "nvidia is investigating jensen huang’s relationship with a chinese spy": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Nvidia is investigating Jensen Huang’s relationship with a Chinese spy",
+  "at": "2026-11-09T01:32:29.177523+00:00"
  }
 }

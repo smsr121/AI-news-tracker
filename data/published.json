@@ -1349,5 +1349,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-08T22:06:32+09:00"
+  },
+  "55858f2b4ca73bde": {
+    "page_id": "41350b64-1268-81b1-8da3-c0456fbc0bb0",
+    "title": "llama-modchip, 64GB RAM PC에서 284B AI 모델 구동 지원",
+    "title_en": "Llama-modchip: 284B DeepSeek on 64GB RAM, no GPU",
+    "score": 47.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-09T10:33:51+09:00",
+    "tldr": "GPU 없이 64GB 램 환경에서 284B 대형 AI 모델을 돌리는 CPU 최적화 도구가 공개됐다.",
+    "urls": [
+      "https://github.com/synchopate/llama-modchip"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-09T10:33:51+09:00"
   }
 }
