@@ -1363,5 +1363,36 @@
     ],
     "followups": [],
     "last_activity": "2026-11-09T10:33:51+09:00"
+  },
+  "9fbaf812b26d34ed": {
+    "page_id": "41450b64-1268-8160-b3a7-ebf04354bfa4",
+    "title": "Anthropic, 고난도 기술 작업용 Claude Fable 5.2·Mythos 5.2 출시",
+    "title_en": "Claude Fable 5.2 and Mythos 5.2",
+    "score": 72.3,
+    "published_by": "점수",
+    "published_at": "2026-11-10T13:09:15+09:00",
+    "tldr": "Anthropic이 고난도 기술 작업을 위한 모델 2종을 출시하고 가격을 낮췄다.",
+    "urls": [
+      "https://anthropic.com/claude-fable-and-mythos-5-2",
+      "https://oneusefulthing.org/p/fable-52-and-jagged-agi",
+      "https://techcrunch.com/2026/11/09/anthropic-releases-new-mythos-and-fable-models-amid-rsi-concerns",
+      "https://theverge.com/ai-artificial-intelligence/1030005/anthropic-claude-fable-mythos-5-2"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-10T13:09:15+09:00"
+  },
+  "3b0d1dcb5cae97f7": {
+    "page_id": "41450b64-1268-8121-8a08-c8aa491aa364",
+    "title": "ChatGPT Desktop, 사용자 SSH 에이전트를 원격 머신에 자동 전달",
+    "title_en": "ChatGPT Desktop forwards your SSH agent to remote machines",
+    "score": 47.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-10T13:09:58+09:00",
+    "tldr": "ChatGPT Desktop이 로컬 SSH 에이전트를 원격 머신으로 자동 포워딩하여 권한 남용 보안 위험이 제기됐다.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=50422628"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-10T13:09:58+09:00"
   }
 }

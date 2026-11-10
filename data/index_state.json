@@ -369,6 +369,7 @@
    "https://www.anthropic.com/research/claude-code-expertise",
    "https://www.anthropic.com/research/claude-code-sandboxing",
    "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
+   "https://www.anthropic.com/research/claude-electronics-design",
    "https://www.anthropic.com/research/claude-personal-guidance",
    "https://www.anthropic.com/research/claude-plays-robotics",
    "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
@@ -543,8 +544,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-07T01:43:11.424077+00:00",
-  "last_count": 495
+  "last_new_at": "2026-11-10T03:59:57.317275+00:00",
+  "last_count": 496
  },
  "meta-ai": {
   "urls": [

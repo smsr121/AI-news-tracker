@@ -2164,5 +2164,95 @@
   "kind": "other",
   "title": "I'm not convinced the AI bubble exists",
   "at": "2026-11-09T15:41:55.054870+00:00"
+ },
+ "how i'm fighting the ai brain fry": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How I'm fighting the AI brain fry",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "asahi linux drops mit, goes full gpl after ai used to steal unreleased code": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Asahi Linux Drops MIT, Goes Full GPL After AI Used to Steal Unreleased Code",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "apple capped engineers at a $200 daily ai budget": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Apple capped engineers at a $200 daily AI budget",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "next-concept modeling: fast, parallel coarse-to-fine text generation": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "coderabbit scales agentic software development and ships 20x more": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "CodeRabbit scales agentic software development and ships 20x more",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "kuken industries searches 70 years of drawings in minutes": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Kuken Industries searches 70 years of drawings in minutes",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "chatgpt desktop forwards your ssh agent to remote machines": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "ChatGPT Desktop forwards your SSH agent to remote machines",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "6 hours of youtube and 85 handtyped pages of notes on llm inference – start here": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "6 Hours of YouTube and 85 handtyped pages of notes on LLM Inference – Start here",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "control room: a central system to track and stop model workloads across our research infrastructure": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Control Room: A central system to track and stop model workloads across our research infrastructure",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "jensen huang hired a pr firm known for handling sex scandals last year": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Jensen Huang Hired a PR Firm Known for Handling Sex Scandals Last Year",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "google gemini routes personal drive files and emails to human annotators": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Google Gemini routes personal Drive files and emails to human annotators",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "claude fable 5.2 and mythos 5.2": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Claude Fable 5.2 and Mythos 5.2",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "chatgpt enterprise now available in aws marketplace": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "ChatGPT Enterprise now available in AWS Marketplace",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "claude fable 5.2 scores 65 on artificial analysis, highest so far": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Claude Fable 5.2 scores 65 on Artificial Analysis, highest so far",
+  "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "claude can design electronic prototypes from start to finish": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Claude can design electronic prototypes from start to finish",
+  "at": "2026-11-10T04:04:37.661343+00:00"
  }
 }
