@@ -1394,5 +1394,47 @@
     ],
     "followups": [],
     "last_activity": "2026-11-10T13:09:58+09:00"
+  },
+  "a847d1340755ee53": {
+    "page_id": "41450b64-1268-81e3-b628-efa7fd931770",
+    "title": "Google Gemini, 개인 Drive·Gmail 데이터를 사람 검수자에게 전달",
+    "title_en": "Google Gemini routes personal Drive files and emails to human annotators",
+    "score": 48.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-10T23:36:59+09:00",
+    "tldr": "Google Gemini에 연결된 개인 Drive·Gmail 파일이 사람 검수자에게 전달될 수 있다는 사실이 확인됐다.",
+    "urls": [
+      "https://github.com/thisisme6598/gemini_files"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-10T23:36:59+09:00"
+  },
+  "a7b39cb0698327aa": {
+    "page_id": "41450b64-1268-8174-951c-f24ca26f3311",
+    "title": "Google, 8세대 TPU 신형 'TPU 8tx'·'TPU 8i Max' 공개",
+    "title_en": "TPU 8tx and TPU 8i Max",
+    "score": 47.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-10T23:37:23+09:00",
+    "tldr": "Google이 데이터 보안과 대용량 문맥 처리에 특화된 8세대 TPU 신형 2종을 발표했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-10T23:37:23+09:00"
+  },
+  "caa9073cefb43725": {
+    "page_id": "41450b64-1268-8120-9352-d08c6f9e3fc6",
+    "title": "OpenAI, AWS Marketplace에 ChatGPT Enterprise 출시",
+    "title_en": "ChatGPT Enterprise now available in AWS Marketplace",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-11-10T23:37:37+09:00",
+    "tldr": "OpenAI가 ChatGPT Enterprise를 AWS Marketplace에 출시해 기업의 구매 및 청구 절차를 간소화했다.",
+    "urls": [
+      "https://openai.com/index/chatgpt-enterprise-aws-marketplace"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-10T23:37:37+09:00"
   }
 }

@@ -2254,5 +2254,53 @@
   "kind": "product_change",
   "title": "Claude can design electronic prototypes from start to finish",
   "at": "2026-11-10T04:04:37.661343+00:00"
+ },
+ "toyblocks: a controlled world for robot learning and evaluation": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "ToyBlocks: A controlled world for robot learning and evaluation",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "wearable device makers are using brain data to train ai without telling users": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Wearable device makers are using brain data to train AI without telling users",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "tpu 8tx and tpu 8i max": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "TPU 8tx and TPU 8i Max",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "a year after the 100% ai mandate nobody understands our code": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "A year after the 100% AI mandate nobody understands our code",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "closing the ai guidance gap in education": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Closing the AI guidance gap in education",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "helping caregivers use ai in everyday life": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Helping caregivers use AI in everyday life",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "introducing alphaproof code: a breakthrough in verifying complex software at depth": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
+  "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "anthropic launches roadshow for proposed initial public offering": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Anthropic launches roadshow for proposed initial public offering",
+  "at": "2026-11-10T14:36:31.666574+00:00"
  }
 }
