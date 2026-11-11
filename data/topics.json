@@ -2410,5 +2410,41 @@
   "kind": "(키워드)",
   "title": "ChatGPT Plus for veterans and servicemembers",
   "at": "2026-11-11T13:56:58.276277+00:00"
+ },
+ "ai users have workdays up to 90 min longer than non-users": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI Users have workdays up to 90 min longer than non-users",
+  "at": "2026-11-11T21:09:18.909105+00:00"
+ },
+ "jiostar’s chief architect on ai discovery at 500m-user scale": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "JioStar’s chief architect on AI discovery at 500M-user scale",
+  "at": "2026-11-11T21:09:18.909105+00:00"
+ },
+ "ai is becoming an information gateway. audiences still don’t want it making news": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI is becoming an information gateway. Audiences still don’t want it making news",
+  "at": "2026-11-11T21:09:18.909105+00:00"
+ },
+ "llms play zachtronics' tis-100": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "LLMs Play Zachtronics' TIS-100",
+  "at": "2026-11-11T21:09:18.909105+00:00"
+ },
+ "google swe points 48 ai agents at nasa lidar, finds unmapped maya pyramid in 72h": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Google SWE points 48 AI agents at NASA Lidar, finds unmapped Maya pyramid in 72h",
+  "at": "2026-11-11T21:09:18.909105+00:00"
+ },
+ "alphagenome 2: deciphering how cells read dna to better understand disease": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
+  "at": "2026-11-11T21:09:18.909105+00:00"
  }
 }
