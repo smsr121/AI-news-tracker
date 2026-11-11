@@ -1436,5 +1436,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-10T23:37:37+09:00"
+  },
+  "991ad48e8559b2fe": {
+    "page_id": "41550b64-1268-81c7-8d53-ed01670f78ba",
+    "title": "OpenAI, 기업 정보 관리 기능 ‘Businesses in ChatGPT’ 공개",
+    "title_en": "Introducing Businesses in ChatGPT",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-11-11T10:48:30+09:00",
+    "tldr": "OpenAI가 ChatGPT 내 기업 정보 관리와 분석 기능을 공개해 비즈니스 연결을 지원한다.",
+    "urls": [
+      "https://openai.com/index/introducing-businesses-chatgpt"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-11T10:48:30+09:00"
   }
 }

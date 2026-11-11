@@ -2302,5 +2302,77 @@
   "kind": "promo",
   "title": "Anthropic launches roadshow for proposed initial public offering",
   "at": "2026-11-10T14:36:31.666574+00:00"
+ },
+ "nvidia expands open source commitment with openshell donation and new ai infrastructure": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "NVIDIA Expands Open Source Commitment With OpenShell Donation and New AI Infrastructure",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "gemini robotics 2.5 accelerates real-world general dexterity": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Gemini Robotics 2.5 accelerates real-world general dexterity",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "coreweave bond yield tops 16% as ai credit stress rises": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "CoreWeave bond yield tops 16% as AI credit stress rises",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "work at the frontier: ai’s effect on freelance work": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Work at the Frontier: AI’s effect on freelance work",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "fireworks ai security breach impacts notion and their customers": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Fireworks AI security breach impacts Notion and their customers",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "introducing businesses in chatgpt": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Introducing Businesses in ChatGPT",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "ai usage generates a fragile codebase": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI usage generates a fragile codebase",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "meet the sad wives of ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Meet the Sad Wives of AI",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "ring, known for its doorbell cameras, launches a home security drone and an enterprise security robot": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Ring, known for its doorbell cameras, launches a home security drone and an enterprise security robot",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "google releases gemini 4 carbon with agent ‘swarm’ feature": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Google releases Gemini 4 Carbon with agent ‘swarm’ feature",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "gemini 4 carbon is now available": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Gemini 4 Carbon is now available",
+  "at": "2026-11-11T01:47:29.987880+00:00"
+ },
+ "gilbert + tobin rethinks the business of law with ai": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Gilbert + Tobin rethinks the business of law with AI",
+  "at": "2026-11-11T01:47:29.987880+00:00"
  }
 }
