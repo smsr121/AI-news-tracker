@@ -1450,5 +1450,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-11T10:48:30+09:00"
+  },
+  "a4978faa7e166cdb": {
+    "page_id": "41550b64-1268-8124-818c-e90f4f3d0c60",
+    "title": "Google Chrome 등 브라우저 팀, AI용 'Modern Web Guidance' 공개",
+    "title_en": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+    "score": 48.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-11T22:58:50+09:00",
+    "tldr": "AI 코딩 에이전트가 옛날 자바스크립트 대신 최신 웹 표준 기능을 쓰도록 돕는 도구가 공개됐다.",
+    "urls": [
+      "https://github.com/GoogleChrome/modern-web-guidance"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-11T22:58:50+09:00"
+  },
+  "55cb0588b3e8436e": {
+    "page_id": "41550b64-1268-81ee-9d45-e4acd8929771",
+    "title": "Google DeepMind, 프론티어 AI 모델 'Gemini 4 Carbon' 공개",
+    "title_en": "Gemini 4 Carbon is now available",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-11-11T22:59:43+09:00",
+    "tldr": "Google DeepMind가 고급 사이버 보안 및 에이전트 작업에 특화된 프론티어 AI 모델 'Gemini 4 Carbon'을 출시했다.",
+    "urls": [
+      "https://deepmind.google/blog/gemini-4-carbon-is-now-available"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-11T22:59:43+09:00"
   }
 }
