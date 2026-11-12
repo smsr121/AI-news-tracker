@@ -2488,5 +2488,35 @@
   "kind": "other",
   "title": "Nvidia is reportedly preparing to fire Jensen Huang",
   "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "anthropic's ipo roadshow video": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic's IPO roadshow video",
+  "at": "2026-11-12T14:54:05.991214+00:00"
+ },
+ "huawei releases macaq, its internal quantizer for local inference": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Huawei releases MACaQ, its internal quantizer for local inference",
+  "at": "2026-11-12T14:54:05.991214+00:00"
+ },
+ "supporting research on ai and children’s safety": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Supporting research on AI and children’s safety",
+  "at": "2026-11-12T14:54:05.991214+00:00"
+ },
+ "holiday extras is rethinking what it can build with codex": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Holiday Extras is rethinking what it can build with Codex",
+  "at": "2026-11-12T14:54:05.991214+00:00"
+ },
+ "nvidia announces ceo transition": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "NVIDIA Announces CEO Transition",
+  "at": "2026-11-12T14:54:05.991214+00:00"
  }
 }

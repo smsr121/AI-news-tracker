@@ -1507,5 +1507,35 @@
     ],
     "followups": [],
     "last_activity": "2026-11-12T11:50:39+09:00"
+  },
+  "cbd7d968d7a9a1e5": {
+    "page_id": "41650b64-1268-81b5-9d63-f53e399bd1da",
+    "title": "NVIDIA CEO Jensen Huang, 스파이·사내 불륜 스캔들 속에 즉시 사임",
+    "title_en": "NVIDIA Announces CEO Transition",
+    "score": 70.9,
+    "published_by": "점수",
+    "published_at": "2026-11-12T23:55:01+09:00",
+    "tldr": "NVIDIA 공동 창업자 Jensen Huang이 간첩 의혹 및 부하 직원과의 불륜으로 즉시 사임하고 Colette Kress CFO가 임시 CEO를 맡는다.",
+    "urls": [
+      "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "https://theverge.com/ai-artificial-intelligence/1031689/jensen-huang-nvidia-ceo-resigns",
+      "https://wired.com/story/nvidia-ceo-jensen-huang-steps-down"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-12T23:55:01+09:00"
+  },
+  "d0e5cfeb79c6e585": {
+    "page_id": "41650b64-1268-816f-bb06-dac532a9a33f",
+    "title": "Huawei, 사내 다중모달 양자화 도구 MACaQ 오픈소스로 공개",
+    "title_en": "Huawei releases MACaQ, its internal quantizer for local inference",
+    "score": 45.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-12T23:55:43+09:00",
+    "tldr": "Huawei가 사내 경량화 도구 MACaQ를 공개해 텍스트·영상·음성 모델의 로컬 추론 속도와 품질을 크게 개선했다.",
+    "urls": [
+      "https://github.com/huawei-csl/MACaQ"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-12T23:55:43+09:00"
   }
 }
