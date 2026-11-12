@@ -1478,5 +1478,34 @@
     ],
     "followups": [],
     "last_activity": "2026-11-11T22:59:43+09:00"
+  },
+  "02bfed5e7aa817ea": {
+    "page_id": "41650b64-1268-81ac-9bfd-ea9c28865177",
+    "title": "Google, 다중모달 분류 전용 ‘Gemini Decisions API’ 출시",
+    "title_en": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+    "score": 73.6,
+    "published_by": "점수",
+    "published_at": "2026-11-12T11:46:50+09:00",
+    "tldr": "Google이 미디어 데이터를 250ms 내로 분류·판단하는 Gemini Decisions API를 출시했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api",
+      "https://simonwillison.net/2026/Nov/11/gemini-decisions-api"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-12T11:46:50+09:00"
+  },
+  "359bb99c45677a93": {
+    "page_id": "41650b64-1268-8119-b97e-d1cd3436d19d",
+    "title": "코딩 에이전트가 직접 붓질하고 애니메이션 그리는 2D 앱 Klad 공개",
+    "title_en": "Show HN: Klad, a paint app your coding agent can drive (source-available)",
+    "score": 45.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-12T11:50:39+09:00",
+    "tldr": "AI가 픽셀을 통째로 생성하는 대신 코딩 에이전트가 붓자국 단위로 그려 사람과 실시간 수정을 나누는 Klad가 공개됐다.",
+    "urls": [
+      "https://github.com/klad-app/klad"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-12T11:50:39+09:00"
   }
 }

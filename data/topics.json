@@ -2446,5 +2446,47 @@
   "kind": "new_release",
   "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
   "at": "2026-11-11T21:09:18.909105+00:00"
+ },
+ "my ai agents found an unmapped maya site?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "My AI agents found an unmapped Maya site?",
+  "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "show hn: klad, a paint app your coding agent can drive (source-available)": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Klad, a paint app your coding agent can drive (source-available)",
+  "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "ai, activity, and outcomes in software engineering": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI, activity, and outcomes in software engineering",
+  "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "gemini decisions api: fast, calibrated multimodal decisions": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+  "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "retirement savings are fueling the ai bubble": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Retirement Savings Are Fueling the AI Bubble",
+  "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "united airlines bans ai agents from booking flights on behalf of travelers": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "United Airlines bans AI agents from booking flights on behalf of travelers",
+  "at": "2026-11-12T02:46:09.036846+00:00"
+ },
+ "nvidia is reportedly preparing to fire jensen huang": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Nvidia is reportedly preparing to fire Jensen Huang",
+  "at": "2026-11-12T02:46:09.036846+00:00"
  }
 }
