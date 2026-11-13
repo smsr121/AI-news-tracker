@@ -2602,5 +2602,65 @@
   "kind": "promo",
   "title": "How Amplitude ships product improvements in 1–2 days with OpenAI",
   "at": "2026-11-13T02:30:45.962496+00:00"
+ },
+ "opening the datasets behind our ai weather models": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Opening the datasets behind our AI weather models",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "timenet: open-source data infrastructure for temporal foundation models": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "TimeNet: Open-source data infrastructure for Temporal Foundation Models",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "show hn: agentrun – open-source, self-improving managed agents": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: AgentRun – open-source, Self-improving Managed Agents",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "ai is turning apple's app review process into a nightmare for synth developers": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI is turning Apple's app review process into a nightmare for synth developers",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "foundation models framework": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Foundation Models framework",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "chinese frontier ai models carry the fingerprint of export-controlled gpus": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Chinese frontier AI models carry the fingerprint of export-controlled GPUs",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "edge0-145b: frontier ai capabilities on your own computer": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Edge0-145B: Frontier AI Capabilities on Your Own Computer",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "why you should expect an ai crash": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Why You Should Expect an AI Crash",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "chicago schools to google – we'd rather lose search than be forced to accept ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Chicago schools to Google – we'd rather lose Search than be forced to accept AI",
+  "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "elevated errors on claude.ai, claude code, and platform.claude.com": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
+  "at": "2026-11-13T14:18:16.568012+00:00"
  }
 }

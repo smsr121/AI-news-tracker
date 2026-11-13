@@ -1598,5 +1598,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-13T11:42:37+09:00"
+  },
+  "1c5e170b0f37ff95": {
+    "page_id": "41750b64-1268-81a5-84f7-c01e541af82d",
+    "title": "애플, 외부 AI 연동 확장한 Foundation Models framework 발표",
+    "title_en": "Foundation Models framework",
+    "score": 46.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-13T23:19:14+09:00",
+    "tldr": "애플이 서드파티 AI 모델 연결과 동적 프로필 전환을 지원하는 앱 개발용 Swift API 프레임워크를 공개했다.",
+    "urls": [
+      "https://developer.apple.com/foundation-models-framework"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-13T23:19:14+09:00"
+  },
+  "4e10e32134f86500": {
+    "page_id": "41750b64-1268-8161-a936-eccc14b893d8",
+    "title": "Edge0, 노트북 구동 가능한 145B 온디바이스 AI 모델 공개",
+    "title_en": "Edge0-145B: Frontier AI Capabilities on Your Own Computer",
+    "score": 44.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-13T23:20:58+09:00",
+    "tldr": "노트북에서 돌아가는 145B 오픈 모델이 나와 클라우드 비용 없이 프론티어급 AI를 쓰게 됐다.",
+    "urls": [
+      "https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-13T23:20:58+09:00"
   }
 }
