@@ -1537,5 +1537,66 @@
     ],
     "followups": [],
     "last_activity": "2026-11-12T23:55:43+09:00"
+  },
+  "5b69826eead48a96": {
+    "page_id": "41750b64-1268-81e9-b6e9-d8eb2b540525",
+    "title": "Google DeepMind, 에이전트 작업용 AI 모델 Gemini 4 Hydrogen 공개",
+    "title_en": "Introducing Gemini 4 Hydrogen",
+    "score": 78.6,
+    "published_by": "점수",
+    "published_at": "2026-11-13T11:33:13+09:00",
+    "tldr": "Google 이 빠른 실행과 높은 비용 효율을 갖춘 Gemini 4 Hydrogen 모델과 자동 전환 기능을 공개했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen",
+      "https://deepmind.google/blog/introducing-gemini-4-hydrogen"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-13T11:33:13+09:00"
+  },
+  "d7414ba9c6092537": {
+    "page_id": "41750b64-1268-817a-aa0d-e9a5806bc567",
+    "title": "Anthropic, 나스닥 IPO 로드쇼 개시… 멀티칩 기술과 실적 공개",
+    "title_en": "Anthropic's IPO roadshow video",
+    "score": 61.7,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-11-13T11:33:36+09:00",
+    "tldr": "Anthropic이 나스닥 IPO를 추진하며 멀티칩 구동 기술과 170억 달러 분기 매출 등 핵심 정보를 처음 공개했다.",
+    "urls": [
+      "https://ipo.anthropic.com/us",
+      "https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-13T11:33:36+09:00"
+  },
+  "f3fc54cd1d78c100": {
+    "page_id": "41750b64-1268-81af-a772-ec2839d42d41",
+    "title": "OpenAI와 Upwork, AI가 프리랜서 시장에 미치는 영향 분석 논문 발표",
+    "title_en": "Work at the Frontier: AI’s effect on freelance work",
+    "score": 57.5,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-11-13T11:36:53+09:00",
+    "tldr": "ChatGPT 활용이 높은 업무는 프리랜서 수요가 줄었지만, AI 관련 프로젝트의 예산과 작업 시간은 크게 늘었다.",
+    "urls": [
+      "https://arxiv.org/abs/2611.14708v1",
+      "https://openai.com/index/ai-effect-on-freelance-work"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-13T11:36:53+09:00"
+  },
+  "341363dd4020e2e5": {
+    "page_id": "41750b64-1268-8198-abd9-e133603c069d",
+    "title": "Google, 검색과 AI 서비스에 `Gemini 4 Hydrogen` 모델 도입",
+    "title_en": "Google’s latest Search upgrade promises better answers to your most complicated questions",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-11-13T11:42:37+09:00",
+    "tldr": "Google이 속도와 연쇄 추론 능력을 강화한 `Gemini 4 Hydrogen`을 발표하고 검색 기본 모델로 탑재했다.",
+    "urls": [
+      "https://simonwillison.net/2026/Nov/12/llm-gemini",
+      "https://techcrunch.com/2026/11/12/googles-latest-search-upgrade-promises-better-answers-to-your-most-complicated-questions",
+      "https://theverge.com/ai-artificial-intelligence/1032505/google-search-ai-mode-gemini-4-hydrogen"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-13T11:42:37+09:00"
   }
 }
