@@ -2662,5 +2662,29 @@
   "kind": "other",
   "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
   "at": "2026-11-13T14:18:16.568012+00:00"
+ },
+ "shield helps technicians hand off legacy portal work with openai": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Shield helps technicians hand off legacy portal work with OpenAI",
+  "at": "2026-11-14T02:08:36.307571+00:00"
+ },
+ "chatgpt’s new wallet lets ai agents shop and check out for you": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "ChatGPT’s new Wallet lets AI agents shop and check out for you",
+  "at": "2026-11-14T02:08:36.307571+00:00"
+ },
+ "ai unlocks gödel's notebooks, said to contain hundreds of proved theorems": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI unlocks Gödel's notebooks, said to contain hundreds of proved theorems",
+  "at": "2026-11-14T02:08:36.307571+00:00"
+ },
+ "building strong safety evaluations": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Building strong safety evaluations",
+  "at": "2026-11-14T02:08:36.307571+00:00"
  }
 }

@@ -1626,5 +1626,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-13T23:20:58+09:00"
+  },
+  "9f652a2c4d20a371": {
+    "page_id": "41850b64-1268-81e2-b6e5-e8364984af24",
+    "title": "Parcha-ai, 자가 학습형 에이전트 관리 플랫폼 AgentRun 공개",
+    "title_en": "Show HN: AgentRun – open-source, Self-improving Managed Agents",
+    "score": 43.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-14T11:11:25+09:00",
+    "tldr": "Parcha-ai가 반복 작업을 학습해 토큰 비용을 줄이는 오픈소스 에이전트 플랫폼 AgentRun을 공개했다.",
+    "urls": [
+      "https://github.com/Parcha-ai/agentrun/blob/main/README.md"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-14T11:11:25+09:00"
   }
 }
