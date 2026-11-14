@@ -1654,5 +1654,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-14T22:23:29+09:00"
+  },
+  "60e5719ddad5001d": {
+    "page_id": "41850b64-1268-81bf-8904-d7945d81b55d",
+    "title": "Anthropic, 병렬 AI 워커 운용하는 Claude Code Projects 공개",
+    "title_en": "Anthropic upgrades Claude Code Projects to run parallel AI workers",
+    "score": 46.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-15T04:01:41+09:00",
+    "tldr": "Anthropic이 병렬 AI 워커를 운용하는 Claude Code Projects를 공개해 복잡한 개발 작업을 자동화했다.",
+    "urls": [
+      "https://claude.com/resources/articles/projects-redesigned"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-15T04:01:41+09:00"
+  },
+  "872249f13200d862": {
+    "page_id": "41850b64-1268-81e2-b5ad-d9478de5270b",
+    "title": "Baseten, DeepSeek-V4.1-Flash 추론 엔진 공개",
+    "title_en": "DeepSeek Ultrafast",
+    "score": 44.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-15T04:07:05+09:00",
+    "tldr": "초당 최대 2,060개 토큰을 처리하는 고속 추론 오픈소스 엔진이 공개됐다.",
+    "urls": [
+      "https://github.com/basetenlabs/deepseek-ultrafast"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-15T04:07:05+09:00"
   }
 }

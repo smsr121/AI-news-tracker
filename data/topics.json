@@ -2734,5 +2734,23 @@
   "kind": "(키워드)",
   "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
   "at": "2026-11-14T13:20:42.692009+00:00"
+ },
+ "jensen huang and the end of the founder fairy tale": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Jensen Huang and the End of the Founder Fairy Tale",
+  "at": "2026-11-14T19:01:05.397566+00:00"
+ },
+ "deepseek ultrafast": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "DeepSeek Ultrafast",
+  "at": "2026-11-14T19:01:05.397566+00:00"
+ },
+ "anthropic upgrades claude code projects to run parallel ai workers": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Anthropic upgrades Claude Code Projects to run parallel AI workers",
+  "at": "2026-11-14T19:01:05.397566+00:00"
  }
 }
