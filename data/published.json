@@ -1640,5 +1640,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-14T11:11:25+09:00"
+  },
+  "e21547ba4ae860cc": {
+    "page_id": "41850b64-1268-8136-9d1d-cbcd6a2fdc57",
+    "title": "Perplexity, 디사이더 모델 'Perplexity Decider v1.3' 공개",
+    "title_en": "Perplexity Decider v1.3: Training, eval, and use cases",
+    "score": 45.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-14T22:23:29+09:00",
+    "tldr": "Perplexity가 디사이더 모델 v1.3을 공개한 가운데 경량화 모델의 성능과 필요성을 둘러싼 논의가 이어지고 있다.",
+    "urls": [
+      "https://perplexity.ai/hub/blog/perplexity-decider"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-14T22:23:29+09:00"
   }
 }
