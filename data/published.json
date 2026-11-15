@@ -1696,5 +1696,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-15T10:41:53+09:00"
+  },
+  "34de9d80d81453d3": {
+    "page_id": "41950b64-1268-81ab-88bd-fcf8cccb4f7e",
+    "title": "Vaibhaav Tiwari, DeepSeek V3를 190줄의 pure JAX 코드로 구현",
+    "title_en": "Show HN: DeepSeek V3 in ~200 lines of pure Jax",
+    "score": 47.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-15T22:50:36+09:00",
+    "tldr": "개발자 Vaibhaav Tiwari가 **DeepSeek V3** 핵심 구조를 190줄의 `JAX` 코드로 재구현하고 맥북 학습 예제를 공개했다.",
+    "urls": [
+      "https://github.com/Vaibhaav-Tiwari/deepseek-v3-jax"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-15T22:50:36+09:00"
   }
 }
