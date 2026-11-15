@@ -1682,5 +1682,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-15T04:07:05+09:00"
+  },
+  "af7f8d8cd3854a59": {
+    "page_id": "41950b64-1268-8178-99aa-c6f4e71cb9d6",
+    "title": "개발자 paul-nameless, 에이전트 전용 브라우저 Agweb 공개",
+    "title_en": "Show HN: Agweb – a browser for agents that stays out of your way",
+    "score": 45.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-15T10:41:53+09:00",
+    "tldr": "포커스를 뺏지 않고 다중 AI 에이전트를 실시간 감시하는 경량 브라우저 Agweb이 공개됐다.",
+    "urls": [
+      "https://github.com/paul-nameless/agweb"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-15T10:41:53+09:00"
   }
 }

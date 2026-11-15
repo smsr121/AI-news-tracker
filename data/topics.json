@@ -2752,5 +2752,29 @@
   "kind": "product_change",
   "title": "Anthropic upgrades Claude Code Projects to run parallel AI workers",
   "at": "2026-11-14T19:01:05.397566+00:00"
+ },
+ "generative ai uses more energy on non-english text": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Generative AI uses more energy on non-English text",
+  "at": "2026-11-15T01:36:45.104336+00:00"
+ },
+ "llama.cpp v1.0.0 : a stronger foundation for the local ai ecosystem": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
+  "at": "2026-11-15T01:36:45.104336+00:00"
+ },
+ "show hn: agweb – a browser for agents that stays out of your way": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Agweb – a browser for agents that stays out of your way",
+  "at": "2026-11-15T01:36:45.104336+00:00"
+ },
+ "serving glm-5.3 at 607.8 tok/s across two nvidia dgx stations with vllm": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Serving GLM-5.3 at 607.8 tok/s across two Nvidia DGX stations with vLLM",
+  "at": "2026-11-15T01:36:45.104336+00:00"
  }
 }
