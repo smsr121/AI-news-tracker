@@ -388,6 +388,7 @@
    "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback",
    "https://www.anthropic.com/research/constitutional-classifiers",
    "https://www.anthropic.com/research/contextual-retrieval",
+   "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
    "https://www.anthropic.com/research/critical-infrastructure-defense",
    "https://www.anthropic.com/research/crosscoder-model-diffing",
    "https://www.anthropic.com/research/cyber-competitions",
@@ -546,8 +547,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-14T02:04:19.650235+00:00",
-  "last_count": 498
+  "last_new_at": "2026-11-16T15:17:22.162167+00:00",
+  "last_count": 499
  },
  "meta-ai": {
   "urls": [
