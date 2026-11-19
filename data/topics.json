@@ -3118,5 +3118,35 @@
   "kind": "(키워드)",
   "title": "Claude Fable 5.2 solves two open problems in the physics of black holes",
   "at": "2026-11-19T03:04:14.139353+00:00"
+ },
+ "when ai knows more than it can offer": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "When AI Knows More Than It Can Offer",
+  "at": "2026-11-19T15:30:11.122660+00:00"
+ },
+ "put gemini to work for you": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Put Gemini to work for you",
+  "at": "2026-11-19T15:30:11.122660+00:00"
+ },
+ "\"anthropic is not a safe ai company\" – coalition challenges anthropic safety": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "\"Anthropic Is Not a Safe AI Company\" – Coalition Challenges Anthropic Safety",
+  "at": "2026-11-19T15:30:11.122660+00:00"
+ },
+ "llm assisted reverse engineering": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "LLM assisted reverse engineering",
+  "at": "2026-11-19T15:30:11.122660+00:00"
+ },
+ "gemini 4 neon looks like an opus 5.5 competitor": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Gemini 4 Neon looks like an Opus 5.5 competitor",
+  "at": "2026-11-19T15:30:11.122660+00:00"
  }
 }
