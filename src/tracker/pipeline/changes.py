@@ -45,6 +45,10 @@ def _system_prompt():
         "            새로 생긴 기능이라 전 상태가 없으면 \"없음\".",
         "            원문만으로 알 수 없으면 빈 문자열. 추측해서 적지 않는다.",
         '  "after" — 변경 **후** 상태. 25자 이내. 같은 기준으로.',
+        '  "detail" — 무엇이 어떻게 바뀌었는지 2~3문장. **이전에는 어땠는지부터 쓴다.**',
+        "            \"이전에는 ~했다. 이제는 ~한다.\" 꼴로 대비가 드러나게.",
+        "            마지막 문장에 이것이 쓰는 사람에게 무슨 뜻인지 한 줄.",
+        "            원문에 없는 것을 지어내지 않는다. 모르면 바뀐 사실만 쓴다.",
         "            제품명·모델 ID·API 이름·숫자·단위는 원문 그대로. 영어 일반 단어"
         "(five, beta 등)는 한국어로 옮긴다.",
         "            before 와 after 는 같은 축을 재야 한다 — 가격이면 둘 다 가격,",
@@ -66,7 +70,7 @@ def _system_prompt():
         "",
         "SDK 내부 변경·버그 수정·사소한 문구 수정은 '기타' + '참고' 로 둔다.",
         "",
-        'JSON 으로만 답한다: {"1": {"title": "...", "before": "...", "after": "...", "kind": "...", "impact": "..."}, "2": ...}',
+        'JSON 으로만 답한다: {"1": {"title": "...", "before": "...", "after": "...", "detail": "...", "kind": "...", "impact": "..."}, "2": ...}',
     ])
 
 
@@ -92,6 +96,7 @@ def summarize(items):
         impact = (got.get("impact") or "").strip()
         it["before"] = (got.get("before") or "").strip()[:80]
         it["after"] = (got.get("after") or "").strip()[:80]
+        it["detail"] = (got.get("detail") or "").strip()[:900]
         it["title_ko"] = title[:120] or " ".join(it["text"].split())[:80]
         it["kind"] = kind if kind in KINDS else "기타"
         it["impact"] = impact if impact in IMPACTS else "참고"
@@ -120,9 +125,24 @@ def publish_items(items, dry=False):
         if dry:
             print("  [dry] {:9} {:8} {}".format(it["product"], it["kind"], it["title_ko"][:42]))
             print("          {} → {}".format(it.get("before") or "—", it.get("after") or "—"))
+            if it.get("detail"):
+                print("          {}".format(it["detail"][:90]))
             n += 1
             continue
-        nl.call("POST", "/pages", {"parent": {"database_id": db_id}, "properties": props})
+        # 속성은 훑어보기용(표), 페이지 본문은 읽기용. 표만 두면 "뭐가 어떻게
+        # 바뀌었는지"가 두 칸짜리 토막으로만 남는다 (사용자 지적, 2026-11-19).
+        children = []
+        if it.get("detail"):
+            children.append(nl.paragraph(nl.rt(it["detail"])))
+        children.append(nl.paragraph(
+            nl.rt("이전  ", color="gray"), nl.rt(it.get("before") or "—"),
+            nl.rt("   →   ", color="gray"), nl.rt(it.get("after") or "—", bold=True)))
+        children.append(nl.divider())
+        children.append(nl.paragraph(nl.rt("원문", color="gray")))
+        children.append(nl.quote(it["text"][:1900]))
+        children.append(nl.bookmark(it["url"], caption=it["source_name"]))
+        nl.call("POST", "/pages", {"parent": {"database_id": db_id},
+                                   "properties": props, "children": children})
         print("  {:9} {:8} {}".format(it["product"], it["kind"], it["title_ko"][:42]))
         print("          {} → {}".format(it.get("before") or "—", it.get("after") or "—"))
         n += 1

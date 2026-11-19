@@ -112,14 +112,28 @@ class _Subset:
 
 
 def run(results, ledger=None, dry=False):
-    """발행 판정된 클러스터를 처리한다. 돌려주는 값: (원본 수, 후속 수, 실패 수)."""
+    """발행 판정된 클러스터를 처리한다. 돌려주는 값: (원본 수, 후속 수, 실패 수).
+
+    **시간 예산**(llm.budget_seconds)을 지킨다. 요청 타임아웃을 300초로 올리면
+    체인 3개가 모두 느릴 때 한 건이 15분을 먹어 Actions 20분 제한에 걸린다.
+    예산이 먼저 멈추게 해서 "느린 모델도 기다린다"와 "실행은 안 죽는다"를
+    둘 다 얻는다. 남은 건은 **실패가 아니라 미룬 것**이다 — 이력에 남지 않으니
+    다음 실행이 자동으로 이어받는다. 점수 높은 것부터 처리하므로 큰 사건이
+    먼저 나간다.
+    """
     ledger = publish.load_ledger() if ledger is None else ledger
     fcfg = config.report().get("followup") or {}
     min_new = int(fcfg.get("min_new_items", 2))
     min_hours = float(fcfg.get("min_interval_hours", 24))
+    budget = llm.budget_seconds()
+    started = time.monotonic()
 
-    n_orig = n_fu = n_fail = 0
+    n_orig = n_fu = n_fail = n_defer = 0
     for scored in sorted((r for r in results if r.published), key=lambda r: -r.score):
+        spent = time.monotonic() - started
+        if not dry and spent >= budget:
+            n_defer += 1
+            continue
         c = scored.cluster
         cid, entry = _find_entry(ledger, c)
         try:
@@ -148,6 +162,9 @@ def run(results, ledger=None, dry=False):
         except Exception as e:                      # noqa: BLE001 — 한 건 때문에 전체를 죽이지 않는다
             n_fail += 1
             _log("예상 못 한 실패 ({}): {}".format(type(e).__name__, str(e)[:120]))
+    if n_defer:
+        _log("예산 {:.0f}분 소진 — {}건은 다음 실행으로 미룸 (실패 아님)".format(
+            budget / 60, n_defer))
     if not dry and (n_orig or n_fu):
         publish.sort_period_options()
     return n_orig, n_fu, n_fail

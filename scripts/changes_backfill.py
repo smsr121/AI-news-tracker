@@ -26,6 +26,8 @@ BATCH = 12          # LLM 한 번에 묻는 건수
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--go", action="store_true", help="실제로 채운다")
+ap.add_argument("--all", action="store_true",
+                help="이전/이후가 이미 있어도 다시 — 설명(본문)을 채울 때 쓴다")
 args = ap.parse_args()
 
 nl.load_env()
@@ -46,8 +48,8 @@ while True:
     for p in res["results"]:
         pr = p["properties"]
         before = text_of(pr.get("이전"))
-        if before and before != "—":
-            continue                     # 이미 채워져 있다
+        if not args.all and before and before != "—":
+            continue                     # 이미 채워져 있다 (--all 이면 설명까지 다시)
         raw = text_of(pr.get("원문"))
         if not raw:
             continue
@@ -70,6 +72,9 @@ SYSTEM = "\n".join([
     "각 변경사항의 '변경 전'과 '변경 후' 상태를 뽑는다. 보는 사람이 무엇이 달라졌는지",
     "한눈에 비교할 수 있게 하는 것이 목적이다.",
     "",
+    '  "detail" — 무엇이 어떻게 바뀌었는지 2~3문장. **이전에는 어땠는지부터 쓴다.**',
+    '             "이전에는 ~했다. 이제는 ~한다." 꼴로 대비가 드러나게.',
+    "             마지막 문장에 쓰는 사람에게 무슨 뜻인지 한 줄. 원문에 없는 것은 지어내지 않는다.",
     '  "before" — 변경 전 상태. 25자 이내.',
     '             원문에 적혀 있으면 그대로 (예: "$0.20/백만 토큰", "4단계", "gemini-3.7-flash").',
     '             새로 생긴 기능이라 전 상태가 없으면 "없음".',
@@ -80,7 +85,7 @@ SYSTEM = "\n".join([
     "한쪽만 단위가 다르면 비교가 되지 않는다.",
     "제품명·모델 ID·API 이름·숫자·단위는 원문 그대로 쓴다. 영어 일반 단어(five, beta 등)는 한국어로 옮긴다.",
     "",
-    'JSON 으로만 답한다: {"1": {"before": "...", "after": "..."}, "2": ...}',
+    'JSON 으로만 답한다: {"1": {"before": "...", "after": "...", "detail": "..."}, "2": ...}',
 ])
 
 filled = 0
@@ -99,12 +104,27 @@ for start in range(0, len(rows), BATCH):
         got = data.get(str(i)) if isinstance(data.get(str(i)), dict) else {}
         before = (got.get("before") or "").strip()[:80] or "—"
         after = (got.get("after") or "").strip()[:80] or "—"
-        print("  {:9} {:28} {} → {}".format(r["product"], r["title"][:26], before[:26], after[:26]))
+        detail = (got.get("detail") or "").strip()[:900]
+        print("  {:9} {:26} {} → {}".format(r["product"], r["title"][:24], before[:22], after[:24]))
+        if detail:
+            print("            {}".format(detail[:88]))
         if args.go:
             nl.call("PATCH", "/pages/{}".format(r["id"]), {"properties": {
                 "이전": {"rich_text": [nl.rt(before)]},
                 "이후": {"rich_text": [nl.rt(after)]},
             }})
+            # 페이지 본문 — 이미 내용이 있으면 건드리지 않는다
+            kids = nl.call("GET", "/blocks/{}/children?page_size=3".format(r["id"])).get("results", [])
+            if not kids:
+                children = []
+                if detail:
+                    children.append(nl.paragraph(nl.rt(detail)))
+                children.append(nl.paragraph(
+                    nl.rt("이전  ", color="gray"), nl.rt(before),
+                    nl.rt("   →   ", color="gray"), nl.rt(after, bold=True)))
+                children += [nl.divider(), nl.paragraph(nl.rt("원문", color="gray")),
+                             nl.quote(r["raw"][:1900])]
+                nl.call("PATCH", "/blocks/{}/children".format(r["id"]), {"children": children})
         filled += 1
 
 print("\n{}건 {}\n".format(filled, "채웠다" if args.go else "— 실제로 채우려면 --go"))

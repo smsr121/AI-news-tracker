@@ -23,13 +23,24 @@ import urllib.request
 from . import config
 
 
+def _timeout():
+    """한 요청을 기다릴 초. config/report.yaml 의 llm.request_timeout_seconds."""
+    return int((config.report().get("llm") or {}).get("request_timeout_seconds", 300))
+
+
+def budget_seconds():
+    """한 실행이 LLM 에 쓸 총 예산(초). dispatch 가 읽는다."""
+    return float((config.report().get("llm") or {}).get("budget_seconds", 720))
+
+
 class LLMError(Exception):
     def __init__(self, status, message):
         self.status, self.message = status, message
         super().__init__("[{}] {}".format(status, message))
 
 
-def _post(url, payload, headers, timeout=120, retries=3):
+def _post(url, payload, headers, timeout=None, retries=3):
+    timeout = timeout or _timeout()
     body = json.dumps(payload).encode("utf-8")
     delay = 2
     for attempt in range(retries):

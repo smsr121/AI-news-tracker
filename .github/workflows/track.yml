@@ -30,7 +30,7 @@ concurrency:
 jobs:
   track:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25        # LLM 예산 12분 + 수집·채점 3분 + 여유 (2026-11-19)
 
     steps:
       - uses: actions/checkout@v4
