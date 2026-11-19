@@ -77,6 +77,7 @@
    "https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund",
    "https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic",
    "https://www.anthropic.com/news/anthropic-partners-with-u-s-national-labs-for-first-1-000-scientist-ai-jam",
+   "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
    "https://www.anthropic.com/news/anthropic-public-record",
    "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems",
    "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
@@ -365,6 +366,7 @@
    "https://www.anthropic.com/research/circuits-updates-may-2023",
    "https://www.anthropic.com/research/circuits-updates-sept-2024",
    "https://www.anthropic.com/research/claude-4-cyber",
+   "https://www.anthropic.com/research/claude-black-hole-physics",
    "https://www.anthropic.com/research/claude-character",
    "https://www.anthropic.com/research/claude-code-auto-mode",
    "https://www.anthropic.com/research/claude-code-best-practices",
@@ -547,8 +549,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-16T15:17:22.162167+00:00",
-  "last_count": 499
+  "last_new_at": "2026-11-19T02:59:56.418468+00:00",
+  "last_count": 501
  },
  "meta-ai": {
   "urls": [
