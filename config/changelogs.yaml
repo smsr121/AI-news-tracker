@@ -11,10 +11,56 @@
 #    date     본문을 날짜("October 9, 2026" / "Oct 6, 2026")로 자른다
 #    version  마크다운 제목의 버전("## 2.1.296")으로 자른다
 #
-#  모든 소스는 실측으로 확인했다. 주석의 날짜가 확인 시점이다.
+#  2026-11-19 — releases.sh 로 갈아탔다.
+#  직접 긁던 5곳은 **전부 개발자 문서**였다. "변경 로그"를 찾으면서 API 문서만
+#  뒤진 탓에, 쌓인 141건 중 57건(40%)이 SDK·엔드포인트·베타 헤더처럼 쓸 일
+#  없는 내용이었고 (사용자: "API 마이그레이션 같은 건 트래킹할 필요 없다"),
+#  정작 Cowork 통합·Opal 폐지·Gems→Skills 같은 **앱 변화는 통로가 없었다.**
+#  releases.sh 는 제품을 분리해 준다 — Claude(앱) / Claude Code / Claude
+#  Platform(API). 앱만 받으면 그 문제가 구조적으로 사라지고, 403 이라 두 달
+#  내내 못 가져오던 ChatGPT 릴리스노트도 들어온다.
+#  옛 설정은 지우지 않고 꺼 둔다 — 외부 서비스가 멈추면 되돌릴 수 있어야 한다.
 # ------------------------------------------------------------
 
-enabled: true
+# ── releases.sh 통합 소스 (현재 사용) ────────────────────────
+releases_sh:
+  enabled: true
+  api: "https://api.releases.sh/v1"
+  limit: 50               # org 당 조회 건수. 제품 필터 전 기준이라 넉넉히
+  max_new_per_run: 12
+  max_backfill: 40
+
+  # products 는 releases.sh 가 붙인 제품명 그대로. map 은 우리 DB 의 「제품」 값.
+  # 여기 없는 제품은 버린다 — 이것이 개발자 항목을 거르는 장치다.
+  orgs:
+    - org: anthropic
+      products: ["Claude", "Claude Code"]     # Claude Platform(API) 제외
+      map: Claude
+      as: Anthropic
+
+    - org: openai
+      products: ["ChatGPT"]                   # Codex·API·SDK·Enterprise 제외
+      map: ChatGPT
+      as: OpenAI
+
+    - org: google
+      products: ["Gemini"]                    # Chrome·Workspace 제외
+      map: Gemini
+      as: Google
+
+    - org: microsoft
+      products: ["Microsoft 365 Copilot"]     # Word·Excel·Outlook 쪽 (사용자 결정)
+      map: Copilot
+      as: Microsoft
+      # GitHub Copilot(코딩용)은 뺐다 — 다른 제품이고, 하루 여러 건이라
+      # 넣으면 변경사항 DB 의 절반을 차지한다. 필요하면 org: github 로 추가.
+
+# ------------------------------------------------------------
+# 아래는 **직접 긁던 옛 소스**. 꺼 뒀다 (2026-11-19).
+# collectors/changelog.py 가 읽는다. 되돌리려면 enabled: true 로.
+# ------------------------------------------------------------
+
+enabled: false          # releases.sh 로 대체 (2026-11-19)
 max_chars: 12000        # 소스당 읽을 본문 길이. 최신 항목이 위에 있어 앞부분만 본다
 max_new_per_run: 12     # 한 번에 발행할 새 항목 수. 평시 보호장치
 max_backfill: 40        # --backfill 로 과거를 채울 때의 상한 (한 번만 쓴다)

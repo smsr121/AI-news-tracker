@@ -22,7 +22,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 from tracker import notion as nl                     # noqa: E402
-from tracker.collectors import changelog             # noqa: E402
+from tracker.collectors import changelog, releases_sh  # noqa: E402
 from tracker.pipeline import changes                 # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -50,7 +50,11 @@ if args.state:
 print("\n" + BAR)
 print("변경 로그 수집" + ("  (백필 {}일)".format(args.backfill) if args.backfill else ""))
 print(BAR)
-items, report = changelog.collect(backfill_days=args.backfill)
+# releases.sh 가 주 수집기다. 옛 직접 수집기는 설정에서 꺼져 있으면 조용히 0건.
+items, report = releases_sh.collect(backfill_days=args.backfill)
+old_items, old_report = changelog.collect(backfill_days=args.backfill)
+items += old_items
+report += old_report
 for key, n, note in report:
     print("  {:16} {:>2}건  {}".format(key, n, note or ""))
 

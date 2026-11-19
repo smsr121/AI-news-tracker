@@ -72,6 +72,9 @@ SYSTEM = "\n".join([
     "각 변경사항의 '변경 전'과 '변경 후' 상태를 뽑는다. 보는 사람이 무엇이 달라졌는지",
     "한눈에 비교할 수 있게 하는 것이 목적이다.",
     "",
+    "읽는 사람은 **개발자가 아니다.** 전문용어는 풀어서 쓴다.",
+    "제품명·모델명만 원문 그대로 두고 나머지 영어는 한국어로 옮긴다.",
+    "",
     '  "detail" — 무엇이 어떻게 바뀌었는지 2~3문장. **이전에는 어땠는지부터 쓴다.**',
     '             "이전에는 ~했다. 이제는 ~한다." 꼴로 대비가 드러나게.',
     "             마지막 문장에 쓰는 사람에게 무슨 뜻인지 한 줄. 원문에 없는 것은 지어내지 않는다.",
@@ -122,8 +125,7 @@ for start in range(0, len(rows), BATCH):
                 children.append(nl.paragraph(
                     nl.rt("이전  ", color="gray"), nl.rt(before),
                     nl.rt("   →   ", color="gray"), nl.rt(after, bold=True)))
-                children += [nl.divider(), nl.paragraph(nl.rt("원문", color="gray")),
-                             nl.quote(r["raw"][:1900])]
+                children.append(nl.divider())
                 nl.call("PATCH", "/blocks/{}/children".format(r["id"]), {"children": children})
         filled += 1
 

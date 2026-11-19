@@ -37,6 +37,13 @@ def _system_prompt():
     return "\n".join([
         "너는 AI 도구를 쓰는 사람의 비서다. 공식 변경 로그 항목을 한국어로 정리한다.",
         "",
+        "읽는 사람은 **개발자가 아니다.** ChatGPT·Claude·Gemini 를 앱으로 쓰는 사람이다.",
+        "- 전문용어를 그대로 옮기지 않는다. 풀어서 쓴다.",
+        "  (예: \"엔드포인트가 deprecated 됐다\" → \"이 기능은 더 이상 쓸 수 없다\")",
+        "- 제품명·모델명은 원문 그대로 두되, 그 외 영어는 한국어로 옮긴다.",
+        "- 개발자만 쓰는 기능이면 그 사실을 한 줄로 밝힌다",
+        "  (예: \"직접 API 를 연결해 쓰는 사람에게만 해당한다\").",
+        "",
         "각 항목에 대해:",
         '  "title" — 한국어 한 줄, 40자 이내. 무엇이 어떻게 바뀌었는지가 드러나게.',
         "            제품명·모델 ID·숫자는 원문 그대로 둔다. 음차하지 않는다.",
@@ -47,7 +54,8 @@ def _system_prompt():
         '  "after" — 변경 **후** 상태. 25자 이내. 같은 기준으로.',
         '  "detail" — 무엇이 어떻게 바뀌었는지 2~3문장. **이전에는 어땠는지부터 쓴다.**',
         "            \"이전에는 ~했다. 이제는 ~한다.\" 꼴로 대비가 드러나게.",
-        "            마지막 문장에 이것이 쓰는 사람에게 무슨 뜻인지 한 줄.",
+        "            마지막 문장에 이것이 **나에게** 무슨 뜻인지 한 줄 — 뭘 할 수 있게 됐는지,",
+        "            뭘 못 하게 됐는지, 아무 영향 없으면 그렇다고.",
         "            원문에 없는 것을 지어내지 않는다. 모르면 바뀐 사실만 쓴다.",
         "            제품명·모델 ID·API 이름·숫자·단위는 원문 그대로. 영어 일반 단어"
         "(five, beta 등)는 한국어로 옮긴다.",
@@ -137,9 +145,9 @@ def publish_items(items, dry=False):
         children.append(nl.paragraph(
             nl.rt("이전  ", color="gray"), nl.rt(it.get("before") or "—"),
             nl.rt("   →   ", color="gray"), nl.rt(it.get("after") or "—", bold=True)))
+        # 원문(영어)은 본문에 넣지 않는다 (사용자 지시, 2026-11-19).
+        # 속성에는 남겨 둔다 — 요약 방식을 바꿀 때 재수집 없이 다시 쓰기 위해서다.
         children.append(nl.divider())
-        children.append(nl.paragraph(nl.rt("원문", color="gray")))
-        children.append(nl.quote(it["text"][:1900]))
         children.append(nl.bookmark(it["url"], caption=it["source_name"]))
         nl.call("POST", "/pages", {"parent": {"database_id": db_id},
                                    "properties": props, "children": children})

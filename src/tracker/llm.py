@@ -77,7 +77,7 @@ def _post(url, payload, headers, timeout=None, retries=3):
 
 # ── Gemini ────────────────────────────────────────────────────
 
-def _gemini(system, user, model, json_output=True):
+def _gemini(system, user, model, json_output=True, timeout=None):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise LLMError(0, "GEMINI_API_KEY 가 없다. .env 또는 GitHub Secrets 를 확인할 것.")
@@ -91,7 +91,7 @@ def _gemini(system, user, model, json_output=True):
     if json_output:
         payload["generationConfig"]["responseMimeType"] = "application/json"
     # 키는 헤더로 보낸다 — URL 에 넣으면 로그에 남을 수 있다
-    res = _post(url, payload, {"x-goog-api-key": key})
+    res = _post(url, payload, {"x-goog-api-key": key}, timeout=timeout)
     try:
         parts = res["candidates"][0]["content"]["parts"]
         return "".join(p.get("text", "") for p in parts)
@@ -119,7 +119,7 @@ def gemini_models():
 
 # ── Anthropic (나중에 provider 를 바꿀 때) ─────────────────────
 
-def _anthropic(system, user, model, json_output=True):
+def _anthropic(system, user, model, json_output=True, timeout=None):
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         raise LLMError(0, "ANTHROPIC_API_KEY 가 없다.")
@@ -130,7 +130,7 @@ def _anthropic(system, user, model, json_output=True):
         "messages": [{"role": "user", "content": user}],
     }
     res = _post("https://api.anthropic.com/v1/messages", payload,
-                {"x-api-key": key, "anthropic-version": "2023-06-01"})
+                {"x-api-key": key, "anthropic-version": "2023-06-01"}, timeout=timeout)
     return "".join(b.get("text", "") for b in res.get("content", []) if b.get("type") == "text")
 
 
@@ -155,18 +155,29 @@ def generate(system, user, json_output=True):
     if not models:
         raise LLMError(0, "config/report.yaml 의 llm.models 가 비어 있다")
 
+    # 두 바퀴 돈다: 짧은 타임아웃으로 **빠른 모델을 먼저** 잡고, 전부 느리면
+    # 긴 타임아웃으로 다시 돈다.
+    # 2026-11-19 실측 — 모델별 속도가 시시각각 뒤집힌다:
+    #     아침  3.6 = 91초,  3.5 = 351초
+    #     저녁  3.6 = 332초, 3.5 = 48초
+    # 한 바퀴만 돌면 체인 앞쪽(3.6)에서 매번 타임아웃을 다 쓰고 뒤로 간다.
+    # 짧은 바퀴를 먼저 돌면 그날 한가한 모델이 알아서 먼저 걸린다.
+    fast = float(cfg.get("fast_timeout_seconds", 60))
+    slow = float(cfg.get("request_timeout_seconds", 300))
+
     global last_model
     last = None
-    for model in models:
-        try:
-            out = PROVIDERS[provider](system, user, model, json_output)
-            last_model = model
-            return out
-        except LLMError as e:
-            last = e
-            if e.status in (429, 503, 502, 500, 404):
-                continue          # 과부하·한도·모델 소멸(404) — 다음 모델
-            raise                 # 키 오류·400 등은 넘겨도 소용없다
+    for timeout in (fast, slow):
+        for model in models:
+            try:
+                out = PROVIDERS[provider](system, user, model, json_output, timeout=timeout)
+                last_model = model
+                return out
+            except LLMError as e:
+                last = e
+                if e.status in (429, 503, 502, 500, 404) or e.status == 0:
+                    continue      # 과부하·한도·모델 소멸·타임아웃 — 다음 모델
+                raise             # 키 오류·400 등은 넘겨도 소용없다
     raise LLMError(last.status if last else 0,
                    "모든 모델 실패 ({}) — 마지막: {}".format(", ".join(models), last.message if last else ""))
 
