@@ -3148,5 +3148,101 @@
   "kind": "(키워드)",
   "title": "Gemini 4 Neon looks like an Opus 5.5 competitor",
   "at": "2026-11-19T15:30:11.122660+00:00"
+ },
+ "google makes it easier to use gemini without training ai on your data": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Google makes it easier to use Gemini without training AI on your data",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "amazon and google will together own nearly 30% of anthropic after its ipo": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Amazon and Google will together own nearly 30% of Anthropic after its IPO",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "launch hn: maritime (yc f26) – a managed cloud for production ai agents": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Launch HN: Maritime (YC F26) – A managed cloud for production AI agents",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "deploying daybreak red": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Deploying Daybreak Red",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "see pr scans in action": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "See PR scans in action",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "explore the codex security plugin": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Explore the Codex Security Plugin",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "get started with daybreak blue": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Get started with Daybreak Blue",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "black high school students sue after ai mistakes doritos bag for gun": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Black high school students sue after AI mistakes Doritos bag for gun",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "ai will not make you rich (2025)": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI will not make you rich (2025)",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "how openai’s performance factory keeps chatgpt fast": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How OpenAI’s Performance Factory keeps ChatGPT fast",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "why a computer scientist thinks superintelligence won’t happen": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Why a Computer Scientist Thinks Superintelligence Won’t Happen",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "fuck your ai safeguards": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Fuck Your AI Safeguards",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "anthropic’s nasdaq debut": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic’s Nasdaq debut",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "claude solves two open problems in the physics of black holes": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Claude solves two open problems in the physics of black holes",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "meta’s muse charm might cost $300": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Meta’s Muse Charm might cost $300",
+  "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "apple is hiring engineers to build its own ai agent": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Apple is hiring engineers to build its own AI agent",
+  "at": "2026-11-20T02:56:41.653263+00:00"
  }
 }
