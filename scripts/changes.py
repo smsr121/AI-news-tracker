@@ -51,8 +51,8 @@ print("\n" + BAR)
 print("변경 로그 수집" + ("  (백필 {}일)".format(args.backfill) if args.backfill else ""))
 print(BAR)
 # releases.sh 가 주 수집기다. 옛 직접 수집기는 설정에서 꺼져 있으면 조용히 0건.
-items, report = releases_sh.collect(backfill_days=args.backfill)
-old_items, old_report = changelog.collect(backfill_days=args.backfill)
+items, report = releases_sh.collect(backfill_days=args.backfill, commit_state=args.publish)
+old_items, old_report = changelog.collect(backfill_days=args.backfill, commit_state=args.publish)
 items += old_items
 report += old_report
 for key, n, note in report:

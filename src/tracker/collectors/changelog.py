@@ -112,7 +112,7 @@ def split_items(source, body):
 
 # ── 진입점 ────────────────────────────────────────────────────
 
-def collect(verbose=False, backfill_days=0):
+def collect(verbose=False, backfill_days=0, commit_state=True):
     """(새 항목 목록, 소스별 보고) 를 돌려준다.
 
     report = [(key, 새 항목 수, 비고)]
@@ -185,7 +185,8 @@ def collect(verbose=False, backfill_days=0):
         items += fresh
         report.append((key, len(fresh), note if len(fresh) == 0 else None))
 
-    save_state(state)
+    if commit_state:
+        save_state(state)
 
     # 상한을 넘으면 소스별로 번갈아 고른다. 앞에서부터 자르면 첫 소스가
     # 독식한다 (2026-10-13: 12건 중 11건이 Anthropic 이고 OpenAI 9건이 전부

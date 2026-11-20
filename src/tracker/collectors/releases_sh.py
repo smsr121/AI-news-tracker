@@ -52,7 +52,7 @@ def _fetch(api, path):
     return json.loads(raw)
 
 
-def collect(verbose=False, backfill_days=0):
+def collect(verbose=False, backfill_days=0, commit_state=True):
     """(새 항목, 소스별 보고). 항목 모양은 changelog.collect() 와 같다
     — changes.py 가 양쪽을 구분하지 않아도 되게 맞췄다."""
     cfg = _cfg()
@@ -123,8 +123,11 @@ def collect(verbose=False, backfill_days=0):
         items += fresh
         report.append((label, len(fresh), note))
 
-    state[KEY] = {"seen": list(seen)[-1500:], "last_count": len(items)}
-    save_state(state)
+    # 미리보기(발행 안 함)는 상태를 바꾸지 않는다. 바꿔 버리면 다음에 진짜
+    # 발행할 때 "이미 본 것"이 되어 아무것도 안 나간다 (2026-11-19 실측).
+    if commit_state:
+        state[KEY] = {"seen": list(seen)[-1500:], "last_count": len(items)}
+        save_state(state)
 
     # 최신이 위다. 상한을 넘으면 제품별로 번갈아 고른다 — 앞에서 자르면
     # 첫 제품이 독식한다 (2026-10-13 에 직접 긁던 수집기에서 겪었다).
