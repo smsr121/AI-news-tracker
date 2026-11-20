@@ -3244,5 +3244,53 @@
   "kind": "promo",
   "title": "Apple is hiring engineers to build its own AI agent",
   "at": "2026-11-20T02:56:41.653263+00:00"
+ },
+ "introducing chatgpt for sales": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Introducing ChatGPT for Sales",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "openai still has a webrtc problem": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI still has a WebRTC Problem",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "pete warden on local ai, open models, voice interfaces, the future of hardware": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Pete Warden on local AI, open models, voice interfaces, the future of hardware",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "ai isn't replacing your job. it's turning it into low-paid gig work": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI isn't replacing your job. It's turning it into low-paid gig work",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "chrome ai features wasting much bandwidth": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Chrome AI features wasting much bandwidth",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "should governments slow frontier ai? jacob coxon and robin hanson debate [video]": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "frostbite: a new cpu architecture discovered, designed and verified by ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
+  "at": "2026-11-20T15:10:33.767229+00:00"
+ },
+ "anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase addi": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase addi",
+  "at": "2026-11-20T15:10:33.767229+00:00"
  }
 }
