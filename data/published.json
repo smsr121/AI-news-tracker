@@ -1737,10 +1737,18 @@
     "tldr": "Google이 기존 대형 모델보다 30% 이상 저렴하면서 프론티어급 성능을 내는 `Gemini 4 Neon`을 공개했다.",
     "urls": [
       "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon",
-      "https://deepmind.google/blog/introducing-gemini-4-neon"
+      "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval",
+      "https://deepmind.google/blog/introducing-gemini-4-neon",
+      "https://git-aarvin.github.io/mei"
     ],
-    "followups": [],
-    "last_activity": "2026-11-20T00:31:51+09:00"
+    "followups": [
+      {
+        "page_id": "41f50b64-1268-814d-a099-fa3915b6517d",
+        "label": "11/21",
+        "at": "2026-11-21T12:04:16+09:00"
+      }
+    ],
+    "last_activity": "2026-11-21T12:04:16+09:00"
   },
   "8d685e65acd09825": {
     "page_id": "41d50b64-1268-8175-9e2f-fb93119ac8a1",
