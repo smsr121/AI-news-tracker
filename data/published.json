@@ -1865,5 +1865,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-20T12:10:26+09:00"
+  },
+  "4fd24093a1461ec1": {
+    "page_id": "42050b64-1268-811f-ac43-c5c05d8a0f39",
+    "title": "Ricapar, 1980년대 DOS 환경서 구동되는 AI 에이전트 ClawDOS 공개",
+    "title_en": "ClawDOS – An AI coding agent for DOS",
+    "score": 45.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-22T11:00:20+09:00",
+    "tldr": "4.77MHz 구형 PC에서 Claude API를 직접 다뤄 코드를 짜고 실행하는 AI 에이전트가 등장했다.",
+    "urls": [
+      "https://ricapar.net/ClawDOS"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-22T11:00:20+09:00"
   }
 }
