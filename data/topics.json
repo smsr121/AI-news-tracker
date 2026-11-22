@@ -3388,5 +3388,29 @@
   "kind": "new_release",
   "title": "ClawDOS – An AI coding agent for DOS",
   "at": "2026-11-22T01:59:21.162581+00:00"
+ },
+ "llms can read and write executables byte by byte from a hex dump": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "LLMs can read and write executables byte by byte from a hex dump",
+  "at": "2026-11-22T14:30:26.155666+00:00"
+ },
+ "researcher plants 2m canaries into the ai supply chain. a privacy disaster surfaced.": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced.",
+  "at": "2026-11-22T14:30:26.155666+00:00"
+ },
+ "the hungry butler effect: concealed commercial incentives in llms": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "The Hungry Butler Effect: Concealed Commercial Incentives in LLMs",
+  "at": "2026-11-22T14:30:26.155666+00:00"
+ },
+ "87% of the anthropic power will come from gas and 11% from coal in 2028": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
+  "at": "2026-11-22T14:30:26.155666+00:00"
  }
 }
