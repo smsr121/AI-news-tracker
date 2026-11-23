@@ -3412,5 +3412,41 @@
   "kind": "(키워드)",
   "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
   "at": "2026-11-22T14:30:26.155666+00:00"
+ },
+ "pandex – official european law for ai agents, over mcp": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Pandex – Official European Law for AI Agents, over MCP",
+  "at": "2026-11-23T02:24:57.492411+00:00"
+ },
+ "perplexity and intelligence": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Perplexity and Intelligence",
+  "at": "2026-11-23T02:24:57.492411+00:00"
+ },
+ "the mythology of conscious ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The Mythology of Conscious AI",
+  "at": "2026-11-23T02:24:57.492411+00:00"
+ },
+ "data processing incidents on inference providers": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Data Processing Incidents on Inference Providers",
+  "at": "2026-11-23T02:24:57.492411+00:00"
+ },
+ "ai supply chain security: what canary tokens found": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI Supply Chain Security: What Canary Tokens Found",
+  "at": "2026-11-23T02:24:57.492411+00:00"
+ },
+ "harsher on male? evaluating llms on gender-asymmetric moral framing in conflicts": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
+  "at": "2026-11-23T02:24:57.492411+00:00"
  }
 }
