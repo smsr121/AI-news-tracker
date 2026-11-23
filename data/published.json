@@ -1879,5 +1879,36 @@
     ],
     "followups": [],
     "last_activity": "2026-11-22T11:00:20+09:00"
+  },
+  "1a10f1676d46fc01": {
+    "page_id": "42150b64-1268-81d5-989d-ccbe7b9b1c06",
+    "title": "OpenAI, 모델 지능 측정치 공개하며 업계 공통 안전 기준 제안",
+    "title_en": "Perplexity and Intelligence",
+    "score": 67.4,
+    "published_by": "점수",
+    "published_at": "2026-11-24T02:44:47+09:00",
+    "tldr": "OpenAI가 모델 성능 측정치인 혼란도를 공개하고 AI 개발 속도를 제한하는 업계 공통 안전 기준을 제안했다.",
+    "urls": [
+      "https://openai.com/index/perplexity-and-intelligence"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-24T02:44:47+09:00"
+  },
+  "bc6cd0668a9d5bb9": {
+    "page_id": "42150b64-1268-8190-a74f-f94e5af55b17",
+    "title": "Nvidia 이사회, '스캔들 사퇴' Jensen Huang CEO 복귀 전격 의결",
+    "title_en": "The fallout from Nvidia’s Jensen Huang scandal continues",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-11-24T02:45:35+09:00",
+    "tldr": "사퇴 11일 만에 Nvidia 이사회가 Jensen Huang을 CEO로 복귀시켰으며 주가는 27% 급등했다.",
+    "urls": [
+      "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo",
+      "https://techcrunch.com/podcast/the-fallout-from-nvidias-jensen-huang-scandal-continues",
+      "https://theverge.com/tech/1039937/nvidia-ceo-jensen-huang-reinstated",
+      "https://wired.com/story/jensen-huang-is-back-as-nvidia-ceo"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-24T02:45:35+09:00"
   }
 }

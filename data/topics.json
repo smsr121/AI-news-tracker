@@ -3448,5 +3448,47 @@
   "kind": "other",
   "title": "Harsher on Male? Evaluating LLMs on Gender-Asymmetric Moral Framing in Conflicts",
   "at": "2026-11-23T02:24:57.492411+00:00"
+ },
+ "the fallout from nvidia’s jensen huang scandal continues": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The fallout from Nvidia’s Jensen Huang scandal continues",
+  "at": "2026-11-23T17:44:20.161635+00:00"
+ },
+ "jensen huang’s ‘lying’ alarmed nvidia board ahead of his resignation": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Jensen Huang’s ‘Lying’ Alarmed Nvidia Board Ahead of His Resignation",
+  "at": "2026-11-23T17:44:20.161635+00:00"
+ },
+ "ai is becoming a disaster for the climate": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI is becoming a disaster for the climate",
+  "at": "2026-11-23T17:44:20.161635+00:00"
+ },
+ "show hn: i built a game where you are an llm's subagent": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: I built a game where you are an LLM's subagent",
+  "at": "2026-11-23T17:44:20.161635+00:00"
+ },
+ "a beginner's guide to local ai with inkling, qwen, and unsloth": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "A Beginner's Guide to Local AI with Inkling, Qwen, and Unsloth",
+  "at": "2026-11-23T17:44:20.161635+00:00"
+ },
+ "glm-5.4: toward generalized coding with our first loop transformer": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+  "at": "2026-11-23T17:44:20.161635+00:00"
+ },
+ "finding faster quantum algorithms with agents and formal verification": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Finding faster quantum algorithms with agents and formal verification",
+  "at": "2026-11-23T17:44:20.161635+00:00"
  }
 }
