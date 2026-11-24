@@ -544,14 +544,15 @@
    "https://www.anthropic.com/research/values-wild",
    "https://www.anthropic.com/research/vibe-physics",
    "https://www.anthropic.com/research/what-work-can-robots-do",
+   "https://www.anthropic.com/research/working-with-ai",
    "https://www.anthropic.com/research/writing-tools-for-agents",
    "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
    "https://www.anthropic.com/research/your-thoughts-on-ai",
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-20T15:07:01.649074+00:00",
-  "last_count": 502
+  "last_new_at": "2026-11-24T05:47:02.551194+00:00",
+  "last_count": 503
  },
  "meta-ai": {
   "urls": [

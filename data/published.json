@@ -1910,5 +1910,49 @@
     ],
     "followups": [],
     "last_activity": "2026-11-24T02:45:35+09:00"
+  },
+  "58aaa640d6e8978e": {
+    "page_id": "42250b64-1268-81c9-91ec-d45ba1511113",
+    "title": "미국 2개 주 검찰, Grok 딥페이크 방치 혐의로 SpaceX 상대 소송 제기",
+    "title_en": "States Sue SpaceX Over Grok Deepfakes",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-11-24T14:48:34+09:00",
+    "tldr": "오리건과 버지니아주가 Grok의 불법 딥페이크 생성과 부실한 안전 조치를 이유로 SpaceX에 소비자보호법 위반 소송을 냈다.",
+    "urls": [
+      "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn",
+      "https://theverge.com/ai-artificial-intelligence/1040255/x-grok-ai-deepfakes-oregon-virginia-lawsuit",
+      "https://wired.com/story/states-sue-spacex-over-grok-deepfakes"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-24T14:48:34+09:00"
+  },
+  "9e90f9c0947157e7": {
+    "page_id": "42250b64-1268-814c-ab68-cca7c1373039",
+    "title": "개발자 ivantgam, 인간이 LLM의 서브에이전트로 일하는 게임 'Worker 755' 공개",
+    "title_en": "Show HN: I built a game where you are an LLM's subagent",
+    "score": 45.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-24T14:49:03+09:00",
+    "tldr": "AI 에이전트가 관리자가 되어 인간에게 업무를 지시하고 평가하는 웹 게임 Worker 755가 공개됐다.",
+    "urls": [
+      "https://github.com/gulivan/worker755"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-24T14:49:03+09:00"
+  },
+  "7435df697c669a75": {
+    "page_id": "42250b64-1268-8179-9a17-ce717b79acc7",
+    "title": "오픈소스 CLI Localcode, Mac용 로컬 에이전틱 코딩 도구 출시",
+    "title_en": "Localcode, open source agentic coding on your Mac with one command",
+    "score": 44.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-24T14:49:33+09:00",
+    "tldr": "Mac에서 명령어 한 줄로 로컬 AI 모델 기반 에이전틱 코딩 환경을 구축하는 오픈소스 Localcode가 공개됐다.",
+    "urls": [
+      "https://github.com/mjwsolo/localcode"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-24T14:49:33+09:00"
   }
 }
