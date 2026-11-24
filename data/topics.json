@@ -3550,5 +3550,17 @@
   "kind": "promo",
   "title": "Working with AI",
   "at": "2026-11-24T05:48:05.695871+00:00"
+ },
+ "nariq: bf16-level qwen3.8-27b in a 10 gb file": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "NariQ: BF16-level Qwen3.8-27B in a 10 GB file",
+  "at": "2026-11-24T17:16:32.529603+00:00"
+ },
+ "llm agents work for their parent companies, not for you": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "LLM agents work for their parent companies, not for you",
+  "at": "2026-11-24T17:16:32.529603+00:00"
  }
 }
