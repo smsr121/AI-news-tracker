@@ -3562,5 +3562,77 @@
   "kind": "(키워드)",
   "title": "LLM agents work for their parent companies, not for you",
   "at": "2026-11-24T17:16:32.529603+00:00"
+ },
+ "jensen huang is back as nvidia ceo": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Jensen Huang Is Back as Nvidia CEO",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "how should an llm see a computer?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How should an LLM see a computer?",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "latent introspection: llms can detect prior concept injections": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Latent Introspection: LLMs Can Detect Prior Concept Injections",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "how intentful uses dots to make more time for growth": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How Intentful uses dots to make more time for growth",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "how ifood scales coding agents across 15,000 repositories": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How iFood scales coding agents across 15,000 repositories",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "clay helps sales teams win with codex and chatgpt": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Clay helps sales teams win with Codex and ChatGPT",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "declare is a ui language for you and your ai": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Declare is a UI language for you and your AI",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "jevons paradox in ai: cheaper tokens won't pay for capex": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Jevons Paradox in AI: Cheaper Tokens Won't Pay for Capex",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "searching for distant planets with astra": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Searching for distant planets with Astra",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "gpt-6 models demonstrate intrinsic protein-design capabilities": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "anthropic breaks below $83 ipo price": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic breaks below $83 IPO price",
+  "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "tidal to ban and remove millions of ai-generated tracks as ai slop inundates music streaming": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streaming",
+  "at": "2026-11-25T04:50:00.336212+00:00"
  }
 }

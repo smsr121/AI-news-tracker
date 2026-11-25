@@ -1903,13 +1903,26 @@
     "published_at": "2026-11-24T02:45:35+09:00",
     "tldr": "사퇴 11일 만에 Nvidia 이사회가 Jensen Huang을 CEO로 복귀시켰으며 주가는 27% 급등했다.",
     "urls": [
+      "https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair",
+      "https://arstechnica.com/tech-policy/2026/11/how-trump-and-silicon-valley-forced-nvidia-to-take-jensen-huang-back",
+      "https://techcrunch.com/2026/11/23/elon-musk-and-others-rejoice-as-jensen-huang-is-reinstated-at-nvidia-amid-scandal",
+      "https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo",
       "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo",
       "https://techcrunch.com/podcast/the-fallout-from-nvidias-jensen-huang-scandal-continues",
+      "https://theverge.com/ai-artificial-intelligence/1030422/nvidia-jensen-huang-ai-china-alice-huang",
       "https://theverge.com/tech/1039937/nvidia-ceo-jensen-huang-reinstated",
-      "https://wired.com/story/jensen-huang-is-back-as-nvidia-ceo"
+      "https://wired.com/story/jensen-huang-is-back-as-nvidia-ceo",
+      "https://wired.com/story/jensen-huang-nvidia-us-national-security-risks",
+      "https://wired.com/story/jensens-back-stocks-up-what-the-hell-sure"
     ],
-    "followups": [],
-    "last_activity": "2026-11-24T02:45:35+09:00"
+    "followups": [
+      {
+        "page_id": "42350b64-1268-81d8-9055-c691a094b6c0",
+        "label": "11/25",
+        "at": "2026-11-25T13:50:58+09:00"
+      }
+    ],
+    "last_activity": "2026-11-25T13:50:58+09:00"
   },
   "58aaa640d6e8978e": {
     "page_id": "42250b64-1268-81c9-91ec-d45ba1511113",
@@ -1954,5 +1967,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-24T14:49:33+09:00"
+  },
+  "ac2f786b30f6d457": {
+    "page_id": "42350b64-1268-81a6-98ca-e48981f158c0",
+    "title": "OpenAI, 특화 모델 없이 단백질 설계하는 GPT-6 공개",
+    "title_en": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+    "score": 59.0,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-11-25T13:50:35+09:00",
+    "tldr": "OpenAI가 생물학 특화 모델 없이 범용 GPT-6만으로 단백질 구조와 서열을 설계할 수 있다고 발표했다.",
+    "urls": [
+      "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-25T13:50:35+09:00"
+  },
+  "0f779e7fa1629065": {
+    "page_id": "42350b64-1268-815f-9c0f-ea3e68cc6fb5",
+    "title": "David Temkin, AI와 인간이 함께 쓰는 UI 언어 'Declare' 공개",
+    "title_en": "Declare is a UI language for you and your AI",
+    "score": 45.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-25T13:51:31+09:00",
+    "tldr": "David Temkin이 AI 코딩에 최적화된 UI 전용 언어 **Declare**를 공개했다.",
+    "urls": [
+      "https://davidtemkin.github.io/declarelang"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-25T13:51:31+09:00"
   }
 }
