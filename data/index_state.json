@@ -476,6 +476,7 @@
    "https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning",
    "https://www.anthropic.com/research/measuring-model-persuasiveness",
    "https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models",
+   "https://www.anthropic.com/research/migrating-api-to-rust",
    "https://www.anthropic.com/research/multi-agent-research-system",
    "https://www.anthropic.com/research/multiagent-systems",
    "https://www.anthropic.com/research/mythos-preview",
@@ -551,8 +552,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-24T05:47:02.551194+00:00",
-  "last_count": 503
+  "last_new_at": "2026-11-25T16:58:04.487065+00:00",
+  "last_count": 504
  },
  "meta-ai": {
   "urls": [

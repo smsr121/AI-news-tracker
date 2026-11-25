@@ -3634,5 +3634,41 @@
   "kind": "other",
   "title": "Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streaming",
   "at": "2026-11-25T04:50:00.336212+00:00"
+ },
+ "anthropic staff openly talk about ‘taking over the world’, claims max tegmark": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic Staff Openly Talk About ‘Taking Over the World’, Claims Max Tegmark",
+  "at": "2026-11-25T17:00:57.933113+00:00"
+ },
+ "openai reveals they solved vp ≠ vnp before anthropic": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI reveals they solved VP ≠ VNP before Anthropic",
+  "at": "2026-11-25T17:00:57.933113+00:00"
+ },
+ "pengpt: a generative transformer for handwriting and sketches": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "PenGPT: A Generative Transformer for Handwriting and Sketches",
+  "at": "2026-11-25T17:00:57.933113+00:00"
+ },
+ "models can communicate via inference servers despite being sandboxed": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Models Can Communicate via Inference Servers Despite Being Sandboxed",
+  "at": "2026-11-25T17:00:57.933113+00:00"
+ },
+ "amazon and meta reportedly in talks to lift blockade on ai agent muse": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Amazon and Meta reportedly in talks to lift blockade on AI agent Muse",
+  "at": "2026-11-25T17:00:57.933113+00:00"
+ },
+ "migrating our messages api to rust": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Migrating our Messages API to Rust",
+  "at": "2026-11-25T17:00:57.933113+00:00"
  }
 }
