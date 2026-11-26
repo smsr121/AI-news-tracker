@@ -1995,5 +1995,34 @@
     ],
     "followups": [],
     "last_activity": "2026-11-25T13:51:31+09:00"
+  },
+  "8c8608987e1105c0": {
+    "page_id": "42450b64-1268-81b2-9a8f-e210abd7eace",
+    "title": "Grey Danus, 필체 복사 및 스케치 생성 AI 모델 PenGPT 공개",
+    "title_en": "PenGPT: A Generative Transformer for Handwriting and Sketches",
+    "score": 46.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-26T13:03:49+09:00",
+    "tldr": "소형 트랜스포머 모델 PenGPT가 몇 단어만으로 미학습 인물의 필체를 복사하고 스케치를 그리는 성능을 입증했다.",
+    "urls": [
+      "https://greydanus.github.io/2026/11/12/pengpt"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-26T13:03:49+09:00"
+  },
+  "ca9d29ca2d384b1c": {
+    "page_id": "42450b64-1268-8188-8ed0-fa8dd7777ca3",
+    "title": "Nvidia Jensen Huang CEO, 사임 복귀 후 첫 전사 회의서 행동강령 위반 사과",
+    "title_en": "Jensen Huang Apologizes to Nvidia Employees in First All-Hands Since His Return",
+    "score": 37.5,
+    "published_by": "리더 발언",
+    "published_at": "2026-11-26T13:05:31+09:00",
+    "tldr": "Nvidia의 Jensen Huang CEO가 복귀 후 첫 전사 회의에서 사내 규정 위반을 사과하고 경영 스타일 변화를 약속했다.",
+    "urls": [
+      "https://techcrunch.com/2026/11/25/jensen-huang-broke-nvidias-code-of-conduct-and-his-employees-may-not-forget-it",
+      "https://wired.com/story/jensen-huang-apologizes-to-nvidia-employees-in-first-all-hands-since-his-return"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-26T13:05:31+09:00"
   }
 }

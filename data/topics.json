@@ -3670,5 +3670,41 @@
   "kind": "other",
   "title": "Migrating our Messages API to Rust",
   "at": "2026-11-25T17:00:57.933113+00:00"
+ },
+ "from spectrum to structure: identifying molecules with mass spec skills for google antigravity": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+  "at": "2026-11-26T04:02:27.883263+00:00"
+ },
+ "jensen huang apologizes to nvidia employees in first all-hands since his return": {
+  "T": 0.7,
+  "kind": "leader_voice",
+  "title": "Jensen Huang Apologizes to Nvidia Employees in First All-Hands Since His Return",
+  "at": "2026-11-26T04:02:27.883263+00:00"
+ },
+ "anthropic ceo dario amodei and sister daniela sold $561m in stock during ipo": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic CEO Dario Amodei and Sister Daniela Sold $561M in Stock During IPO",
+  "at": "2026-11-26T04:02:27.883263+00:00"
+ },
+ "serving qwen via aws lambdas for fun and 80x negative profit": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Serving Qwen via AWS Lambdas for fun and 80x negative profit",
+  "at": "2026-11-26T04:02:27.883263+00:00"
+ },
+ "marginalia search, money, c++, rust, ai, stuff": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Marginalia Search, Money, C++, Rust, AI, Stuff",
+  "at": "2026-11-26T04:02:27.883263+00:00"
+ },
+ "show hn: old nvidia and ati tech demos, running again in the browser": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Show HN: Old Nvidia and ATI tech demos, running again in the browser",
+  "at": "2026-11-26T04:02:27.883263+00:00"
  }
 }
