@@ -3742,5 +3742,23 @@
   "kind": "(키워드)",
   "title": "OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster",
   "at": "2026-11-26T16:39:21.023990+00:00"
+ },
+ "new york bans ai toys, including those using internet to talk to children": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "New York bans AI toys, including those using internet to talk to children",
+  "at": "2026-11-27T04:00:43.312627+00:00"
+ },
+ "google will make ai agents use its mcp servers. the gmail one can't send email": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
+  "at": "2026-11-27T04:00:43.312627+00:00"
+ },
+ "ai made self-hosting fun again": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI made self-hosting fun again",
+  "at": "2026-11-27T04:00:43.312627+00:00"
  }
 }

@@ -2024,5 +2024,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-26T13:05:31+09:00"
+  },
+  "1572d1e1c176a4f3": {
+    "page_id": "42550b64-1268-81fb-9fd6-d9d08248922f",
+    "title": "OpenAI, GPT-6.2 사용 한도 40% 축소… 청구 오류 수정",
+    "title_en": "OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster",
+    "score": 47.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-27T13:01:18+09:00",
+    "tldr": "OpenAI의 GPT-6.2 사용량 오계산 수정으로 사용자들의 사용 한도 도달 속도가 최대 40% 빨라졌다.",
+    "urls": [
+      "https://twitter.com/thsottiaux/status/2125784147889393806"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-27T13:01:18+09:00"
+  },
+  "9a36b64e1e928bff": {
+    "page_id": "42550b64-1268-81c3-ba8a-e73d9062f16e",
+    "title": "Google, AI 에이전트의 Workspace 접근 시 MCP 서버 사용 의무화",
+    "title_en": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
+    "score": 45.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-27T13:01:54+09:00",
+    "tldr": "Google이 API 약관을 개정해 AI 에이전트의 Workspace 접근 방식을 MCP 서버로 강제한다.",
+    "urls": [
+      "https://techstackups.com/articles/google-workspace-ai-agents-mcp"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-27T13:01:54+09:00"
   }
 }
