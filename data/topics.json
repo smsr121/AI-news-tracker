@@ -3760,5 +3760,29 @@
   "kind": "other",
   "title": "AI made self-hosting fun again",
   "at": "2026-11-27T04:00:43.312627+00:00"
+ },
+ "openai may be in cost control mode": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI may be in cost control mode",
+  "at": "2026-11-27T16:26:47.754064+00:00"
+ },
+ "one guy is doing a hunger strike outside anthropic, currently in his 3rd day": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "One guy is doing a hunger strike outside Anthropic, currently in his 3rd day",
+  "at": "2026-11-27T16:26:47.754064+00:00"
+ },
+ "tracking diseases cured by ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Tracking Diseases Cured by AI",
+  "at": "2026-11-27T16:26:47.754064+00:00"
+ },
+ "the group chat where your ai talks behind your back": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The group chat where your AI talks behind your back",
+  "at": "2026-11-27T16:26:47.754064+00:00"
  }
 }
