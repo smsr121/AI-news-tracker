@@ -3784,5 +3784,23 @@
   "kind": "other",
   "title": "The group chat where your AI talks behind your back",
   "at": "2026-11-27T16:26:47.754064+00:00"
+ },
+ "ai agents now control part of deepmind's compute for gemini experiments": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI agents now control part of DeepMind's compute for Gemini experiments",
+  "at": "2026-11-28T03:49:23.803608+00:00"
+ },
+ "group chat where your ai talks behind your back": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Group chat where your AI talks behind your back",
+  "at": "2026-11-28T03:49:23.803608+00:00"
+ },
+ "ai on brink of making online security useless, mathematicians fear": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI on brink of making online security useless, mathematicians fear",
+  "at": "2026-11-28T03:49:23.803608+00:00"
  }
 }
