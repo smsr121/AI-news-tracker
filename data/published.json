@@ -2066,5 +2066,33 @@
     ],
     "followups": [],
     "last_activity": "2026-11-28T12:49:40+09:00"
+  },
+  "c6ad98147159ef5c": {
+    "page_id": "42750b64-1268-81b3-9d08-ea149e9e3b3c",
+    "title": "개발자 skeeto, C++과 ImGui 기반 경량 AI 코딩 하네스 Prospero 공개",
+    "title_en": "Prospero: Bloat-free, native AI coding harness with ImGui",
+    "score": 44.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-29T11:54:44+09:00",
+    "tldr": "무거운 웹 프레임워크 대신 C++로 작성된 초경량 AI 코딩 하네스 Prospero가 공개되어 저사양 환경에서도 에이전트 구동이 가능해졌다.",
+    "urls": [
+      "https://github.com/skeeto/prospero"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-29T11:54:44+09:00"
+  },
+  "b7f18d41d591cfab": {
+    "page_id": "42750b64-1268-8154-ade6-e03005658f9f",
+    "title": "코딩 에이전트 작업 기록을 통합 시각화하는 SessionGraph 공개",
+    "title_en": "SessionGraph: Visualize all your coding agent sessions in one interactive graph",
+    "score": 44.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-29T11:59:37+09:00",
+    "tldr": "코딩 에이전트의 세션 기록을 로컬 3D 그래프로 시각화하고 통합 검색하는 SessionGraph가 공개됐다.",
+    "urls": [
+      "https://sessiongraph.ai/"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-29T11:59:37+09:00"
   }
 }

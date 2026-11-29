@@ -3820,5 +3820,29 @@
   "kind": "(키워드)",
   "title": "Woman evicted after landlord's AI assistant told her she could delay rent",
   "at": "2026-11-28T15:17:51.973777+00:00"
+ },
+ "prospero: bloat-free, native ai coding harness with imgui": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Prospero: Bloat-free, native AI coding harness with ImGui",
+  "at": "2026-11-29T02:54:22.385914+00:00"
+ },
+ "sessiongraph: visualize all your coding agent sessions in one interactive graph": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "SessionGraph: Visualize all your coding agent sessions in one interactive graph",
+  "at": "2026-11-29T02:54:22.385914+00:00"
+ },
+ "does task framing change how claude code works? a preliminary study": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+  "at": "2026-11-29T02:54:22.385914+00:00"
+ },
+ "gguf llm models with hidden malware on hugging face reached 2400 victims": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+  "at": "2026-11-29T02:54:22.385914+00:00"
  }
 }
