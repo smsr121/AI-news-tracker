@@ -513,6 +513,7 @@
    "https://www.anthropic.com/research/sabotage-evaluations",
    "https://www.anthropic.com/research/scaling-laws-and-interpretability-of-learning-from-repeated-data",
    "https://www.anthropic.com/research/self-replicating-ai",
+   "https://www.anthropic.com/research/server-firmware-vulnerability",
    "https://www.anthropic.com/research/shade-arena-sabotage-monitoring",
    "https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
    "https://www.anthropic.com/research/small-samples-poison",
@@ -552,8 +553,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-25T16:58:04.487065+00:00",
-  "last_count": 504
+  "last_new_at": "2026-11-30T18:46:34.043509+00:00",
+  "last_count": 505
  },
  "meta-ai": {
   "urls": [

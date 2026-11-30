@@ -3880,5 +3880,101 @@
   "kind": "other",
   "title": "Crowdsourcing AI Agents to Solve P Equals NP",
   "at": "2026-11-30T03:16:25.164217+00:00"
+ },
+ "quoting scott aaronson": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Quoting Scott Aaronson",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "perplexity and cloudflare decision models carry china bias": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Perplexity and Cloudflare decision models carry China bias",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "trojanmaxxing: one-shotting vlm backdoors with weight-space programming": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "four federal cases trace $974m in nvidia chips and servers to china": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "anthropic has made a major breakthrough in theoretical cryptanalysis": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "mit cryptography workshop had a panel on \"understanding the anthropic results\"": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "smart biz it builds a cyber coach for small businesses with dots": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "nvidia reportedly cuts gaming gpu supply by another 20-30% for q4": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "netomi unlocks the agentic web for the enterprise": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Netomi unlocks the agentic web for the enterprise",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "introducing mistral multimodal embed": {
+  "T": 1.0,
+  "kind": "(키워드)",
+  "title": "Introducing Mistral Multimodal Embed",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "nvdriver is a clean-room, open-source rust linux kernel driver for nvidia gpus": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "i built an llm where gemini 4 wrote the initial weights as code (97% of bytes)": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "amazon launches ai office apps to challenge microsoft and google": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Amazon launches AI office apps to challenge Microsoft and Google",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "apple strikes deals with news publishers to make siri ai more useful": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "anthropic’s ceo is still calling for someone to put the brakes on ai": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+  "at": "2026-11-30T18:47:00.897151+00:00"
+ },
+ "finding and fixing an 18-year-old vulnerability in server firmware": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
+  "at": "2026-11-30T18:47:00.897151+00:00"
  }
 }
