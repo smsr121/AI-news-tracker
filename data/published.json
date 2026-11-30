@@ -2094,5 +2094,19 @@
     ],
     "followups": [],
     "last_activity": "2026-11-29T11:59:37+09:00"
+  },
+  "5e3b6c9f20fc1150": {
+    "page_id": "42850b64-1268-81da-be9d-f18e5d306ac7",
+    "title": "Google Antigravity CLI 1.5.17, 커스텀 에이전트 사용 시 Gemini 사용량 4배 차감",
+    "title_en": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+    "score": 47.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-11-30T12:17:13+09:00",
+    "tldr": "Google이 CLI 업데이트로 커스텀 에이전트의 토큰 소진율을 4배 올려 사용자 할당량이 순식간에 고갈되고 있다.",
+    "urls": [
+      "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+    ],
+    "followups": [],
+    "last_activity": "2026-11-30T12:17:13+09:00"
   }
 }
