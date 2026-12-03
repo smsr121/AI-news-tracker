@@ -226,6 +226,7 @@
    "https://www.anthropic.com/news/investing-in-energy-to-secure-america-s-ai-future",
    "https://www.anthropic.com/news/ipo-close",
    "https://www.anthropic.com/news/jay-kreps-appointed-to-board-of-directors",
+   "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
    "https://www.anthropic.com/news/kiyoung-choi-representative-director-anthropic-korea",
    "https://www.anthropic.com/news/krishna-rao-joins-anthropic",
    "https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and",
@@ -438,6 +439,7 @@
    "https://www.anthropic.com/research/exploit-evals",
    "https://www.anthropic.com/research/exploring-model-welfare",
    "https://www.anthropic.com/research/features-as-classifiers",
+   "https://www.anthropic.com/research/finding-logic-bugs",
    "https://www.anthropic.com/research/forecasting-rare-behaviors",
    "https://www.anthropic.com/research/formal-verification",
    "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
@@ -446,6 +448,7 @@
    "https://www.anthropic.com/research/global-workspace",
    "https://www.anthropic.com/research/golden-gate-claude",
    "https://www.anthropic.com/research/harness-design-long-running-apps",
+   "https://www.anthropic.com/research/honeytokens",
    "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
    "https://www.anthropic.com/research/how-australia-uses-claude",
    "https://www.anthropic.com/research/how-canada-uses-claude",
@@ -545,6 +548,7 @@
    "https://www.anthropic.com/research/trustworthy-agents",
    "https://www.anthropic.com/research/values-wild",
    "https://www.anthropic.com/research/vibe-physics",
+   "https://www.anthropic.com/research/wellbeing-ai-use",
    "https://www.anthropic.com/research/what-work-can-robots-do",
    "https://www.anthropic.com/research/working-with-ai",
    "https://www.anthropic.com/research/writing-tools-for-agents",
@@ -553,8 +557,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-11-30T18:46:34.043509+00:00",
-  "last_count": 505
+  "last_new_at": "2026-12-03T16:23:16.319722+00:00",
+  "last_count": 509
  },
  "meta-ai": {
   "urls": [
