@@ -477,6 +477,7 @@
    "https://www.anthropic.com/research/many-shot-jailbreaking",
    "https://www.anthropic.com/research/mapping-mind-language-model",
    "https://www.anthropic.com/research/measuring-agent-autonomy",
+   "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
    "https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning",
    "https://www.anthropic.com/research/measuring-model-persuasiveness",
    "https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models",
@@ -558,8 +559,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-04T10:58:00.734582+00:00",
-  "last_count": 510
+  "last_new_at": "2026-12-04T21:53:46.135853+00:00",
+  "last_count": 511
  },
  "meta-ai": {
   "urls": [

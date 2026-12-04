@@ -2166,5 +2166,47 @@
     ],
     "followups": [],
     "last_activity": "2026-12-04T20:15:24+09:00"
+  },
+  "479aad624a0c9377": {
+    "page_id": "42c50b64-1268-815d-a41a-e00c92b4b278",
+    "title": "Qwen, 3B 매개변수만 활성화하는 오픈 모델 ‘Qwen4-35B-A3B’ 공개",
+    "title_en": "Qwen4-35B-A3B",
+    "score": 47.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-05T06:56:44+09:00",
+    "tldr": "Qwen이 3B 활성화 매개변수로 이전 세대를 뛰어넘는 저비용 오픈 AI 모델 `Qwen4-35B-A3B`를 공개했다.",
+    "urls": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-05T06:56:44+09:00"
+  },
+  "5e91394e5e1853ad": {
+    "page_id": "42c50b64-1268-81b4-bd3c-e0ff5a4264c5",
+    "title": "MiniMax, 2.74조 파라미터 오픈 가중치 멀티모달 모델 MiniMax-M4 공개",
+    "title_en": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+    "score": 45.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-05T07:02:24+09:00",
+    "tldr": "MiniMax가 2.74조 파라미터 MoE 모델 MiniMax-M4를 공개하며 비-엔비디아 하드웨어 기반 고효율 추론을 제시했다.",
+    "urls": [
+      "https://github.com/MiniMax-AI/MiniMax-M4"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-05T07:02:24+09:00"
+  },
+  "aebbfcc22f9e3942": {
+    "page_id": "42c50b64-1268-81df-9455-d1d4664975fb",
+    "title": "Mistral Cloud, Z.ai의 신규 코딩·에이전트 AI 모델 'GLM-5.4' 출시 당일 제공",
+    "title_en": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-05T07:03:49+09:00",
+    "tldr": "Mistral Cloud가 Z.ai의 신규 AI 모델 GLM-5.4를 출시 당일 도입해 유럽 인프라 기반 에이전트 환경을 넓혔다.",
+    "urls": [
+      "https://mistral.ai/news/glm-5-4"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-05T07:03:49+09:00"
   }
 }
