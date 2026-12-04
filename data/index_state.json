@@ -321,6 +321,7 @@
    "https://www.anthropic.com/news/where-stand-department-war",
    "https://www.anthropic.com/news/widening-conversation-ai",
    "https://www.anthropic.com/news/zoom-partnership-and-investment",
+   "https://www.anthropic.com/research/2026-midterms",
    "https://www.anthropic.com/research/2028-ai-leadership",
    "https://www.anthropic.com/research/81k-economics",
    "https://www.anthropic.com/research/AI-assistance-coding-skills",
@@ -557,8 +558,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-03T16:23:16.319722+00:00",
-  "last_count": 509
+  "last_new_at": "2026-12-04T10:58:00.734582+00:00",
+  "last_count": 510
  },
  "meta-ai": {
   "urls": [

@@ -2108,5 +2108,63 @@
     ],
     "followups": [],
     "last_activity": "2026-11-30T12:17:13+09:00"
+  },
+  "a65a484546ff728e": {
+    "page_id": "42c50b64-1268-811b-8244-c989286a562d",
+    "title": "Google DeepMind, 암 연구용 AI 모델 'CellGemma' 공개",
+    "title_en": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "score": 78.8,
+    "published_by": "점수",
+    "published_at": "2026-12-04T20:05:59+09:00",
+    "tldr": "Google DeepMind가 약물에 대한 세포 반응을 가상으로 예측해 암 치료제 탐색을 돕는 AI 모델 CellGemma를 공개했다.",
+    "urls": [
+      "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+      "https://deepmind.google/models/gemma/cellgemma"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-04T20:05:59+09:00"
+  },
+  "5bd1befd09e03063": {
+    "page_id": "42c50b64-1268-81c6-8834-e2bbe3f9f4a9",
+    "title": "OpenAI·구글·애플 등 8개 IT 기업, 양자후 암호 전환 공동 성명 발표",
+    "title_en": "Joint statement on transition to post-quantum cryptography",
+    "score": 67.1,
+    "published_by": "점수",
+    "published_at": "2026-12-04T20:11:50+09:00",
+    "tldr": "빅테크 8개사가 미국 정부의 양자후 암호 표준 전환 지침을 지지하고 조속한 이전을 위해 협력한다.",
+    "urls": [
+      "https://openai.com/index/joint-statement-post-quantum-cryptography"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-04T20:11:50+09:00"
+  },
+  "47bb3376ffa7931e": {
+    "page_id": "42c50b64-1268-81c7-a650-c5b01b930589",
+    "title": "Mistral, 1.2B 멀티모달 임베딩 모델 Clipstral 공개",
+    "title_en": "Introducing Mistral Multimodal Embed",
+    "score": 53.1,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-04T20:13:38+09:00",
+    "tldr": "Mistral이 이미지·동영상·다국어를 통합 검색하는 오픈소스 임베딩 모델 Clipstral을 출시했다.",
+    "urls": [
+      "https://mistral.ai/news/mistral-crash-dynamics",
+      "https://mistral.ai/news/mistral-multimodal-embed"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-04T20:13:38+09:00"
+  },
+  "e7398d2446d88f07": {
+    "page_id": "42c50b64-1268-8130-bc24-c1050c775c71",
+    "title": "Jason A. Donenfeld, AI 암호 해독 위협에 대응해 WireGuard v2 개발 착수",
+    "title_en": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+    "score": 47.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-04T20:15:24+09:00",
+    "tldr": "AI 기반 암호 해독 위협에 맞서 WireGuard가 사전 공유 키 사용을 권장하고 차세대 프로토콜 개발에 나섰다.",
+    "urls": [
+      "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-04T20:15:24+09:00"
   }
 }
