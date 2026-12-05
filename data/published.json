@@ -2208,5 +2208,34 @@
     ],
     "followups": [],
     "last_activity": "2026-12-05T07:03:49+09:00"
+  },
+  "bbca157462792c02": {
+    "page_id": "42d50b64-1268-81ae-8197-d3eea58b0229",
+    "title": "NVIDIA, GTC D.C.서 양자·로봇·핵융합 통합 AI 생태계 발표",
+    "title_en": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+    "score": 59.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-12-06T00:28:01+09:00",
+    "tldr": "NVIDIA가 양자 오류 수정과 물리적 AI, 핵융합 시뮬레이션을 아우르는 신기술 생태계를 공개했다.",
+    "urls": [
+      "https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers",
+      "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce",
+      "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai",
+      "https://blogs.nvidia.com/blog/genesis-mission-fusion-research",
+      "https://blogs.nvidia.com/blog/geonemo-open-toolkit",
+      "https://blogs.nvidia.com/blog/grid-data-centers",
+      "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security",
+      "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models",
+      "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian",
+      "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research",
+      "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26",
+      "https://blogs.nvidia.com/blog/open-model-risk-management-framework",
+      "https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction",
+      "https://blogs.nvidia.com/blog/wireless-networks-physical-ai",
+      "https://interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+      "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-06T00:28:01+09:00"
   }
 }

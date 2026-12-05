@@ -4474,5 +4474,23 @@
   "kind": "other",
   "title": "C64 3D first person game written in assembly by an LLM",
   "at": "2026-12-05T03:28:39.287680+00:00"
+ },
+ "openai's matrix multiplication paper solved a harder problem in computer science": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+  "at": "2026-12-05T15:26:31.054116+00:00"
+ },
+ "my openai dot made a discovery without me asking": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "My OpenAI Dot made a discovery without me asking",
+  "at": "2026-12-05T15:26:31.054116+00:00"
+ },
+ "openai math papers: exotic four-spheres, smooth poincaré conjecture false": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
+  "at": "2026-12-05T15:26:31.054116+00:00"
  }
 }
