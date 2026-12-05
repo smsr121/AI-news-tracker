@@ -4450,5 +4450,29 @@
   "kind": "other",
   "title": "Measuring model capabilities for pacing the frontier",
   "at": "2026-12-04T21:55:24.439203+00:00"
+ },
+ "sierra completes 3 months of work in 2 days with codex": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Sierra completes 3 months of work in 2 days with Codex",
+  "at": "2026-12-05T03:28:39.287680+00:00"
+ },
+ "fears over openai missing revenue targets prompt tech sell-off": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+  "at": "2026-12-05T03:28:39.287680+00:00"
+ },
+ "anthropic’s claude still falls for old jailbreak exploits": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",
+  "at": "2026-12-05T03:28:39.287680+00:00"
+ },
+ "c64 3d first person game written in assembly by an llm": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "C64 3D first person game written in assembly by an LLM",
+  "at": "2026-12-05T03:28:39.287680+00:00"
  }
 }
