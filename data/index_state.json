@@ -226,6 +226,7 @@
    "https://www.anthropic.com/news/investing-in-energy-to-secure-america-s-ai-future",
    "https://www.anthropic.com/news/ipo-close",
    "https://www.anthropic.com/news/jay-kreps-appointed-to-board-of-directors",
+   "https://www.anthropic.com/news/joint-statement-cryptography",
    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
    "https://www.anthropic.com/news/kiyoung-choi-representative-director-anthropic-korea",
    "https://www.anthropic.com/news/krishna-rao-joins-anthropic",
@@ -559,8 +560,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-04T21:53:46.135853+00:00",
-  "last_count": 511
+  "last_new_at": "2026-12-06T03:04:49.985118+00:00",
+  "last_count": 512
  },
  "meta-ai": {
   "urls": [

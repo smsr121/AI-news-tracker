@@ -2133,10 +2133,20 @@
     "published_at": "2026-12-04T20:11:50+09:00",
     "tldr": "빅테크 8개사가 미국 정부의 양자후 암호 표준 전환 지침을 지지하고 조속한 이전을 위해 협력한다.",
     "urls": [
-      "https://openai.com/index/joint-statement-post-quantum-cryptography"
+      "https://anthropic.com/news/joint-statement-cryptography",
+      "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic",
+      "https://theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
     ],
-    "followups": [],
-    "last_activity": "2026-12-04T20:11:50+09:00"
+    "followups": [
+      {
+        "page_id": "42e50b64-1268-8150-b13b-d01b4d9e17a1",
+        "label": "12/6",
+        "at": "2026-12-06T12:05:07+09:00"
+      }
+    ],
+    "last_activity": "2026-12-06T12:05:07+09:00"
   },
   "47bb3376ffa7931e": {
     "page_id": "42c50b64-1268-81c7-a650-c5b01b930589",
@@ -2237,5 +2247,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-06T00:28:01+09:00"
+  },
+  "82e48de6d5fb94d1": {
+    "page_id": "42e50b64-1268-81fa-98c9-dd528a4dae9c",
+    "title": "Andon Labs, AI 실전 창업 벤치마크 MMM-Bench 공개",
+    "title_en": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
+    "score": 46.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-06T12:05:23+09:00",
+    "tldr": "AI 모델 3종에 1,000달러씩 주고 창업시킨 결과 15개 사업 모두 적자를 냈다.",
+    "urls": [
+      "https://andonlabs.com/evals/mmm-bench"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-06T12:05:23+09:00"
   }
 }

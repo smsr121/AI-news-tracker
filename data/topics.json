@@ -4492,5 +4492,23 @@
   "kind": "other",
   "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
   "at": "2026-12-05T15:26:31.054116+00:00"
+ },
+ "bitcoin drops below $50k on fears ai will crack its encryption": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Bitcoin drops below $50k on fears AI will crack its encryption",
+  "at": "2026-12-06T03:04:59.341243+00:00"
+ },
+ "who is accountable for the acts of ai systems?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Who is accountable for the acts of AI systems?",
+  "at": "2026-12-06T03:04:59.341243+00:00"
+ },
+ "make me a million-bench: a benchmark where ais build companies in the real world": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
+  "at": "2026-12-06T03:04:59.341243+00:00"
  }
 }
