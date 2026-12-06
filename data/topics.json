@@ -4510,5 +4510,41 @@
   "kind": "new_release",
   "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
   "at": "2026-12-06T03:04:59.341243+00:00"
+ },
+ "openai mcpfs: mcp filesystem tools": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "OpenAI mcpfs: MCP Filesystem Tools",
+  "at": "2026-12-06T15:28:51.262003+00:00"
+ },
+ "ai cyberattack on the government of canada has left defence vulnerable": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI Cyberattack on the Government of Canada has left defence vulnerable",
+  "at": "2026-12-06T15:28:51.262003+00:00"
+ },
+ "mistral vibe: the coding agent for chonky codebases": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Mistral Vibe: The coding agent for chonky codebases",
+  "at": "2026-12-06T15:28:51.262003+00:00"
+ },
+ "google rushed to swap chrome p-256 key 11 days before nsa ai crypto warning": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning",
+  "at": "2026-12-06T15:28:51.262003+00:00"
+ },
+ "anthropic is not living up to its ideals": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic is not living up to its ideals",
+  "at": "2026-12-06T15:28:51.262003+00:00"
+ },
+ "brazil sends google the bill for youtube's fake ai doctors": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Brazil Sends Google the Bill for YouTube's Fake AI Doctors",
+  "at": "2026-12-06T15:28:51.262003+00:00"
  }
 }

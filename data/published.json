@@ -2261,5 +2261,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-06T12:05:23+09:00"
+  },
+  "415333925118b1a8": {
+    "page_id": "42e50b64-1268-81d3-8431-cbcc14ea8307",
+    "title": "Mistral AI, 코딩 에이전트 Vibe 출시 및 Le Chat 통합",
+    "title_en": "Mistral Vibe: The coding agent for chonky codebases",
+    "score": 46.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-07T00:29:18+09:00",
+    "tldr": "Mistral AI가 대규모 코드베이스용 에이전트 Vibe를 출시하고 기존 Chat 서비스를 일원화했다.",
+    "urls": [
+      "https://mistral.ai/products/vibe"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-07T00:29:18+09:00"
+  },
+  "31a5d4a34c0336ac": {
+    "page_id": "42e50b64-1268-81d0-bf37-de8bfcb773c5",
+    "title": "OpenAI, MCP 서버를 파일시스템으로 연결하는 `mcpfs` 공개",
+    "title_en": "OpenAI mcpfs: MCP Filesystem Tools",
+    "score": 44.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-07T00:32:26+09:00",
+    "tldr": "OpenAI가 MCP 서버를 파일시스템으로 마운트하는 데모를 공개해 AI 에이전트의 도구 탐색 방식을 단순화했다.",
+    "urls": [
+      "https://github.com/openai/mcpfs"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-07T00:32:26+09:00"
   }
 }
