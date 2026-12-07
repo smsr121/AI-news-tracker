@@ -4564,5 +4564,47 @@
   "kind": "other",
   "title": "LLM UI smells and how to avoid them",
   "at": "2026-12-07T03:10:39.152545+00:00"
+ },
+ "introducing mistral crash dynamics.": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Introducing Mistral Crash Dynamics.",
+  "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "introducing mid-conversation instructions in the gemini api": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Introducing mid-conversation instructions in the Gemini API",
+  "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "openai trails internal targets in year-end push to increase revenue": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI trails internal targets in year-end push to increase revenue",
+  "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "openai's cfo reveals \"$3b ad run rate\" was annualized off one day": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off one day",
+  "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "learnings from running an llm honeypot network": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Learnings from running an LLM honeypot network",
+  "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "studybolt – every ai study tool combined into one platform": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "StudyBolt – Every AI study tool combined into one platform",
+  "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "claude now burns your own tokens preparing bug reports for anthropic": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+  "at": "2026-12-07T18:51:18.265983+00:00"
  }
 }

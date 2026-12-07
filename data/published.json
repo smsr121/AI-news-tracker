@@ -2289,5 +2289,62 @@
     ],
     "followups": [],
     "last_activity": "2026-12-07T00:32:26+09:00"
+  },
+  "a433a1cb678b1666": {
+    "page_id": "42f50b64-1268-819b-a6e5-ebb456046cb4",
+    "title": "AI가 만든 웹 화면의 디테일 결함… 'LLM UI Smells' 가이드 공개",
+    "title_en": "LLM UI smells and how to avoid them",
+    "score": 61.7,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-12-08T03:51:56+09:00",
+    "tldr": "개발자 Taylor Finley가 AI가 생성한 웹 UI의 불필요한 장식과 문구 결함을 진단하고 해결하는 가이드를 공개했다.",
+    "urls": [
+      "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "https://simonwillison.net/2026/Dec/7/llm-ui-smells"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-08T03:51:56+09:00"
+  },
+  "4346a676d698d15a": {
+    "page_id": "42f50b64-1268-81eb-806d-c8c04f351f08",
+    "title": "Google, Gemini API에 대화 중 시스템 지침 변경 기능 추가",
+    "title_en": "Introducing mid-conversation instructions in the Gemini API",
+    "score": 57.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-08T03:53:27+09:00",
+    "tldr": "Google이 Gemini API에서 프롬프트 캐시를 유지하며 대화 중간에 지침과 도구를 변경하는 기능을 공개했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-08T03:53:27+09:00"
+  },
+  "0bd986effd759336": {
+    "page_id": "42f50b64-1268-818a-a92b-f7d3b5202584",
+    "title": "Anthropic의 Claude Code, 사용자 토큰으로 버그 리포트 작성해 논란",
+    "title_en": "Claude now burns your own tokens preparing bug reports for Anthropic",
+    "score": 47.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-08T03:54:08+09:00",
+    "tldr": "Claude Code가 사용자 동의 없이 자체 토큰을 소비해 개발사에 보낼 피드백을 작성하는 것으로 나타나 반발을 사고 있다.",
+    "urls": [
+      "https://twitter.com/game00dev/status/2129709935953076495"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-08T03:54:08+09:00"
+  },
+  "d9f3aba65c6551eb": {
+    "page_id": "42f50b64-1268-81bb-bca0-c57ae7807b79",
+    "title": "StudyBolt, 노트 작성부터 면접 대비까지 통합한 AI 학습 플랫폼 출시",
+    "title_en": "StudyBolt – Every AI study tool combined into one platform",
+    "score": 45.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-08T03:54:33+09:00",
+    "tldr": "StudyBolt가 다양한 학습 및 글쓰기 AI 도구를 단일 플랫폼으로 통합해 제공한다.",
+    "urls": [
+      "https://studybolt.ai/"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-08T03:54:33+09:00"
   }
 }
