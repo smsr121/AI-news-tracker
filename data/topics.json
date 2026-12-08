@@ -4606,5 +4606,35 @@
   "kind": "product_change",
   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
   "at": "2026-12-07T18:51:18.265983+00:00"
+ },
+ "america’s industrial expansion accelerates with nvidia and partners, supporting chip production, jobs and local supplier": {
+  "T": 0.0,
+  "kind": "(키워드)",
+  "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Supplier",
+  "at": "2026-12-08T07:29:19.043160+00:00"
+ },
+ "nepotism at anthropic": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Nepotism at Anthropic",
+  "at": "2026-12-08T07:29:19.043160+00:00"
+ },
+ "time to replace the managers with ai?": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Time to Replace the Managers with AI?",
+  "at": "2026-12-08T07:29:19.043160+00:00"
+ },
+ "what ai math is like: a look into the sub-n-log-n multiplication algorithm": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+  "at": "2026-12-08T07:29:19.043160+00:00"
+ },
+ "can coding agents accelerate social science?": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Can coding agents accelerate social science?",
+  "at": "2026-12-08T07:29:19.043160+00:00"
  }
 }

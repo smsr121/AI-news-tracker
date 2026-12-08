@@ -524,6 +524,7 @@
    "https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
    "https://www.anthropic.com/research/small-samples-poison",
    "https://www.anthropic.com/research/smart-contracts",
+   "https://www.anthropic.com/research/social-science-rct",
    "https://www.anthropic.com/research/softmax-linear-units",
    "https://www.anthropic.com/research/specific-versus-general-principles-for-constitutional-ai",
    "https://www.anthropic.com/research/statistical-approach-to-model-evals",
@@ -553,6 +554,7 @@
    "https://www.anthropic.com/research/vibe-physics",
    "https://www.anthropic.com/research/wellbeing-ai-use",
    "https://www.anthropic.com/research/what-work-can-robots-do",
+   "https://www.anthropic.com/research/working-papers/2026-03",
    "https://www.anthropic.com/research/working-with-ai",
    "https://www.anthropic.com/research/writing-tools-for-agents",
    "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
@@ -560,8 +562,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-06T03:04:49.985118+00:00",
-  "last_count": 512
+  "last_new_at": "2026-12-08T07:27:46.171786+00:00",
+  "last_count": 514
  },
  "meta-ai": {
   "urls": [
