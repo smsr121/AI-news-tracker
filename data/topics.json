@@ -4636,5 +4636,77 @@
   "kind": "(키워드)",
   "title": "Can coding agents accelerate social science?",
   "at": "2026-12-08T07:29:19.043160+00:00"
+ },
+ "podcast #21: amazon's ergo open model, us-china gap check-in, escalating geopolitics, and 2027 rsi predictions": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "nyc schools shut off ai features in google search: 'we are taking a stand'": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "NYC Schools Shut Off AI Features in Google Search: 'We Are Taking a Stand'",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "ai circular financing, mapped: is there an ai bubble?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI circular financing, mapped: is there an AI bubble?",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "neural deformable optimizer: a learned iterative solver for cloth simulation": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "millennium expands access to openai models and expertise": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Millennium expands access to OpenAI models and expertise",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "perplexity builds and secures ai search with codex and daybreak": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "new york times sues spacex over grok copyright infringement": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "New York Times sues SpaceX over Grok copyright infringement",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "nano banana 3 brings precise creative control to your images": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Nano Banana 3 brings precise creative control to your images",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "google’s nano banana 3 ai image generator can match your custom style": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "scaling a coordinated response to critical vulnerabilities": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Scaling a coordinated response to critical vulnerabilities",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "anthropic bans use of claude to research vulnerabilities in widely used encryption": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+  "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "using claude to find a new dwarf planet candidate in public telescope data": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Using Claude to find a new dwarf planet candidate in public telescope data",
+  "at": "2026-12-09T00:36:05.620928+00:00"
  }
 }

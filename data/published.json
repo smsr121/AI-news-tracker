@@ -2346,5 +2346,35 @@
     ],
     "followups": [],
     "last_activity": "2026-12-08T03:54:33+09:00"
+  },
+  "2d39319980d2f459": {
+    "page_id": "43150b64-1268-81c5-aa96-d82b186de660",
+    "title": "NYT, SpaceX 상대로 AI 챗봇 'Grok' 저작권 침해 소송 제기",
+    "title_en": "New York Times sues SpaceX over Grok copyright infringement",
+    "score": 47.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-12-09T09:39:10+09:00",
+    "tldr": "NYT가 자사 기사를 무단 사용해 'Grok'을 학습·운용했다며 SpaceX를 고소하고 AI 모델 파기를 요구했다.",
+    "urls": [
+      "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories",
+      "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work",
+      "https://theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-09T09:39:10+09:00"
+  },
+  "dd70f690ead13d28": {
+    "page_id": "43150b64-1268-817b-b926-d9e91d5becc0",
+    "title": "**Vitalik Buterin**, AI가 발견한 정수 곱셈 알고리즘 분석과 한계 지적",
+    "title_en": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+    "score": 45.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-09T09:39:30+09:00",
+    "tldr": "**Vitalik Buterin**이 AI의 $O(n \\log n)$ 미만 정수 곱셈 알고리즘을 분석하며 갈락틱 알고리즘의 한계를 짚었다.",
+    "urls": [
+      "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-09T09:39:30+09:00"
   }
 }

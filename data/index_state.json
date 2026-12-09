@@ -488,6 +488,7 @@
    "https://www.anthropic.com/research/mythos-preview",
    "https://www.anthropic.com/research/n-days",
    "https://www.anthropic.com/research/natural-language-autoencoders",
+   "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
    "https://www.anthropic.com/research/next-generation-constitutional-classifiers",
    "https://www.anthropic.com/research/nuclear-safeguards-for-ai",
    "https://www.anthropic.com/research/off-switch-dual-use",
@@ -562,8 +563,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-08T07:27:46.171786+00:00",
-  "last_count": 514
+  "last_new_at": "2026-12-09T00:35:17.924061+00:00",
+  "last_count": 515
  },
  "meta-ai": {
   "urls": [
