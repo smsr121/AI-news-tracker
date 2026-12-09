@@ -4708,5 +4708,83 @@
   "kind": "promo",
   "title": "Using Claude to find a new dwarf planet candidate in public telescope data",
   "at": "2026-12-09T00:36:05.620928+00:00"
+ },
+ "joint statement from openai and anthropic on recent advances in cryptography": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "show hn: frostbyte – a lightweight linear alternative for you and claude code": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "jeveration: a frozen vision-language model –> 512 px image as one decision": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "local llm development is here?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Local LLM development is here?",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "anthropic makes first payment in record £1.1b settlement": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic makes first payment in record £1.1B settlement",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "state of ai, 2026": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "State of AI, 2026",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "copilot fusion": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Copilot Fusion",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "un cri de cœur chiffré: restricting llm usage for cryptography research is bad": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "why are we taking ai executives seriously?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Why are we taking AI executives seriously?",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "how mazda and openai are rethinking automotive design with astra": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "the political economy of multi-agent governance": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The political economy of multi-agent governance",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "an evidence review of worker retraining": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "An Evidence Review of Worker Retraining",
+  "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "economic scenarios for transformative ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Economic Scenarios for Transformative AI",
+  "at": "2026-12-09T20:21:03.863656+00:00"
  }
 }

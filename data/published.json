@@ -2134,9 +2134,11 @@
     "tldr": "빅테크 8개사가 미국 정부의 양자후 암호 표준 전환 지침을 지지하고 조속한 이전을 위해 협력한다.",
     "urls": [
       "https://anthropic.com/news/joint-statement-cryptography",
+      "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
       "https://openai.com/index/joint-statement-post-quantum-cryptography",
       "https://openai.com/index/joint-statement-recent-advances-cryptography",
       "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic",
+      "https://technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away",
       "https://theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
     ],
     "followups": [
@@ -2144,9 +2146,14 @@
         "page_id": "42e50b64-1268-8150-b13b-d01b4d9e17a1",
         "label": "12/6",
         "at": "2026-12-06T12:05:07+09:00"
+      },
+      {
+        "page_id": "43150b64-1268-81d3-9b6e-d164cbc2389f",
+        "label": "12/10",
+        "at": "2026-12-10T05:22:15+09:00"
       }
     ],
-    "last_activity": "2026-12-06T12:05:07+09:00"
+    "last_activity": "2026-12-10T05:22:15+09:00"
   },
   "47bb3376ffa7931e": {
     "page_id": "42c50b64-1268-81c7-a650-c5b01b930589",
@@ -2376,5 +2383,47 @@
     ],
     "followups": [],
     "last_activity": "2026-12-09T09:39:30+09:00"
+  },
+  "f58d010746dbdb64": {
+    "page_id": "43150b64-1268-8110-9aec-f6a4162fe617",
+    "title": "GitHub, 코딩 에이전트 'Copilot Fusion' 출시",
+    "title_en": "Copilot Fusion",
+    "score": 46.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-10T05:25:10+09:00",
+    "tldr": "작업마다 최적 모델을 자동 조합해 비용은 3분의 1로 낮추고 코딩 성능 1위를 기록했다.",
+    "urls": [
+      "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-10T05:25:10+09:00"
+  },
+  "8178e812bfaaea7f": {
+    "page_id": "43150b64-1268-8143-b311-ff819151ebf3",
+    "title": "연구진, 1회 연산으로 512px 이미지 만드는 AI 'Jeveration' 공개",
+    "title_en": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+    "score": 44.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-10T05:25:45+09:00",
+    "tldr": "단 한 번의 연산으로 512px 이미지를 78ms 만에 생성·처리하는 통합 AI 모델 Jeveration이 공개됐다.",
+    "urls": [
+      "https://carol-lyh.github.io/Jeveration"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-10T05:25:45+09:00"
+  },
+  "c7f4e97f9ef11b7b": {
+    "page_id": "43150b64-1268-81fe-947e-caeb1700c22d",
+    "title": "Frostbyte, AI 에이전트 연동 프로젝트 관리 도구 공개",
+    "title_en": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
+    "score": 44.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-10T05:26:24+09:00",
+    "tldr": "사람과 코딩 에이전트가 MCP로 작업 상태를 실시간 공유하는 경량 Linear 대안이 나왔다.",
+    "urls": [
+      "https://getfrostbyte.dev/?via=hn"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-10T05:26:24+09:00"
   }
 }
