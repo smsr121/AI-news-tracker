@@ -4786,5 +4786,65 @@
   "kind": "other",
   "title": "Economic Scenarios for Transformative AI",
   "at": "2026-12-09T20:21:03.863656+00:00"
+ },
+ "why i worry about superhuman ai persuasion": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Why I worry about superhuman AI persuasion",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "doj links megaspeed to alleged nvidia chip smuggling": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "ai made me quit my developer career": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI made me quit my developer career",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "our policy now prohibits using claude to research ways to break cryptography": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Our policy now prohibits using Claude to research ways to break cryptography",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "how much water and electricity does ai use?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How much water and electricity does AI use?",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "americans sour on nvidia ceo huang, skeptical of ai, reuters/ipsos poll finds": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Americans sour on Nvidia CEO Huang, skeptical of AI, Reuters/Ipsos poll finds",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "theta – a foundation model trained on neural network weights directly": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Theta – A foundation model trained on neural network weights directly",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "anthropic tries to block claude from being used to crack security systems": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Anthropic tries to block Claude from being used to crack security systems",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "openai and moonshot partner to introduce earlier interventions to help prevent violence-related harm": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+  "at": "2026-12-10T10:15:02.688630+00:00"
+ },
+ "kimi k3.1 pro performs comparably to claude mythos 5 on our new cyber ranges": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+  "at": "2026-12-10T10:15:02.688630+00:00"
  }
 }
