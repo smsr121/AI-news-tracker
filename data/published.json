@@ -2425,5 +2425,47 @@
     ],
     "followups": [],
     "last_activity": "2026-12-10T05:26:24+09:00"
+  },
+  "d07834eb3d561c92": {
+    "page_id": "43350b64-1268-81ae-b3db-f8a705172579",
+    "title": "OpenAI, ChatGPT 질문당 전력·물 소비량 실측치 첫 공개",
+    "title_en": "How much water and electricity does AI use?",
+    "score": 65.7,
+    "published_by": "점수",
+    "published_at": "2026-12-11T16:03:09+09:00",
+    "tldr": "OpenAI가 ChatGPT 질의 1회당 전력과 데이터센터 직접·간접 물 소비 실측치를 발표했다.",
+    "urls": [
+      "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-11T16:03:09+09:00"
+  },
+  "e472e806ce2378d4": {
+    "page_id": "43350b64-1268-8148-bd4d-d3c269304b11",
+    "title": "Google, AI Ultra 구독자에게 서드파티 코딩 에이전트 연동 지원",
+    "title_en": "Try your Google AI Ultra plan in eligible coding agents",
+    "score": 56.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-11T16:03:34+09:00",
+    "tldr": "Google이 AI Ultra 구독자가 별도 한도로 Amp 등 외부 코딩 에이전트에서 Gemini 4를 쓰도록 시범 연동을 시작했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-11T16:03:34+09:00"
+  },
+  "4b9f1658a18c9b77": {
+    "page_id": "43350b64-1268-817f-b9ab-d40356dfe533",
+    "title": "AISI, 오픈소스 Kimi K3.1 Pro가 Claude Mythos 5급 사이버 공격력 달성 발표",
+    "title_en": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+    "score": 46.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-11T16:06:32+09:00",
+    "tldr": "영국 AISI 평가 결과 오픈소스 AI의 사이버 공격 능력이 4~7개월 시차를 두고 폐쇄형 최첨단 모델 수준에 도달했다.",
+    "urls": [
+      "https://aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-11T16:06:32+09:00"
   }
 }
