@@ -2467,5 +2467,61 @@
     ],
     "followups": [],
     "last_activity": "2026-12-11T16:06:32+09:00"
+  },
+  "c530ccf1893932c2": {
+    "page_id": "43450b64-1268-8111-b77d-c35fa38e7670",
+    "title": "OpenAI, 음성과 영상을 직접 인식하는 플래그십 모델 GPT-6.3 Astra 공개",
+    "title_en": "Introducing GPT‑6.3 Astra",
+    "score": 68.3,
+    "published_by": "점수",
+    "published_at": "2026-12-12T16:00:03+09:00",
+    "tldr": "OpenAI가 음성과 영상 프레임을 토큰으로 직접 처리해 성능을 높이고 작업 비용을 낮춘 GPT-6.3 Astra를 출시했다.",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-6-3-astra"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-12T16:00:03+09:00"
+  },
+  "3ac70b86c0c6f108": {
+    "page_id": "43450b64-1268-8106-97bb-f5820aa21fb5",
+    "title": "Google, 새 음성인식 모델 Gemini Transcribe 1 공개",
+    "title_en": "Gemini Transcribe 1",
+    "score": 47.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-12T16:00:58+09:00",
+    "tldr": "Google이 실시간 스트리밍과 8시간 오디오를 지원하는 새 음성인식 모델 2종을 발표했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-12T16:00:58+09:00"
+  },
+  "8ebb679cf8c9a0df": {
+    "page_id": "43450b64-1268-8196-8dfb-f928b59a424d",
+    "title": "Grafana Labs, 관측성 특화 오픈 가중치 모델 공개",
+    "title_en": "Grafana introduces open-weight models for Observability",
+    "score": 46.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-12T16:01:50+09:00",
+    "tldr": "Grafana가 자체 구축 가능한 관측성 및 에이전트 검증용 오픈 모델을 공개해 원격측정 데이터 유출 없이 AI를 운영할 수 있게 됐다.",
+    "urls": [
+      "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-12T16:01:50+09:00"
+  },
+  "d613713582a82efc": {
+    "page_id": "43450b64-1268-81c9-9f3c-f0f05ccaf71d",
+    "title": "BaaRai, 증적 기반 자율 침투 테스트 도구 ARTEX 공개",
+    "title_en": "Artex: AI autonomous penetration testing system",
+    "score": 45.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-12T16:03:38+09:00",
+    "tldr": "증적을 남기는 자율 침투 테스트 오픈소스가 공개되어 공격과 방어 장벽을 낮췄다.",
+    "urls": [
+      "https://github.com/BaaRai/ARTEX"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-12T16:03:38+09:00"
   }
 }
