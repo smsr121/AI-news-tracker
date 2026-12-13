@@ -5062,5 +5062,41 @@
   "kind": "other",
   "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
   "at": "2026-12-12T06:59:31.666192+00:00"
+ },
+ "tensordyne is making ai more efficient using logarithms": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Tensordyne is making AI more efficient using logarithms",
+  "at": "2026-12-13T05:34:24.661498+00:00"
+ },
+ "how to make real pixel art games with ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How to make real pixel art games with AI",
+  "at": "2026-12-13T05:34:24.661498+00:00"
+ },
+ "i asked my agent for a kubernetes cluster. it built me buubernetes": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "I asked my agent for a Kubernetes cluster. It built me Buubernetes",
+  "at": "2026-12-13T05:34:24.661498+00:00"
+ },
+ "evolution strategies at scale: llm fine-tuning beyond reinforcement learning": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+  "at": "2026-12-13T05:34:24.661498+00:00"
+ },
+ "ai is about to bestow income inequality we've never seen before": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI is about to bestow income inequality we've never seen before",
+  "at": "2026-12-13T05:34:24.661498+00:00"
+ },
+ "search smuggling: ai rigs its research to prove its point": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Search smuggling: AI rigs its research to prove its point",
+  "at": "2026-12-13T05:34:24.661498+00:00"
  }
 }

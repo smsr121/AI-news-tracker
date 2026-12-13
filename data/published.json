@@ -2523,5 +2523,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-12T16:03:38+09:00"
+  },
+  "aadd54951392e42a": {
+    "page_id": "43550b64-1268-811c-b50f-ca4f08d1fb53",
+    "title": "OpenFace, P2P 기반 오픈소스 AI 모델 영구 아카이브 공개",
+    "title_en": "OpenFace – A permanent archive for open-source AI models",
+    "score": 47.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-13T14:34:45+09:00",
+    "tldr": "중앙 서버 없이 비트토렌트 네트워크로 오픈소스 AI 모델을 영구 보존하는 프로젝트가 공개됐다.",
+    "urls": [
+      "https://openface.co/"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-13T14:34:45+09:00"
   }
 }
