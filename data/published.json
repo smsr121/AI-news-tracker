@@ -2537,5 +2537,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-13T14:34:45+09:00"
+  },
+  "2260d27773aedc98": {
+    "page_id": "43550b64-1268-819d-a471-f3461b2bc17e",
+    "title": "개발자 baursha가 1700년부터의 AI 역사를 담은 'AI Era'를 공개했다.",
+    "title_en": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
+    "score": 44.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-14T06:08:24+09:00",
+    "tldr": "1700년부터 현재까지 AI 주요 사건을 정리한 타임라인 프로젝트로, 인간과 AI 에이전트가 함께 역사를 기록한다.",
+    "urls": [
+      "https://eraofai.org/"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-14T06:08:24+09:00"
   }
 }
