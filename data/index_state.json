@@ -256,6 +256,7 @@
    "https://www.anthropic.com/news/partnering-with-scale",
    "https://www.anthropic.com/news/partnerships",
    "https://www.anthropic.com/news/paul-smith-to-join-anthropic",
+   "https://www.anthropic.com/news/physical-ai",
    "https://www.anthropic.com/news/policy",
    "https://www.anthropic.com/news/policy-recap-q4-2023",
    "https://www.anthropic.com/news/political-even-handedness",
@@ -418,6 +419,8 @@
    "https://www.anthropic.com/research/donating-open-source-petri",
    "https://www.anthropic.com/research/early-progress-drug-development",
    "https://www.anthropic.com/research/ecdsa-curve-origins",
+   "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+   "https://www.anthropic.com/research/economic-index-december-2026-report",
    "https://www.anthropic.com/research/economic-index-geography",
    "https://www.anthropic.com/research/economic-index-june-2026-report",
    "https://www.anthropic.com/research/economic-index-march-2026-report",
@@ -569,8 +572,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-11T07:01:12.036974+00:00",
-  "last_count": 521
+  "last_new_at": "2026-12-15T11:15:17.888463+00:00",
+  "last_count": 524
  },
  "meta-ai": {
   "urls": [

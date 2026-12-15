@@ -2551,5 +2551,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-14T06:08:24+09:00"
+  },
+  "db0dc8bb8f489155": {
+    "page_id": "43750b64-1268-81c6-8307-dbddbd50bc0e",
+    "title": "OpenAI, 실시간 PC 제어 인터페이스 'Skydive' 공개",
+    "title_en": "Meet Skydive",
+    "score": 67.9,
+    "published_by": "점수",
+    "published_at": "2026-12-15T20:18:22+09:00",
+    "tldr": "OpenAI가 화면을 실시간 영상으로 인식해 10배 이상 빠르게 PC를 조작하는 Skydive를 출시했다.",
+    "urls": [
+      "https://openai.com/index/meet-skydive"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-15T20:18:22+09:00"
   }
 }
