@@ -2639,5 +2639,63 @@
     ],
     "followups": [],
     "last_activity": "2026-12-16T16:06:49+09:00"
+  },
+  "426d0015ac991523": {
+    "page_id": "43850b64-1268-8159-b1fa-ec561e558f20",
+    "title": "Google DeepMind, 보고 듣고 동시에 말하는 ‘Gemini Live Duplex 1’ 공개",
+    "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "score": 67.8,
+    "published_by": "점수",
+    "published_at": "2026-12-17T07:09:01+09:00",
+    "tldr": "Google DeepMind가 대화 차례를 기다리지 않고 실시간 영상과 음성을 동시 처리하는 AI 모델을 공개했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1",
+      "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T07:09:01+09:00"
+  },
+  "4cebee8e00bfdb0d": {
+    "page_id": "43850b64-1268-81bf-ae97-f4a677f22b84",
+    "title": "Google, 사이버 보안 AI 모델 Gemini Titanium 공개",
+    "title_en": "Advancing frontier cyber defense with Gemini Titanium",
+    "score": 57.5,
+    "published_by": "다중 랩 동시 발표",
+    "published_at": "2026-12-17T07:12:17+09:00",
+    "tldr": "Google이 사이버 방어 특화 AI 모델 Gemini Titanium을 공개하고 검증된 파트너에게 제공하기 시작했다.",
+    "urls": [
+      "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
+      "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T07:12:17+09:00"
+  },
+  "3930e8dede7666d8": {
+    "page_id": "43850b64-1268-8124-bd3d-d6cb4162da2c",
+    "title": "OpenAI, ChatGPT 대화·업무 탭 통합하고 Codex와 사용량 합산",
+    "title_en": "ChatGPT: Chat, Work and Codex now share usage limits",
+    "score": 45.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-17T07:12:30+09:00",
+    "tldr": "OpenAI가 ChatGPT와 Codex의 사용 한도를 하나로 합치고 탭을 통합해 고도 작업 시 한도 소진이 빨라졌다.",
+    "urls": [
+      "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T07:12:30+09:00"
+  },
+  "fa7c3af4218f465a": {
+    "page_id": "43850b64-1268-8150-8078-c13a8569c7d1",
+    "title": "Perplexity, 에이전트 API용 브라우저 제어 기능 공개",
+    "title_en": "Browser in the Agent API",
+    "score": 44.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-17T07:12:57+09:00",
+    "tldr": "Perplexity가 브라우저 에이전트 API를 내놨으나 기존 대안 대비 차별성이 부족하다는 평가를 받는다.",
+    "urls": [
+      "https://perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T07:12:57+09:00"
   }
 }

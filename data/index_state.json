@@ -240,6 +240,7 @@
    "https://www.anthropic.com/news/mike-krieger-joins-anthropic",
    "https://www.anthropic.com/news/milan-office-opening",
    "https://www.anthropic.com/news/model-context-protocol",
+   "https://www.anthropic.com/news/model-hardware-standard-arm",
    "https://www.anthropic.com/news/model-hardware-standard-research-preview",
    "https://www.anthropic.com/news/model-safety-bug-bounty",
    "https://www.anthropic.com/news/models",
@@ -574,8 +575,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-16T06:55:35.076515+00:00",
-  "last_count": 526
+  "last_new_at": "2026-12-16T22:06:50.874735+00:00",
+  "last_count": 527
  },
  "meta-ai": {
   "urls": [
