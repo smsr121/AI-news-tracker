@@ -2565,5 +2565,79 @@
     ],
     "followups": [],
     "last_activity": "2026-12-15T20:18:22+09:00"
+  },
+  "33f75fa8623c51b0": {
+    "page_id": "43850b64-1268-8129-95ef-e98531f3372e",
+    "title": "Google DeepMind, 속도와 정확도 높인 Gemini Decision 2 출시",
+    "title_en": "Gemini Decision 2: A frontier decision model",
+    "score": 75.2,
+    "published_by": "점수",
+    "published_at": "2026-12-16T16:01:44+09:00",
+    "tldr": "Google DeepMind가 출력 토큰 비용 없는 멀티모달 결정 모델 Gemini Decision 2를 출시했다.",
+    "urls": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2",
+      "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-16T16:01:44+09:00"
+  },
+  "a1bd67d3452098ef": {
+    "page_id": "43850b64-1268-8182-9b26-c8de7df672e3",
+    "title": "Google, 60초 영상과 5분 음악 편집 가능한 Flow 에이전트 및 Lyria 4 공개",
+    "title_en": "A more helpful creative agent in Google Flow",
+    "score": 59.4,
+    "published_by": "전면 보도",
+    "published_at": "2026-12-16T16:02:12+09:00",
+    "tldr": "구글이 단일 채팅창에서 60초 영상과 5분 음악을 부분 수정하며 제작하는 AI 제작 도구를 공개했다.",
+    "urls": [
+      "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
+      "https://theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-16T16:02:12+09:00"
+  },
+  "050531955e6e3c09": {
+    "page_id": "43850b64-1268-8138-afe5-f0ba5da5a44f",
+    "title": "DeepSeek, 'DeepSeek-V4.1-Flash-1214' 가중치 공개",
+    "title_en": "DeepSeek-v4.1-Flash-1214 weights are out",
+    "score": 58.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-16T16:03:07+09:00",
+    "tldr": "DeepSeek이 코딩과 도구 호출 속도를 대폭 개선한 대형 오픈소스 모델 가중치를 MIT 라이선스로 배포했다.",
+    "urls": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "https://interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-16T16:03:07+09:00"
+  },
+  "a6499067baf18dd4": {
+    "page_id": "43850b64-1268-81ce-8bff-e9b2009579b0",
+    "title": "세바스찬 라쉬카, 'LLM Memory Calculator' 공개",
+    "title_en": "LLM Memory Calculator",
+    "score": 46.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-16T16:05:53+09:00",
+    "tldr": "LLM 구동에 필요한 GPU 메모리와 생성 속도를 추론하는 온라인 계산기가 공개되었다.",
+    "urls": [
+      "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-16T16:05:53+09:00"
+  },
+  "15dd2ae9f3a29928": {
+    "page_id": "43850b64-1268-817d-a383-de86a9ba18c2",
+    "title": "브라질 Nubank, AI 에이전트 연동용 MCP 서버 출시 발표",
+    "title_en": "Brazil's Nubank will provide an MCP server for AI agents",
+    "score": 46.0,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-16T16:06:49+09:00",
+    "tldr": "브라질 Nubank가 MCP 서버를 제공해 AI 에이전트가 사용자 승인하에 금융 정보 조회 및 결제를 수행할 수 있게 됐다.",
+    "urls": [
+      "https://nu-mcp.nubank.com.br/?lang=en"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-16T16:06:49+09:00"
   }
 }
