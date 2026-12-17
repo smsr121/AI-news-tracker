@@ -5524,5 +5524,47 @@
   "kind": "promo",
   "title": "PerfectTed is making AI everyone’s advantage",
   "at": "2026-12-17T12:43:59.121209+00:00"
+ },
+ "ugh, fine, let's talk about ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Ugh, Fine, Let's Talk About AI",
+  "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "ai agents are handling people’s money—what if they make mistakes?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI Agents Are Handling People’s Money—What if They Make Mistakes?",
+  "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "show hn: i'm 80 and built a wisdom playground with ai": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+  "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "condemn alpöge and anthropic's anti-scientific behavior": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Condemn Alpöge and Anthropic's anti-scientific behavior",
+  "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "opus5.5 safeguards trigger when asking about huawei gpu and local models": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+  "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "mistral 5. nano and flash": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Mistral 5. Nano and Flash",
+  "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "global post-election report": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Global post-election report",
+  "at": "2026-12-17T18:53:28.473670+00:00"
  }
 }
