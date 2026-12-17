@@ -2697,5 +2697,47 @@
     ],
     "followups": [],
     "last_activity": "2026-12-17T07:12:57+09:00"
+  },
+  "d753bf71acade803": {
+    "page_id": "43950b64-1268-812a-ba07-c92529808b05",
+    "title": "Saad Kamal, OpenAI Skydive 대체 오픈소스 'Opensky' 공개",
+    "title_en": "Opensky – Open-source alternative to OpenAI Skydive",
+    "score": 47.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-17T21:47:23+09:00",
+    "tldr": "OpenAI Skydive 공개 직후 로컬 구동과 다중 모델을 지원하는 오픈소스 대체재 Opensky가 공개됐습니다.",
+    "urls": [
+      "https://github.com/saadkamal/opensky"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T21:47:23+09:00"
+  },
+  "0f1f3859357e8044": {
+    "page_id": "43950b64-1268-81a1-bb87-d576d30795f1",
+    "title": "DeepSeek Flash 1214, 코딩 벤치마크서 Sonnet 5.5와 공동 4위",
+    "title_en": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
+    "score": 46.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-17T21:50:18+09:00",
+    "tldr": "Requesty 벤치마크에서 DeepSeek 신모델이 30배 저렴한 비용으로 상위권 코딩 성능을 기록했다.",
+    "urls": [
+      "https://requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T21:50:18+09:00"
+  },
+  "8a353e5e68e827f5": {
+    "page_id": "43950b64-1268-810b-9c0f-ee3a4931e2fb",
+    "title": "Superheat, RTX 4090 2개 탑재한 가정용 AI 온수기 'Superheat I2C' 공개",
+    "title_en": "$799-a-month water heater uses two RTX 4090s to heat your shower and run AI",
+    "score": 45.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-17T21:54:14+09:00",
+    "tldr": "Superheat가 고성능 GPU 2개로 AI 연산을 수행하면서 생성된 열로 샤워 온수를 데우는 온수기를 공개했다.",
+    "urls": [
+      "https://techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-17T21:54:14+09:00"
   }
 }
