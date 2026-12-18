@@ -5608,5 +5608,41 @@
   "kind": "other",
   "title": "AI companies said the quiet part out loud",
   "at": "2026-12-18T12:17:52.930921+00:00"
+ },
+ "market beyond your means": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Market beyond your means",
+  "at": "2026-12-18T18:42:52.270521+00:00"
+ },
+ "how we built intelligent ui in chatgpt": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "How we built Intelligent UI in ChatGPT",
+  "at": "2026-12-18T18:42:52.270521+00:00"
+ },
+ "introducing gpt-live-1.2 with full-duplex video": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Introducing GPT-Live-1.2 with full-duplex video",
+  "at": "2026-12-18T18:42:52.270521+00:00"
+ },
+ "lies, damned lies, and ai benchmarks": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Lies, Damned Lies, and AI Benchmarks",
+  "at": "2026-12-18T18:42:52.270521+00:00"
+ },
+ "anthropic wants scientists to test claude’s thousands of biology ‘discoveries’": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+  "at": "2026-12-18T18:42:52.270521+00:00"
+ },
+ "progress on flashprove: new features and improved efficiency": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Progress on FlashProve: New features and improved efficiency",
+  "at": "2026-12-18T18:42:52.270521+00:00"
  }
 }

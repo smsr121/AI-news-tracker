@@ -2783,5 +2783,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-18T10:19:21+09:00"
+  },
+  "59a3bc9939b05d6b": {
+    "page_id": "43a50b64-1268-81c9-b9bb-fcc207b148cc",
+    "title": "OpenAI, 실시간 영상·음성 동시 처리 모델 GPT-Live-1.2 공개",
+    "title_en": "Introducing GPT-Live-1.2 with full-duplex video",
+    "score": 56.9,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-19T03:43:22+09:00",
+    "tldr": "OpenAI가 보고 듣고 말하는 전이중 영상 음성 모델을 출시해 앱과 API에 동시 적용했다.",
+    "urls": [
+      "https://openai.com/index/introducing-gpt-live-1-2"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-19T03:43:22+09:00"
+  },
+  "88243b2551bd3a7b": {
+    "page_id": "43a50b64-1268-8115-9bf1-fc69b1714af9",
+    "title": "OpenAI, ChatGPT에 맞춤형 UI 생성 기술 도입",
+    "title_en": "How we built Intelligent UI in ChatGPT",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-19T03:44:03+09:00",
+    "tldr": "OpenAI가 ChatGPT에 맞춤형 시각·상호작용 화면을 실시간 생성하는 Intelligent UI를 공개했다.",
+    "urls": [
+      "https://openai.com/index/how-we-built-intelligent-ui"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-19T03:44:03+09:00"
   }
 }
