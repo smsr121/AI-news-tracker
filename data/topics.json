@@ -5566,5 +5566,29 @@
   "kind": "other",
   "title": "Global post-election report",
   "at": "2026-12-17T18:53:28.473670+00:00"
+ },
+ "are radiologists out of a job? i tested 8 ai models to find out": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Are radiologists out of a job? I tested 8 AI models to find out",
+  "at": "2026-12-18T01:18:58.713680+00:00"
+ },
+ "i don't want your claude output": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "I don't want your Claude output",
+  "at": "2026-12-18T01:18:58.713680+00:00"
+ },
+ "new mistral model": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "New Mistral Model",
+  "at": "2026-12-18T01:18:58.713680+00:00"
+ },
+ "claude conjectures": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Claude Conjectures",
+  "at": "2026-12-18T01:18:58.713680+00:00"
  }
 }

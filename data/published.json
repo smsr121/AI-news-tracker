@@ -2753,5 +2753,35 @@
     ],
     "followups": [],
     "last_activity": "2026-12-18T03:56:28+09:00"
+  },
+  "12be5a024826a820": {
+    "page_id": "43a50b64-1268-8192-aeea-ecd0b4cfa93c",
+    "title": "Mistral AI, 경량 오픈 모델 'Mistral 5' 프리뷰 공개",
+    "title_en": "Mistral 5. Nano and Flash",
+    "score": 65.9,
+    "published_by": "점수",
+    "published_at": "2026-12-18T10:19:07+09:00",
+    "tldr": "Mistral이 NVIDIA와 협력해 소형이면서 프론티어급 성능을 내는 오픈 모델 Mistral 5 2종을 공개했다.",
+    "urls": [
+      "https://mistral.ai/news/mistral-5"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-18T10:19:07+09:00"
+  },
+  "8eeafae52fcbeb2c": {
+    "page_id": "43a50b64-1268-811e-a345-f8779888ab4c",
+    "title": "Mistral AI, NVIDIA 협업 모델 'Mistral 5 Flash·Nano' 공개",
+    "title_en": "New Mistral Model",
+    "score": 48.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-18T10:19:21+09:00",
+    "tldr": "Mistral이 NVIDIA와 공동 개발한 1M 문맥 지원 오픈 모델 2종을 토렌트와 API로 공개했다.",
+    "urls": [
+      "https://docs.mistral.ai/models/mistral-5-flash",
+      "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+      "https://twitter.com/MistralAI/status/2133584867233268201"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-18T10:19:21+09:00"
   }
 }
