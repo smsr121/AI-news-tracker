@@ -5722,5 +5722,23 @@
   "kind": "promo",
   "title": "Expanding our safeguards on AI research",
   "at": "2026-12-19T11:45:23.570065+00:00"
+ },
+ "xkcd 3338: internet friends": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "xkcd 3338: Internet Friends",
+  "at": "2026-12-19T18:10:49.624321+00:00"
+ },
+ "anthropic is becoming one of the greatest threats to scientific freedom": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+  "at": "2026-12-19T18:10:49.624321+00:00"
+ },
+ "mitnc – mit for everyone except anthropic license": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Mitnc – MIT for everyone except Anthropic license",
+  "at": "2026-12-19T18:10:49.624321+00:00"
  }
 }
