@@ -2811,5 +2811,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-19T03:44:03+09:00"
+  },
+  "496e24f305498e1d": {
+    "page_id": "43b50b64-1268-81ea-9c48-e471bb78aa30",
+    "title": "Anthropic, 수학적 증명 결합한 시스템 언어 Rattle 공개",
+    "title_en": "Anthropic's Rattle Language",
+    "score": 48.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-19T10:06:13+09:00",
+    "tldr": "Anthropic이 Rust를 닮은 검증용 언어 Rattle을 공개해 AI 코드 생성의 수학적 무결성 확보에 나섰다.",
+    "urls": [
+      "https://github.com/anthropics/rattle"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-19T10:06:13+09:00"
+  },
+  "d705ad8e56397d04": {
+    "page_id": "43b50b64-1268-81e8-8dab-d98532c2dabb",
+    "title": "Wolfram 언어에서 Apple 파운데이션 모델 연동 노트북 공개",
+    "title_en": "Using Apple's foundation models in Wolfram Language sessions",
+    "score": 45.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-19T10:06:29+09:00",
+    "tldr": "Wolfram 언어 세션에서 Apple 파운데이션 모델을 연동하는 방식이 공개돼 외부 API 없는 로컬 자동화가 가능해졌다.",
+    "urls": [
+      "https://community.wolfram.com/t/using-apples-foundation-models-in-wolfram-language-sessions/28659"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-19T10:06:29+09:00"
   }
 }

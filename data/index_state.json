@@ -569,6 +569,7 @@
    "https://www.anthropic.com/research/working-papers/2026-02",
    "https://www.anthropic.com/research/working-papers/2026-03",
    "https://www.anthropic.com/research/working-papers/2026-04",
+   "https://www.anthropic.com/research/working-papers/2026-05",
    "https://www.anthropic.com/research/working-with-ai",
    "https://www.anthropic.com/research/writing-tools-for-agents",
    "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
@@ -576,8 +577,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-18T18:42:23.263957+00:00",
-  "last_count": 527
+  "last_new_at": "2026-12-19T01:04:10.039379+00:00",
+  "last_count": 528
  },
  "meta-ai": {
   "urls": [
