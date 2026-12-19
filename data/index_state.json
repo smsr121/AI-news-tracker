@@ -188,6 +188,7 @@
    "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
    "https://www.anthropic.com/news/expanding-partnership-gsa",
    "https://www.anthropic.com/news/expanding-project-glasswing",
+   "https://www.anthropic.com/news/expanding-safeguards-ai-research",
    "https://www.anthropic.com/news/expanding-support-for-scientists",
    "https://www.anthropic.com/news/fable-mythos-access",
    "https://www.anthropic.com/news/fable-safeguards-jailbreak-framework",
@@ -577,8 +578,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-19T01:04:10.039379+00:00",
-  "last_count": 528
+  "last_new_at": "2026-12-19T11:42:23.518198+00:00",
+  "last_count": 529
  },
  "meta-ai": {
   "urls": [

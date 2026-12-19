@@ -5692,5 +5692,35 @@
   "kind": "new_release",
   "title": "Anthropic's Rattle Language",
   "at": "2026-12-19T01:05:55.565082+00:00"
+ },
+ "major us retailers pull ai chatbot toys after troubling consumer tests": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Major US retailers pull AI chatbot toys after troubling consumer tests",
+  "at": "2026-12-19T11:45:23.570065+00:00"
+ },
+ "show hn: 107.9 tok/s on one rtx 3090 with mistral 5 nano (95b)": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+  "at": "2026-12-19T11:45:23.570065+00:00"
+ },
+ "i resigned from google today. i ran the ai interpretability team for 3 years": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "I resigned from Google today. I ran the AI interpretability team for 3 years",
+  "at": "2026-12-19T11:45:23.570065+00:00"
+ },
+ "three bugs in anthropic's verified rattle parser": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Three bugs in Anthropic's verified Rattle parser",
+  "at": "2026-12-19T11:45:23.570065+00:00"
+ },
+ "expanding our safeguards on ai research": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Expanding our safeguards on AI research",
+  "at": "2026-12-19T11:45:23.570065+00:00"
  }
 }

@@ -2839,5 +2839,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-19T10:06:29+09:00"
+  },
+  "f6de8fae77277eed": {
+    "page_id": "43b50b64-1268-8183-b069-dc57f7117ac7",
+    "title": "chonk.cpp 공개, RTX 3090 1장으로 95B 모델 초당 108토큰 생성",
+    "title_en": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+    "score": 46.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-19T20:52:12+09:00",
+    "tldr": "VRAM을 넘는 95B MoE 모델을 단일 RTX 3090에서 초당 100토큰 넘게 구동하는 추론 기술이 공개됐다.",
+    "urls": [
+      "https://github.com/V3sr/chonk.cpp"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-19T20:52:12+09:00"
   }
 }
