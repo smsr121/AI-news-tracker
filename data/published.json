@@ -2853,5 +2853,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-19T20:52:12+09:00"
+  },
+  "54c0130a11713aee": {
+    "page_id": "43c50b64-1268-8174-b1bc-d902ce4b9a37",
+    "title": "Google, 에이전트 토큰 절감 도구 SpannerCG 오픈소스 공개",
+    "title_en": "Google releases an open-source tool that reduces coding agent token usage",
+    "score": 45.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-20T20:57:47+09:00",
+    "tldr": "Google이 Spanner 기반 코드 그래프 도구를 공개해 코딩 에이전트의 토큰 소모를 최대 50% 줄였다.",
+    "urls": [
+      "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-20T20:57:47+09:00"
   }
 }
