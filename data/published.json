@@ -2867,5 +2867,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-20T20:57:47+09:00"
+  },
+  "645af50809bccd5c": {
+    "page_id": "43c50b64-1268-819b-a4a4-cd8d100c11e4",
+    "title": "Compute Cheap, 무검열 DeepSeek V4.1 Flash API 출시",
+    "title_en": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+    "score": 47.8,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-21T03:12:24+09:00",
+    "tldr": "Compute Cheap가 812토큰/초 속도의 무검열 DeepSeek V4.1 Flash 호스팅을 공개했다.",
+    "urls": [
+      "https://compute.cheap/models/deepseek-v4-1-flash"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-21T03:12:24+09:00"
   }
 }
