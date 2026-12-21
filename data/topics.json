@@ -5806,5 +5806,59 @@
   "kind": "other",
   "title": "Can Archives Remain Open in the Age of AI?",
   "at": "2026-12-21T00:59:32.237255+00:00"
+ },
+ "dawg – generating transformer layers from scratch (interactive paper)": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "DAWG – Generating transformer layers from scratch (interactive paper)",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "i got a live feed of everyone's gemini chat titles": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "I got a live feed of everyone's Gemini chat titles",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "unexpected goal drift during use of an internal model": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Unexpected goal drift during use of an internal model",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "anthropic's endgame: ai guardrails enforced by law, verified by cryptography": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "anthropic to block claude from being used to pretrain new ai models": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Anthropic to block Claude from being used to pretrain new AI models",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "the next generation of game development": {
+  "T": 1.0,
+  "kind": "(키워드)",
+  "title": "The next generation of game development",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "gpt-ada helps physicists make progress on decades-old problems": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "GPT-Ada helps physicists make progress on decades-old problems",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "to anthropic: \"not a great way for paying back what you learned from others\"": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
+  "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "introducing openai voyager": {
+  "T": 1.0,
+  "kind": "(키워드)",
+  "title": "Introducing OpenAI Voyager",
+  "at": "2026-12-21T14:41:02.531566+00:00"
  }
 }
