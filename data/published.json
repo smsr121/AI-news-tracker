@@ -2923,5 +2923,104 @@
     ],
     "followups": [],
     "last_activity": "2026-12-22T23:00:07+09:00"
+  },
+  "2a519ed88fc78ce2": {
+    "page_id": "43e50b64-1268-81ee-9ae4-c37998d57e3e",
+    "title": "Mistral AI, 과학 연구 전담팀 Mistral Discovery 출범",
+    "title_en": "Mistral Discovery: Frontier AI in the hands of scientists",
+    "score": 65.3,
+    "published_by": "점수",
+    "published_at": "2026-12-23T05:20:35+09:00",
+    "tldr": "Mistral AI가 과학 연구 전담팀을 신설하고 초저비용 오픈 모델로 수학·물리 난제 해결에 나섰다.",
+    "urls": [
+      "https://mistral.ai/news/mistral-discovery"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:20:35+09:00"
+  },
+  "9935b53850acd722": {
+    "page_id": "43e50b64-1268-81e1-917e-cbb117c6c866",
+    "title": "OpenAI, 차세대 엔지니어링 모델 GPT-Ada와 Voyager 프로그램 공개",
+    "title_en": "Introducing OpenAI Voyager",
+    "score": 64.1,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-23T05:20:54+09:00",
+    "tldr": "OpenAI가 고난도 반도체 설계와 GPU 커널 최적화가 가능한 GPT-Ada를 기업용 Voyager 프로그램으로 공개했다.",
+    "urls": [
+      "https://openai.com/index/voyager"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:20:54+09:00"
+  },
+  "3375bd44f8c685f8": {
+    "page_id": "43e50b64-1268-81c8-b98d-c014f4789f93",
+    "title": "Anthropic, Opus 5.6과 Sonnet 5.6 공개",
+    "title_en": "Opus 5.6 and Sonnet 5.6",
+    "score": 58.7,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2026-12-23T05:21:15+09:00",
+    "tldr": "Anthropic이 고성능 모델 2종을 기존 가격으로 출시하고 외부의 AI 사전 학습 연구를 차단했다.",
+    "urls": [
+      "https://anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "https://simonwillison.net/2026/Dec/21/claude-5-6"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:21:15+09:00"
+  },
+  "768fca9ff48d45f5": {
+    "page_id": "43e50b64-1268-817a-967f-c12e40f1e68a",
+    "title": "DeepSeek 저가 공세에 맞선 Anthropic의 AI 규제 로비 논란",
+    "title_en": "DeepSeek prices may be causing Anthropic to influence government regulations",
+    "score": 47.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-23T05:21:55+09:00",
+    "tldr": "DeepSeek의 저가 공세에 밀린 Anthropic이 정부 규제 로비로 시장을 통제하려 한다는 의혹이 제기됐다.",
+    "urls": [
+      "https://mutable.cc/blog/deepseek-is-crushing-anthropic"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:21:55+09:00"
+  },
+  "e7c82686d6d94cf0": {
+    "page_id": "43e50b64-1268-81b5-ae9c-efb6d28d5744",
+    "title": "Anthropic Opus 5.6 안전장치, 가계도 조사 프롬프트 차단",
+    "title_en": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+    "score": 47.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-23T05:22:30+09:00",
+    "tldr": "Anthropic 신규 모델의 생물학 안전장치가 DNA 데이터를 위험 요소로 오인해 가계도 조사를 차단했다.",
+    "urls": [
+      "https://news.ycombinator.com/item?id=51000903"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:22:30+09:00"
+  },
+  "fa3810a23f369f11": {
+    "page_id": "43e50b64-1268-819b-b9c1-fd2c14ff8f94",
+    "title": "commontraces, 오픈소스 LLM 위한 코딩 에이전트 기록 수집 개시",
+    "title_en": "Upload your agent logs to accelerate open-source LLM research",
+    "score": 46.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-23T05:22:55+09:00",
+    "tldr": "오픈소스 AI 경쟁력 확보를 위해 실제 코딩 에이전트 기록을 CC0로 공유하는 commontraces가 공개됐다.",
+    "urls": [
+      "https://commontraces.org/"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:22:55+09:00"
+  },
+  "f89f85bb9b2da748": {
+    "page_id": "43e50b64-1268-81d3-a158-f663f19e6b2e",
+    "title": "day50-dev, AI 거절 시 다른 모델로 자동 전환하는 unrefuse 공개",
+    "title_en": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+    "score": 44.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-23T05:24:52+09:00",
+    "tldr": "day50-dev가 개발 도중 AI의 답변 거절을 감지해 다른 모델로 자동 재시도하는 플러그인 unrefuse를 공개했다.",
+    "urls": [
+      "https://github.com/day50-dev/unrefuse"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T05:24:52+09:00"
   }
 }

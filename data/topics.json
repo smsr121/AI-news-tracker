@@ -5992,5 +5992,77 @@
   "kind": "(키워드)",
   "title": "I'm canceling my Anthropic Max subscription",
   "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "anthropic just exposed the whole ai shitshow [video]": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "iacr board statement on ai and the future of open cryptographic research": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "IACR Board Statement on AI and the Future of Open Cryptographic Research",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "opening an openai office in canada": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Opening an OpenAI Office in Canada",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "with models later than claude 5.5, structured outputs might never match schema": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "With models later than Claude 5.5, structured outputs might never match schema",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "sitting congress members have ties to anthropic": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Sitting Congress members have ties to Anthropic",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "show hn: pi, claude code and opencode plugin that switches when you hit refusals": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "an update on openai’s approach to safety cases": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "An update on OpenAI’s approach to safety cases",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "mistral discovery: frontier ai in the hands of scientists": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "bringing real-time security oversight to ai agents": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Bringing real-time security oversight to AI agents",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "the new chatgpt for financial services gets smarter with gpt-6.3 astra": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "oss scanner: early results and updates": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OSS Scanner: Early results and updates",
+  "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "will claude discover dark matter? no, but it can help (a lot)": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+  "at": "2026-12-22T20:20:04.443618+00:00"
  }
 }

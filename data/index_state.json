@@ -507,6 +507,7 @@
    "https://www.anthropic.com/research/nuclear-safeguards-for-ai",
    "https://www.anthropic.com/research/off-switch-dual-use",
    "https://www.anthropic.com/research/open-source-circuit-tracing",
+   "https://www.anthropic.com/research/oss-scanner-dec-2026",
    "https://www.anthropic.com/research/persona-selection-model",
    "https://www.anthropic.com/research/persona-vectors",
    "https://www.anthropic.com/research/petri-open-source-auditing",
@@ -570,6 +571,7 @@
    "https://www.anthropic.com/research/vibe-physics",
    "https://www.anthropic.com/research/wellbeing-ai-use",
    "https://www.anthropic.com/research/what-work-can-robots-do",
+   "https://www.anthropic.com/research/will-claude-discover-dark-matter",
    "https://www.anthropic.com/research/working-papers/2026-01",
    "https://www.anthropic.com/research/working-papers/2026-02",
    "https://www.anthropic.com/research/working-papers/2026-03",
@@ -582,8 +584,8 @@
    "https://www.anthropic.com/research/zero-days"
   ],
   "seeded_at": "2026-09-13T06:40:03.340442+00:00",
-  "last_new_at": "2026-12-22T03:09:00.616711+00:00",
-  "last_count": 533
+  "last_new_at": "2026-12-22T20:17:04.942017+00:00",
+  "last_count": 535
  },
  "meta-ai": {
   "urls": [
