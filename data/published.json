@@ -2881,5 +2881,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-21T03:12:24+09:00"
+  },
+  "7686e777aa8296aa": {
+    "page_id": "43e50b64-1268-8160-8c17-ed8b7e77bbcd",
+    "title": "OpenAI, 3D 월드 생성 AI 모델 GPT-Ada 공개",
+    "title_en": "The next generation of game development",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-22T12:19:20+09:00",
+    "tldr": "OpenAI가 3D 게임 월드와 에셋을 직접 만드는 GPT-Ada를 공개해 제작 기간을 대폭 단축했다.",
+    "urls": [
+      "https://openai.com/index/next-generation-game-development"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-22T12:19:20+09:00"
+  },
+  "c9b1768c3a2e7fd1": {
+    "page_id": "43e50b64-1268-81ad-82a9-ca7b7fe6eb9a",
+    "title": "Anthropic, Claude의 훈련 기준 '헌법 v2' 공개",
+    "title_en": "Updating Claude’s constitution",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-22T12:20:16+09:00",
+    "tldr": "Anthropic이 다중 에이전트 협업 규범과 역할 분담을 반영해 Claude 헌법을 개정하고 오픈소스로 공개했다.",
+    "urls": [
+      "https://anthropic.com/news/updating-claudes-constitution"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-22T12:20:16+09:00"
   }
 }

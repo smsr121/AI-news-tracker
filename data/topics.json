@@ -5860,5 +5860,95 @@
   "kind": "(키워드)",
   "title": "Introducing OpenAI Voyager",
   "at": "2026-12-21T14:41:02.531566+00:00"
+ },
+ "anthropic wants to solve biology. it needs scientists’ help.": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic wants to solve biology. It needs scientists’ help.",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "anthropic’s guardrails against open science will rapidly increase ai risk": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic’s guardrails against open science will rapidly increase AI risk",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "hebbia gets the right answer in 40% fewer steps with gpt-6.3": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "introducing gpt‑6.2 cyber and cyber-critical models in daybreak": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "anthropic's developer backlash has officially broken a github record": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic's developer backlash has officially broken a GitHub record",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "openai halts ai experiment after agents begin pursuing own goals": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "ey study finds ai value is lost where work hasn’t been redesigned": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "EY study finds AI value is lost where work hasn’t been redesigned",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "anthropic designed rattle to prevent ml research": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic designed Rattle to prevent ML research",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "epic games prohibits ai models to train on their content": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Epic Games prohibits AI models to train on their content",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "i hope anthropic don’t bring an end to our luck": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "I hope Anthropic don’t bring an end to our luck",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "opus 5.6 and sonnet 5.6": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Opus 5.6 and Sonnet 5.6",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "piloting a speed limit on ai self-improvement": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Piloting a speed limit on AI self-improvement",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "updating claude’s constitution": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Updating Claude’s constitution",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "how ai is changing ai research": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How AI is changing AI research",
+  "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "sharing our current approach to aligning claude": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Sharing our current approach to aligning Claude",
+  "at": "2026-12-22T03:10:01.033687+00:00"
  }
 }
