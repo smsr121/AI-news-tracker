@@ -2909,5 +2909,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-22T12:20:16+09:00"
+  },
+  "446ffdd3202a17c5": {
+    "page_id": "43e50b64-1268-81e5-b439-ee113b475a38",
+    "title": "OpenAI `GPT-Ada`, 수십 년 된 물리학 난제 해법 제시",
+    "title_en": "GPT-Ada helps physicists make progress on decades-old problems",
+    "score": 65.9,
+    "published_by": "점수",
+    "published_at": "2026-12-22T23:00:07+09:00",
+    "tldr": "`OpenAI`의 `GPT-Ada`가 M이론 우주 팽창과 표준 모형 시뮬레이션 연구에서 진전을 이끌어냈다.",
+    "urls": [
+      "https://openai.com/index/gpt-ada-physics"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-22T23:00:07+09:00"
   }
 }

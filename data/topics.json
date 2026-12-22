@@ -5950,5 +5950,47 @@
   "kind": "other",
   "title": "Sharing our current approach to aligning Claude",
   "at": "2026-12-22T03:10:01.033687+00:00"
+ },
+ "japan favoured by ai models when tested on open-ended cultural questions": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Japan favoured by AI models when tested on open-ended cultural questions",
+  "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "nvidia and spacexsi join the frontier model forum": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+  "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "upload your agent logs to accelerate open-source llm research": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Upload your agent logs to accelerate open-source LLM research",
+  "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "deepseek prices may be causing anthropic to influence government regulations": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+  "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "anthropic and opus 5.6 safeguards block researching your own family tree": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+  "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "claude won't finish an xss audit on my own website without “defense access”": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+  "at": "2026-12-22T13:49:23.153072+00:00"
+ },
+ "i'm canceling my anthropic max subscription": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "I'm canceling my Anthropic Max subscription",
+  "at": "2026-12-22T13:49:23.153072+00:00"
  }
 }
