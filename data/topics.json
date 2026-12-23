@@ -6064,5 +6064,29 @@
   "kind": "promo",
   "title": "Will Claude discover dark matter? No, but it can help (a lot)",
   "at": "2026-12-22T20:20:04.443618+00:00"
+ },
+ "does software architecture still matter when ai writes all the code?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Does software architecture still matter when AI writes all the code?",
+  "at": "2026-12-23T02:02:52.419880+00:00"
+ },
+ "a language model built by hand": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "A Language Model Built by Hand",
+  "at": "2026-12-23T02:02:52.419880+00:00"
+ },
+ "please stop talking to me with ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Please Stop Talking to Me with AI",
+  "at": "2026-12-23T02:02:52.419880+00:00"
+ },
+ "anthropic is speedrunning the \"trust\" problem": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic is speedrunning the \"trust\" problem",
+  "at": "2026-12-23T02:02:52.419880+00:00"
  }
 }

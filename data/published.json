@@ -3022,5 +3022,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-23T05:24:52+09:00"
+  },
+  "485b3725f878d0a2": {
+    "page_id": "43f50b64-1268-81b4-935c-c3daca8f6612",
+    "title": "OpenAI, GPT-6.3 Astra 기반 ChatGPT for Financial Services 출시",
+    "title_en": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-23T11:05:47+09:00",
+    "tldr": "OpenAI가 GPT-6.3 Astra와 금융 전용 색인을 적용해 투자 분석 및 업무 기능을 대폭 강화했다.",
+    "urls": [
+      "https://openai.com/index/chatgpt-financial-services-updates"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-23T11:05:47+09:00"
   }
 }
