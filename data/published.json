@@ -3092,5 +3092,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-24T11:30:22+09:00"
+  },
+  "f7e4701b6287dd00": {
+    "page_id": "44050b64-1268-819b-aa50-d9a8b191f8ac",
+    "title": "Adrian Krebs, 해커뉴스 댓글 기반 AI 기업·모델 평판 추적기 공개",
+    "title_en": "Show HN: Tracking HN sentiment on AI labs and their models",
+    "score": 47.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-24T22:34:29+09:00",
+    "tldr": "Adrian Krebs가 해커뉴스 댓글을 분석해 주요 AI 기업과 모델에 대한 개발자 여론을 시각화했다.",
+    "urls": [
+      "https://adriankrebs.ch/hn-lab-sentiment"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-24T22:34:29+09:00"
+  },
+  "76db316bfc8eb9d9": {
+    "page_id": "44050b64-1268-81bf-9ad0-dd69172eb472",
+    "title": "Z.ai, 7540억 파라미터 기반 'GLM-5.4' 가중치 공개",
+    "title_en": "GLM-5.4 Weights Released",
+    "score": 44.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-24T22:34:59+09:00",
+    "tldr": "Z.ai가 Loop Transformer 아키텍처의 754B 모델 **GLM-5.4** 가중치를 공개해 온프레미스 배포 길을 열었다.",
+    "urls": [
+      "https://huggingface.co/zai-org/GLM-5.4"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-24T22:34:59+09:00"
   }
 }

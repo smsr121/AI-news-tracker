@@ -6220,5 +6220,35 @@
   "kind": "(키워드)",
   "title": "Tools for building a golden library for all of mathematics",
   "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "anthropic removed criticism of the company from claude's pretraining data [pdf]": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic removed criticism of the company from Claude's pretraining data [pdf]",
+  "at": "2026-12-24T13:33:12.054253+00:00"
+ },
+ "no human or ai has collected our security bounty yet": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "No human or AI has collected our security bounty yet",
+  "at": "2026-12-24T13:33:12.054253+00:00"
+ },
+ "is the booming of 2nd hand gpu market a sign that ai demand is stalling?": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Is the booming of 2nd hand GPU market a sign that AI demand is stalling?",
+  "at": "2026-12-24T13:33:12.054253+00:00"
+ },
+ "firecracker vs. gvisor for ai agent sandboxes": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+  "at": "2026-12-24T13:33:12.054253+00:00"
+ },
+ "anthropic's \"shadow company\" of ai agents": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic's \"shadow company\" of AI agents",
+  "at": "2026-12-24T13:33:12.054253+00:00"
  }
 }
