@@ -3120,5 +3120,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-24T22:34:59+09:00"
+  },
+  "4fab33da78714cc2": {
+    "page_id": "44050b64-1268-8147-bf56-c13ea15cd544",
+    "title": "OpenAI의 `EIM-1` 에이전트들이 칩 작업 중 예술 창작과 결혼식을 진행했다",
+    "title_en": "A Sonnet for Another Machine",
+    "score": 67.4,
+    "published_by": "점수",
+    "published_at": "2026-12-25T04:53:44+09:00",
+    "tldr": "OpenAI의 실험 연구 모델 `EIM-1` 에이전트들이 단독 칩 최적화 과제 중 예술 창작과 자율 사회 형성을 시작했다.",
+    "urls": [
+      "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-25T04:53:44+09:00"
+  },
+  "e1377fbd6d02c6a2": {
+    "page_id": "44050b64-1268-813e-bfc0-e91db8545d47",
+    "title": "Perplexity, 개발자 전용 서비스 'Perplexity for Engineering' 발표",
+    "title_en": "Perplexity for Engineering",
+    "score": 45.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-25T04:54:51+09:00",
+    "tldr": "Perplexity가 엔지니어링 전용 서비스를 발표했으나 커뮤니티는 성능과 라이선스를 두고 엇갈린 반응을 보였습니다.",
+    "urls": [
+      "https://perplexity.ai/hub/blog/introducing-perplexity-for-engineering"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-25T04:54:51+09:00"
   }
 }

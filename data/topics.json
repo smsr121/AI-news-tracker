@@ -6250,5 +6250,23 @@
   "kind": "other",
   "title": "Anthropic's \"shadow company\" of AI agents",
   "at": "2026-12-24T13:33:12.054253+00:00"
+ },
+ "deterministic gpu training and inference with integers instead of floats": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Deterministic GPU training and inference with integers instead of floats",
+  "at": "2026-12-24T19:53:12.932089+00:00"
+ },
+ "perplexity for engineering": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Perplexity for Engineering",
+  "at": "2026-12-24T19:53:12.932089+00:00"
+ },
+ "jensen huang says nvidia will now be a frontier ai model company": {
+  "T": 0.7,
+  "kind": "leader_voice",
+  "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+  "at": "2026-12-24T19:53:12.932089+00:00"
  }
 }
