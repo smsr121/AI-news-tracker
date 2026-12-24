@@ -6160,5 +6160,65 @@
   "kind": "other",
   "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
   "at": "2026-12-23T19:51:03.755798+00:00"
+ },
+ "a sonnet for another machine": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "A Sonnet for Another Machine",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "making sense of anthropic's crypto dump": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Making sense of Anthropic's crypto dump",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "claude 5.6 kills guaranteed json outputs and bills you when it fails": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "the great ai freakout is coming": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "The great AI freakout is coming",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "show hn: inferrax – rust and metal 4.1 llm engine running 95b moe in 23 gib": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "glm-5.4 weights released": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "GLM-5.4 Weights Released",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "openai also becomes unusable – what next?": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "OpenAI also becomes unusable – what next?",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "inference engineering for decision models": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Inference engineering for decision models",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "show hn: tracking hn sentiment on ai labs and their models": {
+  "T": 0.8,
+  "kind": "(키워드)",
+  "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+  "at": "2026-12-24T02:20:25.948307+00:00"
+ },
+ "tools for building a golden library for all of mathematics": {
+  "T": 0.3,
+  "kind": "(키워드)",
+  "title": "Tools for building a golden library for all of mathematics",
+  "at": "2026-12-24T02:20:25.948307+00:00"
  }
 }

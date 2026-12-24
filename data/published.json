@@ -3064,5 +3064,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-24T04:51:53+09:00"
+  },
+  "8a1c10d730630a29": {
+    "page_id": "44050b64-1268-81b9-851c-edeba7c8bdae",
+    "title": "Anthropic, Claude 5.6에서 보장되던 JSON 출력 철회 및 과금 적용",
+    "title_en": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+    "score": 48.4,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-24T11:21:01+09:00",
+    "tldr": "Anthropic이 Claude 5.6부터 구조화된 JSON 출력을 보장하지 않으며 실패 건에도 과금한다.",
+    "urls": [
+      "https://notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-24T11:21:01+09:00"
+  },
+  "a56637d799072153": {
+    "page_id": "44050b64-1268-8173-ae21-f96943369ddf",
+    "title": "Rust 기반 LLM 엔진 Inferrax 공개, 95B MoE를 23GiB로 구동",
+    "title_en": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+    "score": 47.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-24T11:30:22+09:00",
+    "tldr": "Apple Silicon 전용 엔진 Inferrax가 공개돼 32~36GiB Mac에서도 95B MoE 모델을 스왑 없이 구동한다.",
+    "urls": [
+      "https://github.com/erfanzar/inferrex"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-24T11:30:22+09:00"
   }
 }
