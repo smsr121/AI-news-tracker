@@ -3163,5 +3163,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-25T11:16:50+09:00"
+  },
+  "99c1cc26f3ee8195": {
+    "page_id": "44150b64-1268-8134-a639-face242a3cf7",
+    "title": "OpenAI Codex, MIDI 및 코드 기반 직접 작곡 차단… 플러그인 강제 논란",
+    "title_en": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+    "score": 48.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-25T22:26:11+09:00",
+    "tldr": "OpenAI가 Codex에서 MIDI와 코드 작곡을 막고 'Sound' 플러그인 음원 추출만 허용하도록 변경했다.",
+    "urls": [
+      "https://github.com/openai/codex/issues/70477"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-25T22:26:11+09:00"
   }
 }

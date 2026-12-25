@@ -6280,5 +6280,23 @@
   "kind": "product_change",
   "title": "Did OpenAI just ban Codex from composing music through code?",
   "at": "2026-12-25T02:16:17.974496+00:00"
+ },
+ "meta has created a circular dead internet of ai advertising hell": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
+  "at": "2026-12-25T13:22:27.195190+00:00"
+ },
+ "openai codex now refuses to compose original music via midi, notation, and code": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+  "at": "2026-12-25T13:22:27.195190+00:00"
+ },
+ "anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
+  "at": "2026-12-25T13:22:27.195190+00:00"
  }
 }
