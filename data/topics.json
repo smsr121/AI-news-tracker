@@ -6268,5 +6268,17 @@
   "kind": "leader_voice",
   "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
   "at": "2026-12-24T19:53:12.932089+00:00"
+ },
+ "open-source ai backers are organizing for a washington fight": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Open-source AI backers are organizing for a Washington fight",
+  "at": "2026-12-25T02:16:17.974496+00:00"
+ },
+ "did openai just ban codex from composing music through code?": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Did OpenAI just ban Codex from composing music through code?",
+  "at": "2026-12-25T02:16:17.974496+00:00"
  }
 }

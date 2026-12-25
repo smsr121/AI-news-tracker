@@ -3148,5 +3148,20 @@
     ],
     "followups": [],
     "last_activity": "2026-12-25T04:54:51+09:00"
+  },
+  "aa0f498940f63c1a": {
+    "page_id": "44150b64-1268-818d-9b8a-fa0e9a7d6614",
+    "title": "OpenAI, Codex의 코드 작성 통한 음악 작곡 제한 논란",
+    "title_en": "Did OpenAI just ban Codex from composing music through code?",
+    "score": 47.6,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-25T11:16:50+09:00",
+    "tldr": "OpenAI가 Codex에 음향 플러그인을 자동 적용하며 코드 기반 음악 작곡을 제한했다는 주장이 제기되었다.",
+    "urls": [
+      "https://reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music",
+      "https://reddit.com/r/codex/s/Tgrc4tzo4a"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-25T11:16:50+09:00"
   }
 }
