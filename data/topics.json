@@ -6340,5 +6340,35 @@
   "kind": "other",
   "title": "Evil Attractor States in LLMs",
   "at": "2026-12-26T12:41:37.838206+00:00"
+ },
+ "show hn: a benchmark for libc string/memory functions": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: A benchmark for Libc string/memory functions",
+  "at": "2026-12-26T18:42:28.953525+00:00"
+ },
+ "how perplexity made sessions faster": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How Perplexity made sessions faster",
+  "at": "2026-12-26T18:42:28.953525+00:00"
+ },
+ "how google builds a data center supply chain ai platform with adk and mcp": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+  "at": "2026-12-26T18:42:28.953525+00:00"
+ },
+ "claude opus 5.6 takes the #1 spot on the artificial analysis intelligence index": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+  "at": "2026-12-26T18:42:28.953525+00:00"
+ },
+ "abandonment of safe medical advice by llms under patient resistance": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+  "at": "2026-12-26T18:42:28.953525+00:00"
  }
 }
