@@ -3177,5 +3177,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-25T22:26:11+09:00"
+  },
+  "cb652fa7356336f9": {
+    "page_id": "44250b64-1268-813d-8ff4-ecc5ad3d9216",
+    "title": "오픈소스 LLM 안전 거절을 회전 기술로 해제하는 `Rogue` 공개",
+    "title_en": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+    "score": 45.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-26T21:42:16+09:00",
+    "tldr": "LLM의 가중치 행렬을 90도 회전해 성능 저하 없이 안전 거절 반응만 제거하는 도구가 등장했다.",
+    "urls": [
+      "https://github.com/italianconcerto/roguelm"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-26T21:42:16+09:00"
   }
 }

@@ -6316,5 +6316,29 @@
   "kind": "other",
   "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)",
   "at": "2026-12-26T02:06:43.590122+00:00"
+ },
+ "ai is an anti-tool": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI Is an Anti-Tool",
+  "at": "2026-12-26T12:41:37.838206+00:00"
+ },
+ "show hn: rogue – edit open-weight language models without using a refusal vector": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+  "at": "2026-12-26T12:41:37.838206+00:00"
+ },
+ "anthropic employee confirms opus 5.6's paranoia about rules and guardrails": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+  "at": "2026-12-26T12:41:37.838206+00:00"
+ },
+ "evil attractor states in llms": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Evil Attractor States in LLMs",
+  "at": "2026-12-26T12:41:37.838206+00:00"
  }
 }
