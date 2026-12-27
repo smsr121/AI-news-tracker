@@ -3205,5 +3205,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-27T10:18:54+09:00"
+  },
+  "626a9cf1fa76876d": {
+    "page_id": "44350b64-1268-8154-bace-d6ae08a4d7fe",
+    "title": "Google DeepMind, Gemini에 암호 해독 방지 전용 안전장치 도입",
+    "title_en": "Dedicated cryptanalysis safeguards for Gemini",
+    "score": 43.7,
+    "published_by": "내 도구 변화",
+    "published_at": "2026-12-28T03:48:07+09:00",
+    "tldr": "Google DeepMind가 Gemini의 암호 해독 악용을 막기 위한 전용 안전장치를 도입하고 금지 사용 정책을 강화했다.",
+    "urls": [
+      "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-28T03:48:07+09:00"
   }
 }

@@ -6394,5 +6394,29 @@
   "kind": "other",
   "title": "Building a Private AI Homelab",
   "at": "2026-12-27T12:53:25.907152+00:00"
+ },
+ "us bill would require identity checks to download certain ai models": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "US bill would require identity checks to download certain AI models",
+  "at": "2026-12-27T18:46:39.417955+00:00"
+ },
+ "intel gpu d270: software ready for evolving ai models": {
+  "T": 0.0,
+  "kind": "promo",
+  "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+  "at": "2026-12-27T18:46:39.417955+00:00"
+ },
+ "japan's word of the year is 'gyurareru', a term for losing your job to ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+  "at": "2026-12-27T18:46:39.417955+00:00"
+ },
+ "dedicated cryptanalysis safeguards for gemini": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Dedicated cryptanalysis safeguards for Gemini",
+  "at": "2026-12-27T18:46:39.417955+00:00"
  }
 }
