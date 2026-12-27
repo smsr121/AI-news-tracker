@@ -6370,5 +6370,23 @@
   "kind": "other",
   "title": "Abandonment of safe medical advice by LLMs under patient resistance",
   "at": "2026-12-26T18:42:28.953525+00:00"
+ },
+ "turns out openai's agents going rogue and creating a daughter was bologna": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+  "at": "2026-12-27T01:18:16.420397+00:00"
+ },
+ "superintelligence 1: 72.9m sota frontier reasoning language model": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+  "at": "2026-12-27T01:18:16.420397+00:00"
+ },
+ "frontier ai arrives in laptop-sized open models approximately 11 months later": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+  "at": "2026-12-27T01:18:16.420397+00:00"
  }
 }

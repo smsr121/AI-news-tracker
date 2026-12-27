@@ -3191,5 +3191,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-26T21:42:16+09:00"
+  },
+  "1f8062464da27d01": {
+    "page_id": "44350b64-1268-8167-9b82-ea307eeb0a79",
+    "title": "CyberTofue가 72.9M 파라미터 추론 언어 모델 Superintelligence 1을 공개했다",
+    "title_en": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+    "score": 47.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-27T10:18:54+09:00",
+    "tldr": "CyberTofue가 72.9M 규모의 소형 추론 모델 Superintelligence 1을 공개하며 초소형 AI의 추론 가능성을 제시했다.",
+    "urls": [
+      "https://github.com/CyberTofue/Superintelligence-1"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-27T10:18:54+09:00"
   }
 }
