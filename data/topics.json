@@ -6418,5 +6418,11 @@
   "kind": "product_change",
   "title": "Dedicated cryptanalysis safeguards for Gemini",
   "at": "2026-12-27T18:46:39.417955+00:00"
+ },
+ "nvidia's ai chips use 6–9% of world euv capacity, up from 1% in 2023": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+  "at": "2026-12-28T01:59:56.861778+00:00"
  }
 }
