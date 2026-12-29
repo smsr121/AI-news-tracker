@@ -3219,5 +3219,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-28T03:48:07+09:00"
+  },
+  "d221217932351ee0": {
+    "page_id": "44550b64-1268-81d9-b348-de65cb3684ed",
+    "title": "AI 대신 사람이 답하는 웹 서비스 `SomebodyGPT` 공개",
+    "title_en": "SomebodyGPT – Humans Replace AI",
+    "score": 44.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-29T23:52:29+09:00",
+    "tldr": "AI 대신 익명 사람이 60초 내 답변하는 `SomebodyGPT`가 등장해 AI 시대의 인간성 가치를 묻습니다.",
+    "urls": [
+      "https://somebodygpt.com/"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-29T23:52:29+09:00"
   }
 }
