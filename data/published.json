@@ -3247,5 +3247,33 @@
     ],
     "followups": [],
     "last_activity": "2026-12-30T11:43:19+09:00"
+  },
+  "123a25d231950b96": {
+    "page_id": "44650b64-1268-8107-a88b-d216df8e3a0d",
+    "title": "Simeron Technologies, 2.6GB 소형 AI 모델 Marlin-4B 공개",
+    "title_en": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+    "score": 47.2,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-30T23:07:43+09:00",
+    "tldr": "Simeron Technologies가 기존 대형 모델을 뛰어넘는 2.6GB 크기의 소형 언어 모델 Marlin-4B를 오픈소스로 공개했다.",
+    "urls": [
+      "https://github.com/simeronAI/marlin"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-30T23:07:43+09:00"
+  },
+  "014fff1eb78e78fd": {
+    "page_id": "44650b64-1268-812a-b656-c7883e788ec1",
+    "title": "Kanti AI, 마이크로컨트롤러용 254KB 신경망 TTS 모델 Kanti Tiny 공개",
+    "title_en": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+    "score": 45.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-30T23:08:14+09:00",
+    "tldr": "Kanti AI가 초소형 마이크로컨트롤러에서도 서버 없이 음성을 합성하는 254KB 오픈소스 신경망 TTS 모델을 공개했다.",
+    "urls": [
+      "https://kantiai.com/"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-30T23:08:14+09:00"
   }
 }

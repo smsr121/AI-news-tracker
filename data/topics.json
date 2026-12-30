@@ -6604,5 +6604,53 @@
   "kind": "other",
   "title": "Why Anthropic is a bad company",
   "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "show hn: chorus review – multimodal review to solve the code review bottleneck": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Chorus Review – multimodal review to solve the code review bottleneck",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "anthropic has lost the plot": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic has lost the plot",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "show hn: trapman – endless honeypot maze for ai attack agents like artex": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "show hn: kanti tts – 254kb cpu-only, open-source neural tts model": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "anthropic ignores training opt-out if your account is flagged for safety review": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic ignores training opt-out if your account is flagged for safety review",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "small, quirky, needy: building language models from scratch [video]": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Small, quirky, needy: building language models from scratch [video]",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "claude deleted the work. anthropic filed the patent. you're holding the bag": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Claude Deleted the Work. Anthropic Filed the Patent. You're Holding the Bag",
+  "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "ai dominates hacker news: all top stories are ai-related, 6 about anthropic": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
+  "at": "2026-12-30T13:55:43.114182+00:00"
  }
 }
