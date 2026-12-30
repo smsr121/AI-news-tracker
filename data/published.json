@@ -3275,5 +3275,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-30T23:08:14+09:00"
+  },
+  "ed9098a7bc84453f": {
+    "page_id": "44650b64-1268-81c5-bd9b-cc66c006f203",
+    "title": "colombo-77, AI 공격 에이전트 자원 소모용 허니팟 Trapman 공개",
+    "title_en": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+    "score": 45.5,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-31T05:37:56+09:00",
+    "tldr": "AI 자율 공격 도구의 토큰과 시간을 끝없이 소모시키는 무한 허니팟 미로 Trapman이 오픈소스로 공개됐다.",
+    "urls": [
+      "https://github.com/colombo-77/trapman"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-31T05:37:56+09:00"
   }
 }

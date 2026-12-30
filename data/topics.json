@@ -6652,5 +6652,29 @@
   "kind": "other",
   "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
   "at": "2026-12-30T13:55:43.114182+00:00"
+ },
+ "an image diffusion model inside a font": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "An image diffusion model inside a font",
+  "at": "2026-12-30T20:37:34.083719+00:00"
+ },
+ "ai artist crash: spotify biggest ai acts lost 68% of their listeners in 6 months": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+  "at": "2026-12-30T20:37:34.083719+00:00"
+ },
+ "beating neural nets with code": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Beating Neural Nets with Code",
+  "at": "2026-12-30T20:37:34.083719+00:00"
+ },
+ "how llms work, an intuitive and visual guide": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "How LLMs work, an intuitive and visual guide",
+  "at": "2026-12-30T20:37:34.083719+00:00"
  }
 }
