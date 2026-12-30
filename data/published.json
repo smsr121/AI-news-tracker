@@ -3233,5 +3233,19 @@
     ],
     "followups": [],
     "last_activity": "2026-12-29T23:52:29+09:00"
+  },
+  "0895c6e96f7aedd1": {
+    "page_id": "44650b64-1268-815e-b0bd-d8ebee47e325",
+    "title": "Anthropic, Claude 데스크톱 앱의 무단 기기 수집 모듈 삭제",
+    "title_en": "Anthropic removes Claude feature that silently scanned your devices",
+    "score": 47.9,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-30T11:43:19+09:00",
+    "tldr": "Anthropic이 Claude 앱에서 사용자 PC 정보를 무단 수집하던 모듈을 삭제하고 데이터를 파기하기로 했다.",
+    "urls": [
+      "https://theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-30T11:43:19+09:00"
   }
 }

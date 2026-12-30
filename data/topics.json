@@ -6556,5 +6556,53 @@
   "kind": "other",
   "title": "Every \"rogue AI\" incident was prompted to go rogue",
   "at": "2026-12-29T14:48:44.313004+00:00"
+ },
+ "american companies must protect 'open-weight' ai from regulatory capture": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "American companies must protect 'open-weight' AI from regulatory capture",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "anthropic under fire for hoovering up metadata on claude users": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic under fire for hoovering up metadata on Claude users",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "ai is making everything sound the same": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI is making everything sound the same",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "uk jobs being 'devoured' by ai": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "UK jobs being 'devoured' by AI",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "anthropic removes claude feature that silently scanned your devices": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Anthropic removes Claude feature that silently scanned your devices",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "sony updates playstation privacy policy with ai rules users can't opt out of": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "marlin-4b, 2.6 gb model beating mistral 24b and gemma 12b at 115t/s": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+  "at": "2026-12-30T02:35:30.699205+00:00"
+ },
+ "why anthropic is a bad company": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Why Anthropic is a bad company",
+  "at": "2026-12-30T02:35:30.699205+00:00"
  }
 }
