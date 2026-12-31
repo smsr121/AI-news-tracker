@@ -6676,5 +6676,41 @@
   "kind": "other",
   "title": "How LLMs work, an intuitive and visual guide",
   "at": "2026-12-30T20:37:34.083719+00:00"
+ },
+ "two new anthropic fingerprinting software found – sift and glistening summit": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Two New Anthropic Fingerprinting Software Found – Sift and Glistening Summit",
+  "at": "2026-12-31T02:22:34.634508+00:00"
+ },
+ "claude is refusing to do a ton of math now": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Claude is refusing to do a ton of math now",
+  "at": "2026-12-31T02:22:34.634508+00:00"
+ },
+ "anthropic is building a program to get right wing medias on board": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic is building a program to get right wing medias on board",
+  "at": "2026-12-31T02:22:34.634508+00:00"
+ },
+ "shrooms.md – recreational drugs for your agent": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Shrooms.md – recreational drugs for your agent",
+  "at": "2026-12-31T02:22:34.634508+00:00"
+ },
+ "spacex used anthropic ai to train grok": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "SpaceX used Anthropic AI to train Grok",
+  "at": "2026-12-31T02:22:34.634508+00:00"
+ },
+ "claude 5.6 now bans genealogical research?": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Claude 5.6 now bans genealogical research?",
+  "at": "2026-12-31T02:22:34.634508+00:00"
  }
 }

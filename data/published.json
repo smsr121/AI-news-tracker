@@ -3289,5 +3289,47 @@
     ],
     "followups": [],
     "last_activity": "2026-12-31T05:37:56+09:00"
+  },
+  "0f4a0e08f828f996": {
+    "page_id": "44750b64-1268-81bd-9a23-ccf54992f4ec",
+    "title": "Anthropic의 Claude 5.6, 가계 조사 차단으로 유저 반발 직면",
+    "title_en": "Claude 5.6 now bans genealogical research?",
+    "score": 47.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-31T11:25:12+09:00",
+    "tldr": "**Claude 5.6**의 가계 조사 차단으로 Anthropic의 과도한 정렬 정책에 대한 구독자 반발과 이탈이 확산되고 있다.",
+    "urls": [
+      "https://imgur.com/a/3YQon9a"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-31T11:25:12+09:00"
+  },
+  "0c33e5b94be3f50e": {
+    "page_id": "44750b64-1268-81e5-86aa-dfab5a6d0d86",
+    "title": "xraymemory, 에이전트 환각 유도 프롬프트 Shrooms.md 공개",
+    "title_en": "Shrooms.md – recreational drugs for your agent",
+    "score": 47.3,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-31T11:27:15+09:00",
+    "tldr": "에이전트의 반복 루프를 깨고 창의성을 자극하려는 프롬프트 기반 실험 프로젝트가 공개됐다.",
+    "urls": [
+      "https://github.com/xraymemory/shrooms.md"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-31T11:27:15+09:00"
+  },
+  "c9117f23c04f36f9": {
+    "page_id": "44750b64-1268-8134-b02c-ecdcc3d57be6",
+    "title": "Anthropic, Claude 5.6에 강력한 안전장치 적용해 수학 연구 차단",
+    "title_en": "Claude is refusing to do a ton of math now",
+    "score": 45.1,
+    "published_by": "주목받는 신제품",
+    "published_at": "2026-12-31T11:29:53+09:00",
+    "tldr": "Anthropic이 최신 모델 Claude 5.6에 암호 해독 방지용 안전장치를 도입해 수학계가 연구 차단이라며 반발했다.",
+    "urls": [
+      "https://theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+    ],
+    "followups": [],
+    "last_activity": "2026-12-31T11:29:53+09:00"
   }
 }
