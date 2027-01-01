@@ -6736,5 +6736,35 @@
   "kind": "other",
   "title": "Claude Sift Beacon Evidence",
   "at": "2026-12-31T14:07:39.997328+00:00"
+ },
+ "anthropic claude desktop privacy class action complaint": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+  "at": "2027-01-01T02:32:25.630070+00:00"
+ },
+ "california outlaws free ai tools that won't tag your pictures": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "California outlaws free AI tools that won't tag your pictures",
+  "at": "2027-01-01T02:32:25.630070+00:00"
+ },
+ "chatgpt desktop uploads local code with training and analytics off": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "ChatGPT Desktop uploads local code with training and analytics off",
+  "at": "2027-01-01T02:32:25.630070+00:00"
+ },
+ "river-1-base: 2.66t-parameter open-weight model": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "River-1-Base: 2.66T-parameter open-weight model",
+  "at": "2027-01-01T02:32:25.630070+00:00"
+ },
+ "opus 5.6 refuses to engage in jokes about anthropic or dario": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+  "at": "2027-01-01T02:32:25.630070+00:00"
  }
 }
