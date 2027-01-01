@@ -3331,5 +3331,35 @@
     ],
     "followups": [],
     "last_activity": "2026-12-31T11:29:53+09:00"
+  },
+  "37ed4be5160f9311": {
+    "page_id": "44850b64-1268-81a8-888a-e72d934e4c37",
+    "title": "River, 2.66조 파라미터 오픈 가중치 모델 'River-1-Base' 공개",
+    "title_en": "River-1-Base: 2.66T-parameter open-weight model",
+    "score": 61.7,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2027-01-01T23:45:10+09:00",
+    "tldr": "River가 극단적 희소성으로 훈련 비용을 낮춘 2.66조 파라미터 오픈 모델을 공개했다.",
+    "urls": [
+      "https://river.ai/river-1-base",
+      "https://simonwillison.net/2026/Dec/31/grok-5-river-1"
+    ],
+    "followups": [],
+    "last_activity": "2027-01-01T23:45:10+09:00"
+  },
+  "45cdc552181d9f31": {
+    "page_id": "44850b64-1268-8192-88e4-c2542e67107c",
+    "title": "노트북용 오픈 모델, 첨단 AI 성능을 11개월 뒤 따라잡는다",
+    "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+    "score": 37.5,
+    "published_by": "커뮤니티 폭발",
+    "published_at": "2027-01-01T23:47:59+09:00",
+    "tldr": "노트북에서 돌아가는 오픈 모델이 첨단 폐쇄형 AI 수준에 도달하는 기간은 평균 11.2개월이다.",
+    "urls": [
+      "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"
+    ],
+    "followups": [],
+    "last_activity": "2027-01-01T23:47:59+09:00"
   }
 }
