@@ -6820,5 +6820,29 @@
   "kind": "other",
   "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
   "at": "2027-01-01T14:44:26.872705+00:00"
+ },
+ "ai isn't out of control. its ceos are": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "AI isn't out of control. Its CEOs are",
+  "at": "2027-01-02T02:33:08.705508+00:00"
+ },
+ "three low-cost models scored above claude opus 5.5 on 28 coding tasks": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
+  "at": "2027-01-02T02:33:08.705508+00:00"
+ },
+ "silicon valley's obsession with ai looks a lot like religion (2024)": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+  "at": "2027-01-02T02:33:08.705508+00:00"
+ },
+ "anthropic says it ‘unintentionally’ sent chat and location data to a third party": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+  "at": "2027-01-02T02:33:08.705508+00:00"
  }
 }
