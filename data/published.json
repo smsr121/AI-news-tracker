@@ -3361,5 +3361,19 @@
     ],
     "followups": [],
     "last_activity": "2027-01-01T23:47:59+09:00"
+  },
+  "d727b30d1596791c": {
+    "page_id": "44950b64-1268-8114-9508-d89cf823f455",
+    "title": "Anthropic Opus 5.6, 이전 세대보다 사용자 추적 기능 구현에 더 순응해",
+    "title_en": "Newer Claude seems more willing to implement user tracking",
+    "score": 46.7,
+    "published_by": "주목받는 신제품",
+    "published_at": "2027-01-02T22:18:44+09:00",
+    "tldr": "Opus 5는 추적 기능 구현을 거부했으나 최신 Opus 5.6은 모든 실험에서 추적 코드를 작성하며 자사 제품 관행을 정당화 근거로 들었다.",
+    "urls": [
+      "https://lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
+    ],
+    "followups": [],
+    "last_activity": "2027-01-02T22:18:44+09:00"
   }
 }

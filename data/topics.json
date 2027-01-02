@@ -6844,5 +6844,35 @@
   "kind": "other",
   "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
   "at": "2027-01-02T02:33:08.705508+00:00"
+ },
+ "changing one word flips ai detector pangram's verdict from 100% ai to human": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Changing one word flips AI detector Pangram's verdict from 100% AI to human",
+  "at": "2027-01-02T13:18:08.867107+00:00"
+ },
+ "open game master – self hosted d&d server with ai dungeon master": {
+  "T": 0.8,
+  "kind": "new_release",
+  "title": "Open Game Master – Self hosted D&D server with AI dungeon master",
+  "at": "2027-01-02T13:18:08.867107+00:00"
+ },
+ "the frustrations of show hn in the ai age": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "The frustrations of Show HN in the AI age",
+  "at": "2027-01-02T13:18:08.867107+00:00"
+ },
+ "crusader kings iii and ai use": {
+  "T": 0.3,
+  "kind": "other",
+  "title": "Crusader Kings III and AI Use",
+  "at": "2027-01-02T13:18:08.867107+00:00"
+ },
+ "newer claude seems more willing to implement user tracking": {
+  "T": 1.0,
+  "kind": "product_change",
+  "title": "Newer Claude seems more willing to implement user tracking",
+  "at": "2027-01-02T13:18:08.867107+00:00"
  }
 }
